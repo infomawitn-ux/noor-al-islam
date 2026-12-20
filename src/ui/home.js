@@ -1,0 +1,51 @@
+import { PRAYER_ORDER, PRAYER_NAMES_AR, LIVE_STREAM_URL } from '../config.js';
+import { nextPrayer } from '../lib/prayer.js';
+import { formatGregorian, formatHijri } from '../lib/dates.js';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+
+export function formatCountdown(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+}
+
+export function renderHome(root, state) {
+  if (state.error === 'no-data') {
+    root.innerHTML = `<div class="card">لا اتصال ولا بيانات محفوظة. تحقق من الإنترنت ثم أعد المحاولة.</div>`;
+    return;
+  }
+  if (state.error === 'no-location') {
+    root.innerHTML = `<div class="card"><p>تعذر تحديد موقعك. اكتب اسم مدينتك:</p>
+      <form id="city-form"><input name="city" placeholder="مثال: الرباط" /><button>بحث</button></form>
+      <ul id="city-results"></ul></div>`;
+    return;
+  }
+  const { now, today, tomorrow, weather, location } = state;
+  const next = nextPrayer(today.times, tomorrow?.times, now);
+  const rows = PRAYER_ORDER.map((p) => {
+    const cls = next && next.name === p ? 'prayer-row next' : 'prayer-row';
+    return `<div class="${cls}"><span>${PRAYER_NAMES_AR[p]}</span><span>${esc(today.times[p])}</span></div>`;
+  }).join('');
+  const nextHtml = next
+    ? `<div class="card next-card"><div>الصلاة القادمة: <b>${PRAYER_NAMES_AR[next.name]}</b></div>
+       <div class="countdown" data-at="${next.at.getTime()}">${formatCountdown(next.at - now)}</div></div>`
+    : `<div class="card">أوقات الصلاة غير متاحة لهذا الموقع اليوم.</div>`;
+  const stream = LIVE_STREAM_URL
+    ? `<iframe class="stream" src="${esc(LIVE_STREAM_URL)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`
+    : '';
+  root.innerHTML = `
+    ${nextHtml}
+    <div class="card dates"><div>${formatGregorian(now)}</div><div>${formatHijri(today.hijri)}</div></div>
+    <div class="card weather">${weather ? `${weather.tempC}° · ${esc(weather.textAr)}` : 'الطقس غير متاح'} <small>${esc(location?.label || '')}</small></div>
+    <div class="card">${rows}</div>
+    ${stream ? `<div class="card"><div>بث مباشر من مكة</div>${stream}</div>` : ''}`;
+}
+
+export function startCountdown(root) {
+  return setInterval(() => {
+    const el = root.querySelector('.countdown');
+    if (!el) return;
+    el.textContent = formatCountdown(Number(el.dataset.at) - Date.now());
+  }, 1000);
+}
