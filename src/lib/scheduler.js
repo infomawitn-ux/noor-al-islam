@@ -1,5 +1,6 @@
 import { ADHAN_PRAYERS, PRAYER_NAMES_AR, PRAYER_ORDER } from '../config.js';
 import { fetchDay } from './prayer.js';
+import { ensureAdhanPermissions } from './permissions.js';
 
 export function buildSchedule(days, now) {
   const out = [];
@@ -18,6 +19,7 @@ export function buildSchedule(days, now) {
 
 export async function scheduleAdhan(lat, lon, now = new Date()) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
+  if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
   const days = [];
   for (let i = 0; i < 7; i++) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
@@ -28,14 +30,14 @@ export async function scheduleAdhan(lat, lon, now = new Date()) {
   if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
   if (!items.length) return 0;
   await LocalNotifications.createChannel({
-    id: 'adhan', name: 'الأذان', importance: 5, visibility: 1, vibration: true,
+    id: 'adhan-v2', name: 'الأذان', importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg',
   }).catch(() => {});
   await LocalNotifications.schedule({
     notifications: items.map((it) => ({
       id: it.id,
       title: `حان وقت صلاة ${PRAYER_NAMES_AR[it.name]}`,
       body: 'حيّ على الصلاة',
-      channelId: 'adhan',
+      channelId: 'adhan-v2',
       schedule: { at: it.at, allowWhileIdle: true },
     })),
   });

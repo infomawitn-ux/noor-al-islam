@@ -3,12 +3,12 @@
   "format_version": 1,
   "enola_version": "0.4.21",
   "extractor_version": "v270",
-  "generated_at": "2026-12-20T15:25:14Z",
-  "duration": "869.0025ms",
+  "generated_at": "2026-12-20T15:35:40Z",
+  "duration": "724.1608ms",
   "repo_path": "C:\\Lavoro su Claude\\APP",
   "git": {
     "ref": "phase1-prayer-home",
-    "commit": "4560b415bb2f4d03b7ed118a7209a6d0392e412b",
+    "commit": "22ad2a55d15c5444dbd2d5dcb8612205ef4bd56d",
     "dirty": false
   },
   "extractors": [
@@ -49,18 +49,20 @@
   "output_hashes": {
     "facts.jsonl": "sha256:1c70b429eab97dd39827de138af04394fa862468005daf992952d9269d938c49",
     "insights.json": "sha256:8262f22ba5d8a4ad32e6436412aa2ea4b70351a99f41c509b97c8b75109edc9a",
-    "llm_context.md": "sha256:4f758714f9383f96463c2d8141dc7d6097ae5489c6349284c2c79ee5b3780bb3"
+    "llm_context.md": "sha256:e60fec62be273a1ce417725f514a555500bc84c4e2900bb7d3113de800de3954"
   },
   "fact_count": 181,
   "insight_count": 10,
   "quality": {
-    "files_seen": 109,
+    "files_seen": 111,
     "files_parsed": 26,
     "files_skipped": 0,
-    "dirs_skipped": 4,
+    "dirs_skipped": 6,
     "skipped_sample": [
       ".git/ (glob: **/.git/**)",
+      "android/.gradle/ (glob: **/.gradle/**)",
       "android/app/build/ (glob: **/build/**)",
+      "android/build/ (glob: **/build/**)",
       "dist/ (glob: **/dist/**)",
       "node_modules/ (glob: **/node_modules/**)"
     ],
@@ -74,12 +76,13 @@
       "extraction_unresolved": 6
     },
     "census": {
-      "files_walked": 109,
+      "files_walked": 111,
       "parsed": 26,
       "excluded_by_ignore": 0,
-      "excluded_by_kind": 73,
+      "excluded_by_kind": 75,
       "excluded_kinds": {
         "(no extension)": 1,
+        ".apk": 1,
         ".bat": 1,
         ".css": 2,
         ".gitignore": 3,
@@ -89,7 +92,7 @@
         ".json": 3,
         ".png": 26,
         ".pro": 1,
-        ".properties": 2,
+        ".properties": 3,
         ".woff": 6,
         ".woff2": 6,
         ".xml": 12

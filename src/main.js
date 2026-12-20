@@ -28,9 +28,11 @@ async function load(loc) {
       const day = now.toDateString();
       if (moved || cacheGetStale('scheduledDay') !== day) {
         const { scheduleAdhan } = await import('./lib/scheduler.js');
-        await scheduleAdhan(loc.lat, loc.lon).catch(() => {});
-        cacheSet('scheduledFor', loc, 3650 * 864e5);
-        cacheSet('scheduledDay', day, 3650 * 864e5);
+        const n = await scheduleAdhan(loc.lat, loc.lon).catch(() => 0);
+        if (n > 0) {
+          cacheSet('scheduledFor', loc, 3650 * 864e5);
+          cacheSet('scheduledDay', day, 3650 * 864e5);
+        }
       }
     }
   } catch {
