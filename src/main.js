@@ -5,7 +5,43 @@ import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
 
-const root = document.getElementById('app');
+const app = document.getElementById('app');
+app.innerHTML = `
+  <header class="brand">نور الإسلام</header>
+  <main>
+    <section id="home"></section>
+    <section id="quran" hidden></section>
+  </main>
+  <nav class="tabs">
+    <button data-tab="home" class="active">الصلاة</button>
+    <button data-tab="quran">القرآن</button>
+  </nav>`;
+const root = document.getElementById('home');
+let quranMounted = false;
+
+app.querySelector('.tabs').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  const tab = b.dataset.tab;
+  app.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
+  document.getElementById('home').hidden = tab !== 'home';
+  const q = document.getElementById('quran');
+  q.hidden = tab !== 'quran';
+  if (tab === 'quran' && !quranMounted) {
+    quranMounted = true;
+    q.textContent = 'جارٍ تحميل المصحف…';
+    try {
+      const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }] = await Promise.all([
+        import('./lib/quran.js'), import('./ui/quran.js'), import('./lib/audio.js'), import('./lib/tafsir.js'),
+      ]);
+      const quran = await loadQuran();
+      mountQuran(q, { quran, player: createPlayer(), fetchTafsir });
+    } catch {
+      quranMounted = false;
+      q.textContent = 'تعذر تحميل المصحف. تحقق من الاتصال ثم أعد المحاولة.';
+    }
+  }
+});
 let timer;
 
 function isNative() { return window.Capacitor?.isNativePlatform?.(); }

@@ -1,11 +1,12 @@
 {
-  "name": "al-rafeeq",
+  "name": "noor-al-islam",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:data": "node scripts/build-quran.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

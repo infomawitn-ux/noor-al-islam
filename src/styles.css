@@ -9,3 +9,19 @@ body { margin:0; font-family:'Cairo',sans-serif; background:var(--bg); color:var
 .prayer-row.next { color:var(--accent); font-weight:700; }
 .stream { width:100%; aspect-ratio:16/9; border:0; border-radius:12px; margin-top:8px; }
 input, button { font:inherit; padding:8px; margin:4px 0; }
+main { padding-bottom: 64px; }
+.tabs { position:fixed; bottom:0; left:0; right:0; display:flex; background:#062a20; border-top:1px solid #ffffff22; }
+.tabs button { flex:1; padding:14px; margin:0; background:none; border:0; color:var(--text); font:inherit; }
+.tabs button.active { color:var(--accent); font-weight:700; }
+.surah-row { display:flex; justify-content:space-between; width:100%; background:none; border:0; border-bottom:1px solid #ffffff22; color:var(--text); text-align:start; }
+.ayah { padding:10px 0; border-bottom:1px solid #ffffff22; }
+.ayah.playing { background:#ffffff14; border-radius:8px; }
+.ayah-text { font-size:1.4rem; line-height:2.3; }
+.ayah .num { color:var(--accent); font-size:1rem; }
+.ayah-actions button { margin-inline-end:8px; }
+.tafsir { background:#0b3d2e; border-radius:8px; padding:10px; margin-top:6px; line-height:1.9; }
+.bism { text-align:center; font-size:1.5rem; padding:8px 0; color:var(--accent); }
+.settings label { display:block; margin:4px 0; } .settings select { width:100%; }
+.search { display:flex; gap:6px; } .search input { flex:1; }
+.page-input { width:70px; } .status { color:#ffb4a8; padding:4px 12px; }
+.brand { text-align:center; font-size:1.3rem; font-weight:700; color:var(--accent); padding:8px 0 4px; }
