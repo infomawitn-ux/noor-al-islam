@@ -52,6 +52,7 @@ export function mountSettings(root, deps) {
         <label>المسافة <select data-set="distUnit">${opts([['km', 'كيلومتر'], ['mi', 'ميل']], s.distUnit)}</select></label>
       </div>
       <div class="card"><h2>حول التطبيق</h2>
+        <img class="about-logo" src="./icon-192.png" alt="" />
         <div>نور الإسلام${version ? ' · الإصدار ' + esc(version) : ''}</div>
         <small>تطبيق مجاني بلا إعلانات. حكم الحلال في الماسح تقدير آلي وليس فتوى.</small>
         <ul>
