@@ -1,3 +1,4 @@
+import { currentLang } from './i18n.js';
 import data from '../data/emergency.json';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 
@@ -13,11 +14,11 @@ export function emergencyFor(code) {
 }
 
 export async function countryFromLocation(lat, lon) {
-  const key = `country:${lat.toFixed(1)},${lon.toFixed(1)}`;
+  const key = `country:${currentLang()}:${lat.toFixed(1)},${lon.toFixed(1)}`;
   const hit = cacheGet(key) ?? cacheGetStale(key);
   if (hit) return hit;
   try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=3&accept-language=ar&lat=${lat}&lon=${lon}`);
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=3&accept-language=${currentLang()}&lat=${lat}&lon=${lon}`);
     if (!res.ok) throw new Error('http');
     const { address } = await res.json();
     if (!address?.country_code) return null;

@@ -5,5 +5,5 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 export default defineConfig({
   base: './',
   define: { __APP_VERSION__: JSON.stringify(version) },
-  test: { environment: 'jsdom' },
+  test: { environment: 'jsdom', setupFiles: ['./tests/setup.js'] },
 });

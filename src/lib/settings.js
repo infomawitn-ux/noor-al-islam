@@ -1,3 +1,4 @@
+import { t, currentLang } from './i18n.js';
 const KEY = 'rf:settings';
 
 export const METHODS = [
@@ -7,7 +8,7 @@ export const METHODS = [
   { id: 4, name: 'أم القرى (مكة المكرمة)' },
   { id: 1, name: 'جامعة العلوم الإسلامية بكراتشي' },
   { id: 2, name: 'أمريكا الشمالية (ISNA)' },
-  { id: 21, name: 'المغرب' },
+  { id: 21, name: 'المغرب (وزارة الأوقاف)' },
   { id: 19, name: 'الجزائر' },
   { id: 18, name: 'تونس' },
   { id: 23, name: 'الأردن' },
@@ -37,6 +38,7 @@ export const DEFAULTS = {
   tempUnit: 'C',
   distUnit: 'km',
   ayahSize: 1.4,
+  lang: 'auto',
 };
 
 function read() {
@@ -64,12 +66,12 @@ export function formatTime(hhmm) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
   if (!m || getSettings().timeFormat !== '12') return hhmm;
   const h = +m[1];
-  const suffix = h >= 12 ? 'م' : 'ص';
+  const suffix = currentLang() === 'ar' ? (h >= 12 ? 'م' : 'ص') : t(h >= 12 ? 'مساءً' : 'صباحاً');
   return `${h % 12 || 12}:${m[2]} ${suffix}`;
 }
 
 export function formatTemp(c) {
-  if (getSettings().tempUnit === 'F') return `${Math.round(c * 9 / 5 + 32)}°ف`;
+  if (getSettings().tempUnit === 'F') return `${Math.round(c * 9 / 5 + 32)}${t('°ف')}`;
   return `${c}°`;
 }
 

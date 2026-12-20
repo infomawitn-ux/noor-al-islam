@@ -1,9 +1,10 @@
+import { t } from './i18n.js';
 let cached;
 
 export function loadQuran(fetchImpl = fetch) {
   if (!cached) {
     cached = fetchImpl('./data/quran.json').then((r) => {
-      if (!r.ok) throw new Error('تعذر تحميل نص القرآن');
+      if (!r.ok) throw new Error(t('تعذر تحميل نص القرآن'));
       return r.json();
     }).catch((e) => { cached = undefined; throw e; });
   }

@@ -1,4 +1,5 @@
-import { ADHAN_PRAYERS, PRAYER_NAMES_AR, PRAYER_ORDER } from '../config.js';
+import { t } from './i18n.js';
+import { ADHAN_PRAYERS, prayerName, PRAYER_ORDER } from '../config.js';
 import { fetchDay, zonedDate } from './prayer.js';
 import { getSettings } from './settings.js';
 import { ensureAdhanPermissions } from './permissions.js';
@@ -34,13 +35,13 @@ export async function scheduleAdhan(lat, lon, now = new Date()) {
   if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
   if (!items.length) return 0;
   await LocalNotifications.createChannel({
-    id: 'adhan-v2', name: 'الأذان', importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg',
+    id: 'adhan-v2', name: t('الأذان'), importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg',
   }).catch(() => {});
   await LocalNotifications.schedule({
     notifications: items.map((it) => ({
       id: it.id,
-      title: `حان وقت صلاة ${PRAYER_NAMES_AR[it.name]}`,
-      body: 'حيّ على الصلاة',
+      title: t('حان وقت صلاة {p}', { p: prayerName(it.name) }),
+      body: t('حيّ على الصلاة'),
       channelId: 'adhan-v2',
       schedule: { at: it.at, allowWhileIdle: true },
     })),

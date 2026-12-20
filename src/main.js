@@ -5,10 +5,13 @@ import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
 import { getSettings, setSetting, setAdhan, appVersion } from './lib/settings.js';
+import { t, applyLang } from './lib/i18n.js';
+
+applyLang();
 
 const app = document.getElementById('app');
 app.innerHTML = `
-  <header class="brand"><span>نور الإسلام</span><button id="gear" aria-label="الإعدادات">⚙</button></header>
+  <header class="brand"><span id="brand-name"></span><button id="gear">⚙</button></header>
   <main>
     <section id="home"></section>
     <section id="quran" hidden></section>
@@ -18,12 +21,19 @@ app.innerHTML = `
     <section id="settings" hidden></section>
   </main>
   <nav class="tabs">
-    <button data-tab="home" class="active">الصلاة</button>
-    <button data-tab="quran">القرآن</button>
-    <button data-tab="map-tab">الخريطة</button>
-    <button data-tab="guide">الدليل</button>
-    <button data-tab="scan">المنتجات</button>
+    <button data-tab="home" class="active"></button>
+    <button data-tab="quran"></button>
+    <button data-tab="map-tab"></button>
+    <button data-tab="guide"></button>
+    <button data-tab="scan"></button>
   </nav>`;
+const TAB_LABELS = { home: 'الصلاة', quran: 'القرآن', 'map-tab': 'الخريطة', guide: 'الدليل', scan: 'المنتجات' };
+function labelShell() {
+  document.getElementById('brand-name').textContent = t('نور الإسلام');
+  document.getElementById('gear').setAttribute('aria-label', t('الإعدادات'));
+  app.querySelectorAll('.tabs button').forEach((b) => { b.textContent = t(TAB_LABELS[b.dataset.tab]); });
+}
+labelShell();
 const root = document.getElementById('home');
 let currentLoc = null;
 const mounted = {};
@@ -72,13 +82,13 @@ async function nativeNotif() {
       const { display } = await LocalNotifications.checkPermissions();
       let exact = 'granted';
       try { exact = (await LocalNotifications.checkExactNotificationSetting()).exact_alarm; } catch { /* old Android */ }
-      return `الإشعارات: ${display === 'granted' ? 'ممنوحة' : 'غير ممنوحة'} · المنبّه الدقيق: ${exact === 'granted' ? 'ممنوح' : 'غير ممنوح'}`;
+      return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')}`;
     },
     request: () => ensureAdhanPermissions(LocalNotifications),
     async test() {
       if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
-      await LocalNotifications.createChannel({ id: 'adhan-v2', name: 'الأذان', importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg' }).catch(() => {});
-      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: 'تجربة الأذان', body: 'هكذا سيصلك التنبيه', channelId: 'adhan-v2', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
+      await LocalNotifications.createChannel({ id: 'adhan-v2', name: t('الأذان'), importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg' }).catch(() => {});
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: 'adhan-v2', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
       return true;
     },
   };
@@ -90,6 +100,16 @@ function applyDisplay() {
 
 async function onSettingChange(key) {
   applyDisplay();
+  if (key === 'lang') {
+    applyLang();
+    labelShell();
+    Object.keys(mounted).filter((k) => k !== 'settings').forEach(remount);
+    cacheSet('scheduledDay', '', 1);
+    if (currentLoc) await load(currentLoc, true);
+    const cur = app.querySelector('main > section:not([hidden])');
+    if (cur && cur.id !== 'home' && cur.id !== 'settings') showTab(cur.id, app.querySelector(`.tabs button[data-tab="${cur.id}"]`));
+    return;
+  }
   if (['method', 'school', 'hijriAdjust', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
     if (key === 'location') currentLoc = null;
     try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
@@ -127,13 +147,13 @@ async function showTab(tab, b) {
   const el = document.getElementById(tab);
   if (mounters[tab] && !mounted[tab]) {
     mounted[tab] = 'loading';
-    el.textContent = 'جارٍ التحميل…';
+    el.textContent = t('جارٍ التحميل…');
     try {
       el.textContent = '';
       mounted[tab] = (await mounters[tab](el)) || true;
     } catch {
       mounted[tab] = null;
-      el.textContent = 'تعذر التحميل. تحقق من الاتصال وإذن الموقع ثم أعد المحاولة.';
+      el.textContent = t('تعذر التحميل. تحقق من الاتصال وإذن الموقع ثم أعد المحاولة.');
     }
   } else if (mounted[tab]?.invalidate) {
     mounted[tab].invalidate();
@@ -190,7 +210,7 @@ function wireCityForm() {
     if (!q) return;
     const results = await searchCity(q).catch(() => []);
     const ul = document.getElementById('city-results');
-    ul.innerHTML = results.map((r, i) => `<li><button data-i="${i}">${r.label.replace(/</g, '&lt;')}</button></li>`).join('') || '<li>لا نتائج</li>';
+    ul.innerHTML = results.map((r, i) => `<li><button data-i="${i}">${r.label.replace(/</g, '&lt;')}</button></li>`).join('') || `<li>${t('لا نتائج')}</li>`;
     ul.onclick = (ev) => {
       const b = ev.target.closest('button[data-i]');
       if (!b) return;

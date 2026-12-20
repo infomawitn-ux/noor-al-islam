@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 
 const FIELDS = 'product_name,brands,ingredients_text,ingredients_tags,additives_tags,labels_tags,nutriscore_grade,nova_group,nutrient_levels,nutriments,allergens_tags,image_front_small_url,quantity';
@@ -19,7 +20,7 @@ export async function fetchProduct(barcode) {
     const p = j.product;
     const out = {
       barcode,
-      name: p.product_name || 'منتج بلا اسم',
+      name: p.product_name || t('منتج بلا اسم'),
       brand: p.brands || '',
       quantity: p.quantity || '',
       image: p.image_front_small_url || null,
@@ -38,6 +39,6 @@ export async function fetchProduct(barcode) {
   } catch {
     const stale = cacheGetStale(key);
     if (stale && stale !== 'none') return stale;
-    throw new Error('تعذر جلب المنتج. تحقق من الاتصال بالإنترنت.');
+    throw new Error(t('تعذر جلب المنتج. تحقق من الاتصال بالإنترنت.'));
   }
 }

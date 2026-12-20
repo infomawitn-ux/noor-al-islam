@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 
 export const TAFSIRS = [
@@ -19,6 +20,6 @@ export async function fetchTafsir(global, edition) {
     cacheSet(key, data.text, 3650 * 86400000);
     return data.text;
   } catch {
-    throw new Error('التفسير غير متاح بدون اتصال');
+    throw new Error(t('التفسير غير متاح بدون اتصال'));
   }
 }

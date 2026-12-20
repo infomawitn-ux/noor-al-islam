@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { getSettings } from './settings.js';
 
 const R = 6371000;
@@ -13,13 +14,13 @@ export function haversineM(lat1, lon1, lat2, lon2) {
 export function formatDistance(m) {
   if (getSettings().distUnit === 'mi') {
     const ft = m * 3.28084;
-    if (ft < 1000) return `${Math.round(ft)} قدم`;
+    if (ft < 1000) return `${Math.round(ft)} ${t('قدم')}`;
     const mi = m / 1609.344;
-    return `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} ميل`;
+    return `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} ${t('ميل')}`;
   }
-  if (m < 1000) return `${Math.round(m)} م`;
+  if (m < 1000) return `${Math.round(m)} ${t('م')}`;
   const km = m / 1000;
-  return `${km < 10 ? km.toFixed(1) : Math.round(km)} كم`;
+  return `${km < 10 ? km.toFixed(1) : Math.round(km)} ${t('كم')}`;
 }
 
 export const directionsUrl = (lat, lon) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;

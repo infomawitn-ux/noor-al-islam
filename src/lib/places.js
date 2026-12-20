@@ -1,3 +1,4 @@
+import { t, currentLang } from './i18n.js';
 import { haversineM } from './geo.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 
@@ -29,7 +30,7 @@ const SERVERS = [
 
 export function buildQuery(catId, lat, lon, radius) {
   const cat = CATEGORIES.find((c) => c.id === catId);
-  if (!cat) throw new Error('فئة غير معروفة');
+  if (!cat) throw new Error(t('فئة غير معروفة'));
   const body = cat.sel.map((s) => `${s}(around:${radius},${lat},${lon});`).join('');
   return `[out:json][timeout:25];(${body});out center 60;`;
 }
@@ -40,16 +41,16 @@ export function parsePlaces(elements, lat, lon) {
       const pLat = e.lat ?? e.center?.lat;
       const pLon = e.lon ?? e.center?.lon;
       if (pLat == null || pLon == null) return null;
-      const t = e.tags || {};
+      const tags = e.tags || {};
       return {
         id: `${e.type}/${e.id}`,
-        name: t['name:ar'] || t.name || 'بدون اسم',
+        name: tags[`name:${currentLang()}`] || tags['name:ar'] || tags.name || t('بدون اسم'),
         lat: pLat,
         lon: pLon,
         distanceM: haversineM(lat, lon, pLat, pLon),
-        website: t.website || t['contact:website'] || null,
-        phone: t.phone || t['contact:phone'] || null,
-        hours: t.opening_hours || null,
+        website: tags.website || tags['contact:website'] || null,
+        phone: tags.phone || tags['contact:phone'] || null,
+        hours: tags.opening_hours || null,
       };
     })
     .filter(Boolean)
@@ -76,5 +77,5 @@ export async function fetchPlaces(catId, lat, lon, radius = 3000) {
   }
   const stale = cacheGetStale(key);
   if (stale) return stale;
-  throw new Error('تعذر جلب الأماكن. تحقق من الاتصال بالإنترنت.');
+  throw new Error(t('تعذر جلب الأماكن. تحقق من الاتصال بالإنترنت.'));
 }

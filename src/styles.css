@@ -16,6 +16,7 @@ main { padding-bottom: 64px; }
 .surah-row { display:flex; justify-content:space-between; width:100%; background:none; border:0; border-bottom:1px solid #ffffff22; color:var(--text); text-align:start; }
 .ayah { padding:10px 0; border-bottom:1px solid #ffffff22; }
 .ayah.playing { background:#ffffff14; border-radius:8px; }
+.ayah-text, .bism { direction:rtl; text-align:start; }
 .ayah-text { font-size:var(--ayah-size,1.4rem); line-height:2.3; }
 .ayah .num { color:var(--accent); font-size:1rem; }
 .ayah-actions button { margin-inline-end:8px; }

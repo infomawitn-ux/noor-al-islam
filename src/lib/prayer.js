@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { PRAYER_ORDER } from '../config.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 import { getSettings } from './settings.js';
@@ -12,14 +13,14 @@ async function hijriShifted(date, adj) {
   const res = await fetch(`https://api.aladhan.com/v1/gToH/${dstr(shifted)}`);
   if (!res.ok) throw new Error('http ' + res.status);
   const h = (await res.json()).data.hijri;
-  return { day: Number(h.day), monthAr: h.month.ar, year: Number(h.year) };
+  return { day: Number(h.day), monthAr: h.month.ar, monthEn: h.month.en, year: Number(h.year) };
 }
 
 export async function fetchDay(lat, lon, date, opts = getSettings()) {
   const method = opts.method ?? 'auto';
   const school = opts.school ? 1 : 0;
   const adj = Number(opts.hijriAdjust) || 0;
-  const key = `day:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}`;
+  const key = `day2:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}`;
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
@@ -31,7 +32,7 @@ export async function fetchDay(lat, lon, date, opts = getSettings()) {
     const times = {};
     for (const p of PRAYER_ORDER) times[p] = clean(data.timings[p]);
     const h = data.date.hijri;
-    let hijri = { day: Number(h.day), monthAr: h.month.ar, year: Number(h.year) };
+    let hijri = { day: Number(h.day), monthAr: h.month.ar, monthEn: h.month.en, year: Number(h.year) };
     if (adj) hijri = await hijriShifted(date, adj).catch(() => hijri);
     const out = { times, hijri, tz: data.meta?.timezone || null };
     cacheSet(key, out, 7 * DAY_MS);
@@ -39,7 +40,7 @@ export async function fetchDay(lat, lon, date, opts = getSettings()) {
   } catch (e) {
     const stale = cacheGetStale(key);
     if (stale) return stale;
-    throw new Error('لا اتصال ولا بيانات محفوظة');
+    throw new Error(t('لا اتصال ولا بيانات محفوظة'));
   }
 }
 

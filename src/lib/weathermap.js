@@ -1,10 +1,11 @@
+import { t } from './i18n.js';
 import { weatherText } from './weather.js';
 
 export const radarTileUrl = (host, path) => `${host}${path}/256/{z}/{x}/{y}/2/1_1.png`;
 
 export async function fetchRadar() {
   const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
-  if (!res.ok) throw new Error('الرادار غير متاح');
+  if (!res.ok) throw new Error(t('الرادار غير متاح'));
   const j = await res.json();
   const last = j.radar.past.at(-1);
   return { host: j.host, path: last.path, time: last.time };
@@ -12,7 +13,7 @@ export async function fetchRadar() {
 
 export async function fetchPointWeather(lat, lon) {
   const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code`);
-  if (!wRes.ok) throw new Error('الطقس غير متاح');
+  if (!wRes.ok) throw new Error(t('الطقس غير متاح'));
   const { current } = await wRes.json();
   let waveM = null;
   try {

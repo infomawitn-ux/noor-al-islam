@@ -1,3 +1,4 @@
+import { t, currentLang } from './i18n.js';
 import { cacheGetStale, cacheSet } from './cache.js';
 import { getSettings } from './settings.js';
 
@@ -36,18 +37,18 @@ export async function getLocation(strict = false) {
   }
   const pos = (await nativePosition()) || (await webPosition());
   if (pos) {
-    const loc = { ...pos, label: 'موقعي الحالي' };
+    const loc = { ...pos, label: t('موقعي الحالي') };
     saveLocation(loc);
     return loc;
   }
-  if (strict) throw new LocationUnavailable('تعذر تحديد الموقع');
+  if (strict) throw new LocationUnavailable(t('تعذر تحديد الموقع'));
   const last = cacheGetStale(LAST);
   if (last) return last;
-  throw new LocationUnavailable('تعذر تحديد الموقع');
+  throw new LocationUnavailable(t('تعذر تحديد الموقع'));
 }
 
 export async function searchCity(q) {
-  const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ar&q=${encodeURIComponent(q)}`);
+  const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=${currentLang()}&q=${encodeURIComponent(q)}`);
   if (!res.ok) return [];
   const rows = await res.json();
   return rows.map((r) => ({ lat: +r.lat, lon: +r.lon, label: r.display_name }));

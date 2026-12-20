@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Advisory only: a heuristic over Open Food Facts data, never a religious ruling.
 const HARAM_TAGS = [
   [/^en:(pork|pork-meat|pig|lard|bacon|ham|pork-fat|pork-gelatin|swine|salami-pork|pork-sausage|pepperoni)\b/, 'لحم الخنزير أو مشتقاته'],
@@ -22,14 +23,14 @@ export function assessHalal(p) {
   const reasons = [];
   let haram = false;
   let doubt = false;
-  for (const t of tags) {
-    for (const [re, why] of HARAM_TAGS) if (re.test(t)) { haram = true; if (why && !reasons.includes(why)) reasons.push(why); }
-    for (const [re, why] of DOUBT_TAGS) if (re.test(t) && why) { doubt = true; if (!reasons.includes(why)) reasons.push(why); }
+  for (const tag of tags) {
+    for (const [re, why] of HARAM_TAGS) if (re.test(tag)) { haram = true; if (why && !reasons.includes(t(why))) reasons.push(t(why)); }
+    for (const [re, why] of DOUBT_TAGS) if (re.test(tag) && why) { doubt = true; if (!reasons.includes(t(why))) reasons.push(t(why)); }
   }
-  for (const a of adds) if (DOUBT_E.has(a)) { doubt = true; const w = `مضاف ${a.toUpperCase()} قد يكون مصدره حيوانياً`; if (!reasons.includes(w)) reasons.push(w); }
+  for (const a of adds) if (DOUBT_E.has(a)) { doubt = true; const w = t('مضاف {e} قد يكون مصدره حيوانياً', { e: a.toUpperCase() }); if (!reasons.includes(w)) reasons.push(w); }
   const text = p.ingredientsText || '';
-  if (TEXT_HARAM.test(text)) { haram = true; if (!reasons.includes('ورد في المكونات ما يدل على خنزير أو كحول')) reasons.push('ورد في المكونات ما يدل على خنزير أو كحول'); }
-  if (TEXT_DOUBT.test(text)) { doubt = true; if (!reasons.some((r) => r.startsWith('جيلاتين'))) reasons.push('جيلاتين أو مادة مشابهة (مصدرها غير معروف)'); }
+  if (TEXT_HARAM.test(text)) { haram = true; if (!reasons.includes(t('ورد في المكونات ما يدل على خنزير أو كحول'))) reasons.push(t('ورد في المكونات ما يدل على خنزير أو كحول')); }
+  if (TEXT_DOUBT.test(text)) { doubt = true; if (!reasons.some((r) => r.startsWith(t('جيلاتين')))) reasons.push(t('جيلاتين أو مادة مشابهة (مصدرها غير معروف)')); }
   const halalLabel = (p.labelsTags || []).some((l) => /(^|:)halal$/.test(l));
   const hasData = tags.length > 0 || adds.length > 0 || text.trim().length > 0;
   let level;
