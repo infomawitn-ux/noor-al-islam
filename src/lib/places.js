@@ -19,7 +19,11 @@ export const CATEGORIES = [
   { id: 'bus', name: 'محطات الحافلات', sel: ['nwr["amenity"="bus_station"]'] },
 ];
 
-const SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const SERVERS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+];
 
 export function buildQuery(catId, lat, lon, radius) {
   const cat = CATEGORIES.find((c) => c.id === catId);
@@ -55,15 +59,18 @@ export async function fetchPlaces(catId, lat, lon, radius = 3000) {
   const key = `places:${catId}:${lat.toFixed(2)},${lon.toFixed(2)}:${radius}`;
   const hit = cacheGet(key);
   if (hit) return hit;
-  for (const url of SERVERS) {
-    try {
-      const res = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
-      if (!res.ok) continue;
-      const { elements } = await res.json();
-      const out = parsePlaces(elements, lat, lon);
-      cacheSet(key, out, 6 * 3600 * 1000);
-      return out;
-    } catch { /* try next server */ }
+  for (let pass = 0; pass < 2; pass++) {
+    if (pass) await new Promise((r) => setTimeout(r, 1500));
+    for (const url of SERVERS) {
+      try {
+        const res = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+        if (!res.ok) continue;
+        const { elements } = await res.json();
+        const out = parsePlaces(elements, lat, lon);
+        cacheSet(key, out, 6 * 3600 * 1000);
+        return out;
+      } catch { /* try next server */ }
+    }
   }
   const stale = cacheGetStale(key);
   if (stale) return stale;

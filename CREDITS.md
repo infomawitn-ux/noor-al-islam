@@ -4,3 +4,7 @@
   (https://commons.wikimedia.org/wiki/File:Adhan.ogg), released under CC0 (public domain dedication).
 - Prayer times and Hijri dates: Aladhan API. Weather: Open-Meteo. City search: OpenStreetMap Nominatim.
 - Font: Cairo (SIL Open Font License) via @fontsource/cairo.
+- Quran text: Tanzil (CC BY 3.0) via AlQuran.cloud; audio: islamic.network CDN; tafsir: AlQuran.cloud editions.
+- Maps: OpenStreetMap contributors (ODbL), NASA GIBS imagery, OpenSeaMap, RainViewer radar, Leaflet (BSD-2).
+- Places: OpenStreetMap data via Overpass API. Weather and marine: Open-Meteo.
+- Emergency numbers: `emergency-numbers` package (MIT), data from Wikipedia (CC BY-SA); verify before relying on them.

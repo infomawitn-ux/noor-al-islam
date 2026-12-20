@@ -25,3 +25,9 @@ main { padding-bottom: 64px; }
 .search { display:flex; gap:6px; } .search input { flex:1; }
 .page-input { width:70px; } .status { color:#ffb4a8; padding:4px 12px; }
 .brand { text-align:center; font-size:1.3rem; font-weight:700; color:var(--accent); padding:8px 0 4px; }
+.map { height:60vh; border-radius:16px; overflow:hidden; margin-bottom:12px; }
+.emg-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #ffffff22; }
+.emg-row a { color:var(--accent); font-weight:700; direction:ltr; }
+.place { padding:10px 0; border-bottom:1px solid #ffffff22; }
+.place-actions a { color:var(--accent); margin-inline-end:14px; }
+.card label { display:block; margin:4px 0; } .card select { width:100%; padding:8px; }
