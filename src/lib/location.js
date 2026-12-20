@@ -5,6 +5,7 @@ export class LocationUnavailable extends Error {}
 const LAST = 'lastLocation';
 
 async function nativePosition() {
+  if (!window.Capacitor?.isNativePlatform?.()) return null;
   try {
     const { Geolocation } = await import('@capacitor/geolocation');
     const p = await Geolocation.getCurrentPosition({ timeout: 10000 });

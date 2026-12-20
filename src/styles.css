@@ -1,5 +1,4 @@
 @import '@fontsource/cairo/400.css';
-@import '@fontsource/cairo/700.css';
 :root { --bg:#0b3d2e; --card:#14543f; --accent:#e8c872; --text:#f4f1e6; }
 * { box-sizing: border-box; }
 body { margin:0; font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); }

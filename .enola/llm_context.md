@@ -16,7 +16,7 @@
 
 ## Extraction Quality
 
-- Files parsed: **26** / 109 seen (0 file(s) + 4 directory tree(s) skipped by ignore globs)
+- Files parsed: **26** / 111 seen (0 file(s) + 6 directory tree(s) skipped by ignore globs)
 - Parse errors: 0
 
 ## Architecture Pattern
@@ -48,4 +48,4 @@ _No entry points detected._
 
 ---
 
-*Generated at 2026-12-20T15:25:14Z in 869.0025ms. 181 facts, 10 insights.*
+*Generated at 2026-12-20T15:35:40Z in 724.1608ms. 181 facts, 10 insights.*

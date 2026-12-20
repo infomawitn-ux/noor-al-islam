@@ -1,0 +1,222 @@
+[
+  {
+    "title": "Cyclic dependency detected (3 modules)",
+    "source": "cycles",
+    "description": "The following modules form a dependency cycle: src -\u003e src/lib -\u003e src/ui -\u003e src. This can cause initialization issues, make refactoring harder, and indicates tight coupling.",
+    "confidence": 1,
+    "evidence": [
+      {
+        "fact": "src",
+        "detail": "module \"src\" is part of the cycle",
+        "fact_id": "30b8324d15e62cc8e7ac79c1c993a66f"
+      },
+      {
+        "fact": "src/lib",
+        "detail": "module \"src/lib\" is part of the cycle",
+        "fact_id": "91acefd92483a76d0c04d81c5a78b9b8"
+      },
+      {
+        "fact": "src/ui",
+        "detail": "module \"src/ui\" is part of the cycle",
+        "fact_id": "0e89b06f19286f480e746eeb011cbbfe"
+      }
+    ],
+    "suggested_actions": [
+      "Introduce an interface to break the cycle",
+      "Extract shared types to a separate package",
+      "Consider merging tightly coupled modules"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/lib.weatherText (16)",
+    "source": "complexity-outliers",
+    "description": "\"src/lib.weatherText\" has a cyclomatic complexity of 16 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/lib/weather.js",
+        "symbol": "src/lib.weatherText",
+        "detail": "cyclomatic complexity 16 at line 3",
+        "line": 3,
+        "fact_id": "ccc2994dee073fd2ca04885f07e7ef21"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/ui.renderHome (11)",
+    "source": "complexity-outliers",
+    "description": "\"src/ui.renderHome\" has a cyclomatic complexity of 11 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/ui/home.js",
+        "symbol": "src/ui.renderHome",
+        "detail": "cyclomatic complexity 11 at line 13",
+        "line": 13,
+        "fact_id": "de830f958e747845d0dd37d473b11379"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function ..ViteConfig",
+    "source": "dead-code",
+    "description": "function \"..ViteConfig\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "vite.config.js",
+        "symbol": "..ViteConfig",
+        "detail": "function · unreferenced · vite.config.js:2",
+        "line": 2,
+        "fact_id": "87da4a798f893a1beee7abe5cedaf140"
+      },
+      {
+        "symbol": "..ViteConfig",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "87da4a798f893a1beee7abe5cedaf140"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: class android/app/src/main/java/app/alrafeeq.MainActivity",
+    "source": "dead-code",
+    "description": "class \"android/app/src/main/java/app/alrafeeq.MainActivity\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "android/app/src/main/java/app/alrafeeq/MainActivity.java",
+        "symbol": "android/app/src/main/java/app/alrafeeq.MainActivity",
+        "detail": "class · unreferenced · android/app/src/main/java/app/alrafeeq/MainActivity.java:7",
+        "line": 7,
+        "fact_id": "a6e1b2c1e14568fe954d03c86768aa34"
+      },
+      {
+        "symbol": "android/app/src/main/java/app/alrafeeq.MainActivity",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "a6e1b2c1e14568fe954d03c86768aa34"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Additional dead-code candidates: 15 more (see find_orphans)",
+    "source": "dead-code",
+    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 15 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
+    "confidence": 0.4,
+    "evidence": null,
+    "suggested_actions": [
+      "Run find_orphans with confidence=high and visibility=unexported for the safest cleanup set"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n²)): src/lib.scheduleAdhan",
+    "source": "performance",
+    "description": "Calls src/lib.fetchDay inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "src/lib/scheduler.js",
+        "symbol": "src/lib.scheduleAdhan",
+        "detail": "Calls src/lib.fetchDay inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 19,
+        "fact_id": "76df1f573d4615240ed12cb311cebc84"
+      },
+      {
+        "symbol": "src/lib.scheduleAdhan",
+        "detail": "call_in_loop=src/lib.fetchDay",
+        "fact_id": "76df1f573d4615240ed12cb311cebc84"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): android/app/src/main/assets/public/assets.a",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "android/app/src/main/assets/public/assets/scheduler-Gmn3QC-i.js",
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 2,
+        "fact_id": "7c0412591c8e8d25a05113365926ad54"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=6",
+        "fact_id": "7c0412591c8e8d25a05113365926ad54"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/lib.buildSchedule",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/lib/scheduler.js",
+        "symbol": "src/lib.buildSchedule",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 4,
+        "fact_id": "78610198e4275691061c8d5971ea3f97"
+      },
+      {
+        "symbol": "src/lib.buildSchedule",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=6",
+        "fact_id": "78610198e4275691061c8d5971ea3f97"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (compounded, O(n²)): src/lib.scheduleAdhan",
+    "source": "performance",
+    "description": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²). Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "file": "src/lib/scheduler.js",
+        "symbol": "src/lib.scheduleAdhan",
+        "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²).",
+        "line": 19,
+        "fact_id": "76df1f573d4615240ed12cb311cebc84"
+      },
+      {
+        "symbol": "src/lib.scheduleAdhan",
+        "detail": "src/lib.fetchDay (loop_depth=1)",
+        "fact_id": "76df1f573d4615240ed12cb311cebc84"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  }
+]
