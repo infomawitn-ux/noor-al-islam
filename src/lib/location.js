@@ -1,0 +1,47 @@
+import { cacheGetStale, cacheSet } from './cache.js';
+
+export class LocationUnavailable extends Error {}
+
+const LAST = 'lastLocation';
+
+async function nativePosition() {
+  try {
+    const { Geolocation } = await import('@capacitor/geolocation');
+    const p = await Geolocation.getCurrentPosition({ timeout: 10000 });
+    return { lat: p.coords.latitude, lon: p.coords.longitude };
+  } catch { return null; }
+}
+
+function webPosition() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
+      () => resolve(null),
+      { timeout: 10000 },
+    );
+  });
+}
+
+export function saveLocation(loc) {
+  cacheSet(LAST, loc, 3650 * 24 * 3600 * 1000);
+}
+
+export async function getLocation() {
+  const pos = (await nativePosition()) || (await webPosition());
+  if (pos) {
+    const loc = { ...pos, label: 'موقعي الحالي' };
+    saveLocation(loc);
+    return loc;
+  }
+  const last = cacheGetStale(LAST);
+  if (last) return last;
+  throw new LocationUnavailable('تعذر تحديد الموقع');
+}
+
+export async function searchCity(q) {
+  const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ar&q=${encodeURIComponent(q)}`);
+  if (!res.ok) return [];
+  const rows = await res.json();
+  return rows.map((r) => ({ lat: +r.lat, lon: +r.lon, label: r.display_name }));
+}
