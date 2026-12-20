@@ -28,20 +28,205 @@
     ]
   },
   {
-    "title": "Call-graph hotspot: android/app/src/main/assets/public/assets.n (fan-in 3, fan-out 8)",
+    "title": "High fan-in symbol: src/lib.cacheGetStale (8 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib.cacheGetStale\" is depended upon by 8 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/cache.js",
+        "symbol": "src/lib.cacheGetStale",
+        "detail": "8 symbols depend on this",
+        "line": 21,
+        "fact_id": "f6ce3bddc3c5a6c803a152dd0661d674"
+      },
+      {
+        "symbol": "src.load",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "ff71531a66c8180d71e6924db4c1e38c"
+      },
+      {
+        "symbol": "src/lib.countryFromLocation",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "f78b32bf5e66c1361cc9db42005ae722"
+      },
+      {
+        "symbol": "src/lib.fetchDay",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "11c917bd1bdb1467c6a7dc21773b5e8e"
+      },
+      {
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      },
+      {
+        "symbol": "src/lib.fetchProduct",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "6dc702fe9253686e076f9045df119327"
+      },
+      {
+        "symbol": "src/lib.fetchTafsir",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "70b65058553fcd4eeb2cee61305a4a53"
+      },
+      {
+        "symbol": "src/lib.fetchWeather",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "36348e311a1e5c2e9e4680ba3110907b"
+      },
+      {
+        "symbol": "src/lib.getLocation",
+        "detail": "depends on src/lib.cacheGetStale",
+        "fact_id": "4cae12f23e7e0c180828930eeec548f5"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: src/lib.cacheSet (8 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib.cacheSet\" is depended upon by 8 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/cache.js",
+        "symbol": "src/lib.cacheSet",
+        "detail": "8 symbols depend on this",
+        "line": 3,
+        "fact_id": "d4ff23b772821c0e986a14fb12f75248"
+      },
+      {
+        "symbol": "src.load",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "ff71531a66c8180d71e6924db4c1e38c"
+      },
+      {
+        "symbol": "src/lib.countryFromLocation",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "f78b32bf5e66c1361cc9db42005ae722"
+      },
+      {
+        "symbol": "src/lib.fetchDay",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "11c917bd1bdb1467c6a7dc21773b5e8e"
+      },
+      {
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      },
+      {
+        "symbol": "src/lib.fetchProduct",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "6dc702fe9253686e076f9045df119327"
+      },
+      {
+        "symbol": "src/lib.fetchTafsir",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "70b65058553fcd4eeb2cee61305a4a53"
+      },
+      {
+        "symbol": "src/lib.fetchWeather",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "36348e311a1e5c2e9e4680ba3110907b"
+      },
+      {
+        "symbol": "src/lib.saveLocation",
+        "detail": "depends on src/lib.cacheSet",
+        "fact_id": "4a15942337c22ee5097d8848f10132e4"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: android/app/src/main/assets/public/assets.a (fan-in 5, fan-out 13)",
     "source": "hotspots",
-    "description": "\"android/app/src/main/assets/public/assets.n\" is a pinch point: 3 symbols call into it and it calls out to 8 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "description": "\"android/app/src/main/assets/public/assets.a\" is a pinch point: 5 symbols call into it and it calls out to 13 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "android/app/src/main/assets/public/assets/guide-CIGj2nH2.js",
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "fan-in 5 × fan-out 13 = score 65",
+        "line": 1,
+        "fact_id": "161aedac7cfe39de7c37b1773053e7a0"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "calls into android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.i",
+        "detail": "calls into android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.n",
+        "detail": "calls into android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.o",
+        "detail": "calls into android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.s",
+        "detail": "calls into android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets",
+        "detail": "called by android/app/src/main/assets/public/assets.a",
+        "fact_id": "0bee3b1bb5912da8baee8f9f1c791f80"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.Error",
+        "detail": "called by android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.Number",
+        "detail": "called by android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.String",
+        "detail": "called by android/app/src/main/assets/public/assets.a"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "called by android/app/src/main/assets/public/assets.a"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: android/app/src/main/assets/public/assets.n (fan-in 4, fan-out 11)",
+    "source": "hotspots",
+    "description": "\"android/app/src/main/assets/public/assets.n\" is a pinch point: 4 symbols call into it and it calls out to 11 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
     "confidence": 0.7,
     "evidence": [
       {
         "file": "android/app/src/main/assets/public/assets/audio-B2dapN36.js",
         "symbol": "android/app/src/main/assets/public/assets.n",
-        "detail": "fan-in 3 × fan-out 8 = score 24",
+        "detail": "fan-in 4 × fan-out 11 = score 44",
         "line": 1,
         "fact_id": "36c1c5f8b1e788145c3239c058cf6aba"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "calls into android/app/src/main/assets/public/assets.n"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.n",
         "detail": "calls into android/app/src/main/assets/public/assets.n"
       },
       {
@@ -68,7 +253,7 @@
       {
         "symbol": "android/app/src/main/assets/public/assets.c",
         "detail": "called by android/app/src/main/assets/public/assets.n",
-        "fact_id": "7b546040768ef764153720981335046f"
+        "fact_id": "0d43d554c72ac9824d1966d66da1fe26"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.d",
@@ -82,17 +267,17 @@
     ]
   },
   {
-    "title": "Call-graph hotspot: android/app/src/main/assets/public/assets.i (fan-in 3, fan-out 6)",
+    "title": "Call-graph hotspot: android/app/src/main/assets/public/assets.i (fan-in 3, fan-out 7)",
     "source": "hotspots",
-    "description": "\"android/app/src/main/assets/public/assets.i\" is a pinch point: 3 symbols call into it and it calls out to 6 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "description": "\"android/app/src/main/assets/public/assets.i\" is a pinch point: 3 symbols call into it and it calls out to 7 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
     "confidence": 0.7,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/quran-CjiLC7nB.js",
+        "file": "android/app/src/main/assets/public/assets/guide-CIGj2nH2.js",
         "symbol": "android/app/src/main/assets/public/assets.i",
-        "detail": "fan-in 3 × fan-out 6 = score 18",
+        "detail": "fan-in 3 × fan-out 7 = score 21",
         "line": 1,
-        "fact_id": "3e42f38abbbb3493c7e64c7686e061d9"
+        "fact_id": "bea17d496544c2a94ed6310ef6bf8075"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.a",
@@ -116,69 +301,16 @@
         "detail": "called by android/app/src/main/assets/public/assets.i"
       },
       {
+        "symbol": "android/app/src/main/assets/public/assets.String",
+        "detail": "called by android/app/src/main/assets/public/assets.i"
+      },
+      {
         "symbol": "android/app/src/main/assets/public/assets.a",
         "detail": "called by android/app/src/main/assets/public/assets.i"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.fetch",
         "detail": "called by android/app/src/main/assets/public/assets.i"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.i",
-        "detail": "called by android/app/src/main/assets/public/assets.i"
-      }
-    ],
-    "suggested_actions": [
-      "Add focused tests around this chokepoint before refactoring",
-      "Consider decomposing it so call paths don't all funnel through one symbol",
-      "Verify it isn't doing orchestration that belongs in callers"
-    ]
-  },
-  {
-    "title": "Call-graph hotspot: android/app/src/main/assets/public/assets.a (fan-in 4, fan-out 4)",
-    "source": "hotspots",
-    "description": "\"android/app/src/main/assets/public/assets.a\" is a pinch point: 4 symbols call into it and it calls out to 4 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
-    "confidence": 0.7,
-    "evidence": [
-      {
-        "file": "android/app/src/main/assets/public/assets/quran-B9Lml_i7.js",
-        "symbol": "android/app/src/main/assets/public/assets.a",
-        "detail": "fan-in 4 × fan-out 4 = score 16",
-        "line": 1,
-        "fact_id": "35d6923e222baae7fb897275c13dcb06"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.i",
-        "detail": "calls into android/app/src/main/assets/public/assets.a"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.n",
-        "detail": "calls into android/app/src/main/assets/public/assets.a"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.o",
-        "detail": "calls into android/app/src/main/assets/public/assets.a"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.s",
-        "detail": "calls into android/app/src/main/assets/public/assets.a"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets",
-        "detail": "called by android/app/src/main/assets/public/assets.a",
-        "fact_id": "0bee3b1bb5912da8baee8f9f1c791f80"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.String",
-        "detail": "called by android/app/src/main/assets/public/assets.a"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.i",
-        "detail": "called by android/app/src/main/assets/public/assets.a"
-      },
-      {
-        "symbol": "android/app/src/main/assets/public/assets.n",
-        "detail": "called by android/app/src/main/assets/public/assets.a"
       }
     ],
     "suggested_actions": [
@@ -194,11 +326,11 @@
     "confidence": 0.7,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/quran-B9Lml_i7.js",
+        "file": "android/app/src/main/assets/public/assets/quran-DZz6-BK2.js",
         "symbol": "android/app/src/main/assets/public/assets.u",
         "detail": "cyclomatic complexity 45 at line 1",
         "line": 1,
-        "fact_id": "d09eadf836f14fde8e61ce9d03148b93"
+        "fact_id": "cd96cbf33c456a8517348319b8f3a894"
       }
     ],
     "suggested_actions": [
@@ -225,6 +357,109 @@
       "Extract guard clauses and nested branches into helper functions",
       "Replace deep conditionals with table/strategy dispatch where possible",
       "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/lib.assessHalal (29)",
+    "source": "complexity-outliers",
+    "description": "\"src/lib.assessHalal\" has a cyclomatic complexity of 29 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/lib/halal.js",
+        "symbol": "src/lib.assessHalal",
+        "detail": "cyclomatic complexity 29 at line 19",
+        "line": 19,
+        "fact_id": "e65e020d8719eebb8df74df36e04be92"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: android/app/src/main/assets/public/assets.a (24)",
+    "source": "complexity-outliers",
+    "description": "\"android/app/src/main/assets/public/assets.a\" has a cyclomatic complexity of 24 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "android/app/src/main/assets/public/assets/product-C_YMkR7X.js",
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "cyclomatic complexity 24 at line 1",
+        "line": 1,
+        "fact_id": "1e52da57dd891dbc4f9d7ad7740c5c88"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/lib.fetchProduct (24)",
+    "source": "complexity-outliers",
+    "description": "\"src/lib.fetchProduct\" has a cyclomatic complexity of 24 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/lib/product.js",
+        "symbol": "src/lib.fetchProduct",
+        "detail": "cyclomatic complexity 24 at line 10",
+        "line": 10,
+        "fact_id": "6dc702fe9253686e076f9045df119327"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/lib.assessHealth (21)",
+    "source": "complexity-outliers",
+    "description": "\"src/lib.assessHealth\" has a cyclomatic complexity of 21 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/lib/health.js",
+        "symbol": "src/lib.assessHealth",
+        "detail": "cyclomatic complexity 21 at line 4",
+        "line": 4,
+        "fact_id": "a9ff46c477c481ece7728350443bd689"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/lib.cameraSupported",
+    "source": "dead-code",
+    "description": "function \"src/lib.cameraSupported\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/lib/camera.js",
+        "symbol": "src/lib.cameraSupported",
+        "detail": "function · isolated · src/lib/camera.js:2",
+        "line": 2,
+        "fact_id": "e52c6dc2beeefb4751aa66919dbf22db"
+      },
+      {
+        "symbol": "src/lib.cameraSupported",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "e52c6dc2beeefb4751aa66919dbf22db"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
     ]
   },
   {
@@ -274,13 +509,60 @@
     ]
   },
   {
-    "title": "Additional dead-code candidates: 27 more (see find_orphans)",
+    "title": "Dead code candidate: function src/lib.startCamera",
     "source": "dead-code",
-    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 27 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
+    "description": "function \"src/lib.startCamera\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/lib/camera.js",
+        "symbol": "src/lib.startCamera",
+        "detail": "function · unreferenced · src/lib/camera.js:6",
+        "line": 6,
+        "fact_id": "8c6ab3ba77c5db4e1f3131a2c4258583"
+      },
+      {
+        "symbol": "src/lib.startCamera",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "8c6ab3ba77c5db4e1f3131a2c4258583"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Additional dead-code candidates: 37 more (see find_orphans)",
+    "source": "dead-code",
+    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 37 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
     "confidence": 0.4,
     "evidence": null,
     "suggested_actions": [
       "Run find_orphans with confidence=high and visibility=unexported for the safest cleanup set"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n³)): src/lib.fetchPlaces",
+    "source": "performance",
+    "description": "Calls src/lib.fetch inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "src/lib/places.js",
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "Calls src/lib.fetch inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 57,
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      },
+      {
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "call_in_loop=src/lib.fetch",
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
     ]
   },
   {
@@ -290,16 +572,16 @@
     "confidence": 0.9,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/quran-B9Lml_i7.js",
+        "file": "android/app/src/main/assets/public/assets/quran-DZz6-BK2.js",
         "symbol": "android/app/src/main/assets/public/assets.u",
         "detail": "Calls android/app/src/main/assets/public/assets.s inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
         "line": 1,
-        "fact_id": "d09eadf836f14fde8e61ce9d03148b93"
+        "fact_id": "cd96cbf33c456a8517348319b8f3a894"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.u",
         "detail": "call_in_loop=android/app/src/main/assets/public/assets.s",
-        "fact_id": "d09eadf836f14fde8e61ce9d03148b93"
+        "fact_id": "cd96cbf33c456a8517348319b8f3a894"
       }
     ],
     "suggested_actions": [
@@ -324,6 +606,61 @@
         "symbol": "src/lib.scheduleAdhan",
         "detail": "call_in_loop=src/lib.fetchDay",
         "fact_id": "76df1f573d4615240ed12cb311cebc84"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (compounded, O(n³)): src/lib.fetchPlaces",
+    "source": "performance",
+    "description": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n³). Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "file": "src/lib/places.js",
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n³).",
+        "line": 57,
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      },
+      {
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "src/lib.parsePlaces (loop_depth=1)",
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): android/app/src/main/assets/public/assets.a",
+    "source": "performance",
+    "description": "Calls android/app/src/main/assets/public/assets.r, android/app/src/main/assets/public/assets.i, android/app/src/main/assets/public/assets.n inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "android/app/src/main/assets/public/assets/guide-CIGj2nH2.js",
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "Calls android/app/src/main/assets/public/assets.r, android/app/src/main/assets/public/assets.i, android/app/src/main/assets/public/assets.n inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 1,
+        "fact_id": "161aedac7cfe39de7c37b1773053e7a0"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "call_in_loop=android/app/src/main/assets/public/assets.r"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "call_in_loop=android/app/src/main/assets/public/assets.i"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.a",
+        "detail": "call_in_loop=android/app/src/main/assets/public/assets.n"
       }
     ],
     "suggested_actions": [
@@ -359,17 +696,40 @@
     ]
   },
   {
+    "title": "Performance risk (call-in-loop, O(n)): android/app/src/main/assets/public/assets.n",
+    "source": "performance",
+    "description": "Calls android/app/src/main/assets/public/assets.n inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "android/app/src/main/assets/public/assets/camera-CoT6cwS8.js",
+        "symbol": "android/app/src/main/assets/public/assets.n",
+        "detail": "Calls android/app/src/main/assets/public/assets.n inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 1,
+        "fact_id": "15f58c4ae8c3a29ce371c4aa42776d40"
+      },
+      {
+        "symbol": "android/app/src/main/assets/public/assets.n",
+        "detail": "call_in_loop=android/app/src/main/assets/public/assets.n"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
     "title": "Performance risk (call-in-loop, O(n)): android/app/src/main/assets/public/assets.o",
     "source": "performance",
     "description": "Calls android/app/src/main/assets/public/assets.a inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
     "confidence": 0.9,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/quran-B9Lml_i7.js",
+        "file": "android/app/src/main/assets/public/assets/quran-DZz6-BK2.js",
         "symbol": "android/app/src/main/assets/public/assets.o",
         "detail": "Calls android/app/src/main/assets/public/assets.a inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
         "line": 1,
-        "fact_id": "788ce9674e804d520f84d9fab4700d9c"
+        "fact_id": "481d134d41b43162926636ac9a9f1948"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.o",
@@ -384,19 +744,19 @@
   {
     "title": "Performance risk (call-in-loop, O(n)): android/app/src/main/assets/public/assets.s",
     "source": "performance",
-    "description": "Calls android/app/src/main/assets/public/assets.n inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "description": "Calls android/app/src/main/assets/public/assets.r inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
     "confidence": 0.9,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/scheduler-D8WhSNQE.js",
+        "file": "android/app/src/main/assets/public/assets/scheduler-D05y7_O7.js",
         "symbol": "android/app/src/main/assets/public/assets.s",
-        "detail": "Calls android/app/src/main/assets/public/assets.n inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "detail": "Calls android/app/src/main/assets/public/assets.r inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
         "line": 2,
-        "fact_id": "dade9d83e81bd7e7b45d5f833d6f9b35"
+        "fact_id": "a7fa9d18b8dd7adaead011129f95c9b1"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.s",
-        "detail": "call_in_loop=android/app/src/main/assets/public/assets.n"
+        "detail": "call_in_loop=android/app/src/main/assets/public/assets.r"
       }
     ],
     "suggested_actions": [
@@ -411,15 +771,39 @@
     "confidence": 0.8,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/scheduler-D8WhSNQE.js",
+        "file": "android/app/src/main/assets/public/assets/scheduler-D05y7_O7.js",
         "symbol": "android/app/src/main/assets/public/assets.o",
         "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
         "line": 2,
-        "fact_id": "914b7800f9441582c308343205a1a0d1"
+        "fact_id": "e1c1c44b80df4b7b30c7c92575694e77"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.o",
         "detail": "loop_depth=2, loop_count=2, cyclomatic=6"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/lib.assessHalal",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/lib/halal.js",
+        "symbol": "src/lib.assessHalal",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 19,
+        "fact_id": "e65e020d8719eebb8df74df36e04be92"
+      },
+      {
+        "symbol": "src/lib.assessHalal",
+        "detail": "loop_depth=2, loop_count=7, cyclomatic=29",
+        "fact_id": "e65e020d8719eebb8df74df36e04be92"
       }
     ],
     "suggested_actions": [
@@ -452,22 +836,46 @@
     ]
   },
   {
+    "title": "Performance risk (nested-loop, O(n²)): src/lib.fetchPlaces",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/lib/places.js",
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 57,
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      },
+      {
+        "symbol": "src/lib.fetchPlaces",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=8",
+        "fact_id": "fb6b64d115d360c0f20ecf79be23ce5a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
     "title": "Performance risk (compounded, O(n²)): android/app/src/main/assets/public/assets.u",
     "source": "performance",
     "description": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²). Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
     "confidence": 0.55,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/quran-B9Lml_i7.js",
+        "file": "android/app/src/main/assets/public/assets/quran-DZz6-BK2.js",
         "symbol": "android/app/src/main/assets/public/assets.u",
         "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²).",
         "line": 1,
-        "fact_id": "d09eadf836f14fde8e61ce9d03148b93"
+        "fact_id": "cd96cbf33c456a8517348319b8f3a894"
       },
       {
         "symbol": "android/app/src/main/assets/public/assets.u",
         "detail": "android/app/src/main/assets/public/assets.s (loop_depth=1)",
-        "fact_id": "d09eadf836f14fde8e61ce9d03148b93"
+        "fact_id": "cd96cbf33c456a8517348319b8f3a894"
       }
     ],
     "suggested_actions": [

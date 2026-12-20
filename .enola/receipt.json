@@ -1,14 +1,14 @@
 {
-  "snapshot_id": "sha256:e43b71e918e285423c6e7cc748948ac1f613026f4bc1d7f26f12c26e02267d10",
+  "snapshot_id": "sha256:9bc1062dde1c05e60227554f9ee492648a12eac3663dabd5187a141ed6c208a3",
   "format_version": 1,
   "enola_version": "0.4.21",
   "extractor_version": "v270",
-  "generated_at": "2026-12-20T18:16:35Z",
-  "duration": "620.6422ms",
+  "generated_at": "2026-12-20T19:34:17Z",
+  "duration": "1.0411748s",
   "repo_path": "C:\\Lavoro su Claude\\APP",
   "git": {
     "ref": "phase1-prayer-home",
-    "commit": "ea317598e49682948cf8a41933287e3f63d53e0c",
+    "commit": "7ffac9dc819152a16bf08741402d3cf08e121e7c",
     "dirty": false
   },
   "extractors": [
@@ -47,15 +47,15 @@
   "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
   "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
   "output_hashes": {
-    "facts.jsonl": "sha256:8f6c93b283f20a19202766e9920f55af2e2eefb73acdef04948fd2be3ef4f1a2",
-    "insights.json": "sha256:8e7f679cf572e7aec1e00a3c45a68d95920c920438bfc0f70f84f64da7f83c3c",
-    "llm_context.md": "sha256:ca4ba4999de8db030ee64095eea20fdd01d8143f70ee5f79d0391711df03e21e"
+    "facts.jsonl": "sha256:69a2391525ccc0a80994de3796b87cf7124a3e2861219ff332ecc98cf02b1c3c",
+    "insights.json": "sha256:0c4620addf374a7eebfd107c7e8c00e7d76b1a59440ff2c96eeb2222a7e0f6bc",
+    "llm_context.md": "sha256:66fd335322efb60e88aff84235b326184aa192d784995d41934dd52aadbdb8ee"
   },
-  "fact_count": 296,
-  "insight_count": 20,
+  "fact_count": 438,
+  "insight_count": 34,
   "quality": {
-    "files_seen": 136,
-    "files_parsed": 48,
+    "files_seen": 168,
+    "files_parsed": 73,
     "files_skipped": 0,
     "dirs_skipped": 6,
     "skipped_sample": [
@@ -67,7 +67,7 @@
       "node_modules/ (glob: **/node_modules/**)"
     ],
     "parse_errors": 0,
-    "heuristic_insights": 19,
+    "heuristic_insights": 33,
     "coverage": {
       "services_total": 0,
       "coverage_gaps": 0,
@@ -76,20 +76,20 @@
       "extraction_unresolved": 5
     },
     "census": {
-      "files_walked": 136,
-      "parsed": 48,
+      "files_walked": 168,
+      "parsed": 73,
       "excluded_by_ignore": 0,
-      "excluded_by_kind": 78,
+      "excluded_by_kind": 80,
       "excluded_kinds": {
         "(no extension)": 1,
         ".apk": 1,
         ".bat": 1,
-        ".css": 2,
+        ".css": 3,
         ".gitignore": 3,
         ".gitkeep": 2,
         ".gradle": 7,
         ".jar": 1,
-        ".json": 5,
+        ".json": 6,
         ".ogg": 1,
         ".png": 30,
         ".pro": 1,
@@ -99,11 +99,11 @@
         ".woff2": 3,
         ".xml": 12
       },
-      "skipped_with_cause": 10,
+      "skipped_with_cause": 15,
       "top_skip_causes": [
         {
           "cause": "claimed by typescript, no facts emitted",
-          "count": 9
+          "count": 14
         },
         {
           "cause": "claimed by manifests, no facts emitted",

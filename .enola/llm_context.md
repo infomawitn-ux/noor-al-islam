@@ -7,20 +7,20 @@
 | `.` | typescript | 1 | 1 |
 | `android/app/src/androidTest/java/com/getcapacitor/myapp` | java | 2 | 2 |
 | `android/app/src/main/assets/public` | typescript | 1 | 0 |
-| `android/app/src/main/assets/public/assets` | typescript | 27 | 13 |
+| `android/app/src/main/assets/public/assets` | typescript | 38 | 21 |
 | `android/app/src/main/java/app/alrafeeq` | java | 2 | 1 |
 | `android/app/src/test/java/com/getcapacitor/myapp` | java | 2 | 2 |
 | `public` | typescript | 1 | 0 |
 | `scripts` | typescript | 5 | 0 |
-| `src` | typescript | 12 | 4 |
-| `src/lib` | typescript | 38 | 27 |
-| `src/ui` | typescript | 10 | 4 |
-| `tests` | typescript | 12 | 0 |
+| `src` | typescript | 15 | 4 |
+| `src/lib` | typescript | 68 | 46 |
+| `src/ui` | typescript | 19 | 7 |
+| `tests` | typescript | 19 | 0 |
 | `tests/fixtures` | typescript | 1 | 1 |
 
 ## Extraction Quality
 
-- Files parsed: **48** / 136 seen (0 file(s) + 6 directory tree(s) skipped by ignore globs)
+- Files parsed: **73** / 168 seen (0 file(s) + 6 directory tree(s) skipped by ignore globs)
 - Parse errors: 0
 
 ## Architecture Pattern
@@ -52,4 +52,4 @@ _No entry points detected._
 
 ---
 
-*Generated at 2026-12-20T18:16:35Z in 620.6422ms. 296 facts, 20 insights.*
+*Generated at 2026-12-20T19:34:17Z in 1.0411748s. 438 facts, 34 insights.*

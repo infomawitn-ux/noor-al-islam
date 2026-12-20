@@ -1,14 +1,14 @@
 {
-  "snapshot_id": "sha256:8a1623e9c12db2932f6589a58c448443af19dedded808fcf0ab3ebb849a1f5b9",
+  "snapshot_id": "sha256:e43b71e918e285423c6e7cc748948ac1f613026f4bc1d7f26f12c26e02267d10",
   "format_version": 1,
   "enola_version": "0.4.21",
   "extractor_version": "v270",
-  "generated_at": "2026-12-20T18:01:46Z",
-  "duration": "593.7333ms",
+  "generated_at": "2026-12-20T18:16:35Z",
+  "duration": "620.6422ms",
   "repo_path": "C:\\Lavoro su Claude\\APP",
   "git": {
     "ref": "phase1-prayer-home",
-    "commit": "9a69cc3cbb3c5588dab38ad56eb236f433adbae1",
+    "commit": "ea317598e49682948cf8a41933287e3f63d53e0c",
     "dirty": false
   },
   "extractors": [
@@ -47,15 +47,15 @@
   "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
   "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
   "output_hashes": {
-    "facts.jsonl": "sha256:291ac19a2398fbb1517edac8f3f464046acb6f27a26c105427139087a8b26f37",
-    "insights.json": "sha256:4bd505993111e8076a2e5e2b16fa3765514d67fd0c0e5b005312a5063c38849a",
-    "llm_context.md": "sha256:9985bc019423f7ada27af678db2fd99a2ae42c23c18d3ff4cd6e875d5e1530cb"
+    "facts.jsonl": "sha256:8f6c93b283f20a19202766e9920f55af2e2eefb73acdef04948fd2be3ef4f1a2",
+    "insights.json": "sha256:8e7f679cf572e7aec1e00a3c45a68d95920c920438bfc0f70f84f64da7f83c3c",
+    "llm_context.md": "sha256:ca4ba4999de8db030ee64095eea20fdd01d8143f70ee5f79d0391711df03e21e"
   },
-  "fact_count": 196,
-  "insight_count": 10,
+  "fact_count": 296,
+  "insight_count": 20,
   "quality": {
-    "files_seen": 117,
-    "files_parsed": 31,
+    "files_seen": 136,
+    "files_parsed": 48,
     "files_skipped": 0,
     "dirs_skipped": 6,
     "skipped_sample": [
@@ -67,7 +67,7 @@
       "node_modules/ (glob: **/node_modules/**)"
     ],
     "parse_errors": 0,
-    "heuristic_insights": 9,
+    "heuristic_insights": 19,
     "coverage": {
       "services_total": 0,
       "coverage_gaps": 0,
@@ -76,10 +76,10 @@
       "extraction_unresolved": 5
     },
     "census": {
-      "files_walked": 117,
-      "parsed": 31,
+      "files_walked": 136,
+      "parsed": 48,
       "excluded_by_ignore": 0,
-      "excluded_by_kind": 76,
+      "excluded_by_kind": 78,
       "excluded_kinds": {
         "(no extension)": 1,
         ".apk": 1,
@@ -89,7 +89,7 @@
         ".gitkeep": 2,
         ".gradle": 7,
         ".jar": 1,
-        ".json": 3,
+        ".json": 5,
         ".ogg": 1,
         ".png": 30,
         ".pro": 1,
