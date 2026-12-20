@@ -33,3 +33,22 @@ describe('audio', () => {
     expect(ev.type).toBe('error');
   });
 });
+
+describe('audio feedback', () => {
+  it('reports playing, slow start and the failure reason', async () => {
+    vi.useFakeTimers();
+    const listeners = {};
+    const fake = { set src(v) {}, addEventListener: (e, f) => { listeners[e] = f; }, play: () => Promise.resolve(), pause() {}, error: { code: 4 } };
+    const p = createPlayer(() => fake);
+    const types = [];
+    p.playRange('ar.alafasy', 8, 8, (e) => types.push(e));
+    vi.advanceTimersByTime(10001);
+    expect(types.some((e) => e.type === 'slow')).toBe(true);
+    listeners.playing();
+    expect(types.some((e) => e.type === 'playing')).toBe(true);
+    listeners.error();
+    expect(types.at(-1)).toEqual({ type: 'error', reason: 'media4' });
+    p.stop();
+    vi.useRealTimers();
+  });
+});

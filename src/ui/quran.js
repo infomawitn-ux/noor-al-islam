@@ -99,9 +99,11 @@ export function mountQuran(root, deps) {
       const to = act === 'play' ? from : Number(b.dataset.to);
       status('');
       player.playRange(prefs.reciter, from, to, (ev) => {
-        if (ev.type === 'ayah') mark(ev.global);
-        if (ev.type === 'error') status('تعذر تشغيل الصوت. تحقق من الإنترنت.');
-        if (ev.type === 'done') mark(null);
+        if (ev.type === 'ayah') { mark(ev.global); status('جارٍ تحميل الصوت…'); }
+        if (ev.type === 'playing') status('');
+        if (ev.type === 'slow') status('الصوت لا يصل بعد. تحقق من الإنترنت أو جرّب قارئاً آخر من الإعدادات.');
+        if (ev.type === 'error') status(`تعذر تشغيل الصوت${ev.reason ? ' (' + ev.reason + ')' : ''}. تحقق من الإنترنت أو جرّب قارئاً آخر.`);
+        if (ev.type === 'done') { mark(null); status(''); }
       });
     } else if (act === 'tafsir') {
       const g = Number(b.dataset.g);
