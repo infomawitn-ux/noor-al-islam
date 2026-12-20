@@ -52,3 +52,14 @@ describe('audio feedback', () => {
     vi.useRealTimers();
   });
 });
+
+describe('reciter bitrates', () => {
+  it('uses the bitrate each reciter is actually hosted at', () => {
+    expect(ayahAudioUrl('ar.alafasy', 8)).toContain('/128/');
+    expect(ayahAudioUrl('ar.abdurrahmaansudais', 8)).toContain('/64/');
+    expect(ayahAudioUrl('ar.ibrahimakhbar', 8)).toContain('/32/');
+  });
+  it('every reciter resolves to a url with its own bitrate', () => {
+    for (const r of RECITERS) expect(ayahAudioUrl(r.id, 100)).toContain(`/${r.bitrate ?? 128}/${r.id}/100.mp3`);
+  });
+});

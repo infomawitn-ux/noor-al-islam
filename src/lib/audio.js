@@ -1,21 +1,24 @@
 export const RECITERS = [
   { id: 'ar.alafasy', name: 'مشاري العفاسي' },
-  { id: 'ar.abdurrahmaansudais', name: 'عبد الرحمن السديس' },
+  { id: 'ar.abdurrahmaansudais', name: 'عبد الرحمن السديس', bitrate: 64 },
   { id: 'ar.husary', name: 'محمود خليل الحصري' },
-  { id: 'ar.abdulsamad', name: 'عبد الباسط عبد الصمد' },
+  { id: 'ar.abdulsamad', name: 'عبد الباسط عبد الصمد', bitrate: 64 },
   { id: 'ar.mahermuaiqly', name: 'ماهر المعيقلي' },
-  { id: 'ar.saoodshuraym', name: 'سعود الشريم' },
+  { id: 'ar.saoodshuraym', name: 'سعود الشريم', bitrate: 64 },
   { id: 'ar.hudhaify', name: 'علي الحذيفي' },
   { id: 'ar.shaatree', name: 'أبو بكر الشاطري' },
   { id: 'ar.ahmedajamy', name: 'أحمد العجمي' },
   { id: 'ar.muhammadayyoub', name: 'محمد أيوب' },
   { id: 'ar.muhammadjibreel', name: 'محمد جبريل' },
-  { id: 'ar.hanirifai', name: 'هاني الرفاعي' },
-  { id: 'ar.ibrahimakhbar', name: 'إبراهيم الأخضر' },
-  { id: 'ar.aymanswoaid', name: 'أيمن سويد' },
+  { id: 'ar.hanirifai', name: 'هاني الرفاعي', bitrate: 64 },
+  { id: 'ar.ibrahimakhbar', name: 'إبراهيم الأخضر', bitrate: 32 },
+  { id: 'ar.aymanswoaid', name: 'أيمن سويد', bitrate: 64 },
 ];
 
-export function ayahAudioUrl(edition, global, bitrate = 128) {
+// Not every reciter is hosted at every bitrate: a wrong one answers 403.
+export const bitrateFor = (edition) => RECITERS.find((r) => r.id === edition)?.bitrate ?? 128;
+
+export function ayahAudioUrl(edition, global, bitrate = bitrateFor(edition)) {
   return `https://cdn.islamic.network/quran/audio/${bitrate}/${edition}/${global}.mp3`;
 }
 
