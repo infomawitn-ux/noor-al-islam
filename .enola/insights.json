@@ -114,9 +114,9 @@
     ]
   },
   {
-    "title": "Additional dead-code candidates: 15 more (see find_orphans)",
+    "title": "Additional dead-code candidates: 17 more (see find_orphans)",
     "source": "dead-code",
-    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 15 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
+    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 17 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
     "confidence": 0.4,
     "evidence": null,
     "suggested_actions": [
@@ -133,7 +133,7 @@
         "file": "src/lib/scheduler.js",
         "symbol": "src/lib.scheduleAdhan",
         "detail": "Calls src/lib.fetchDay inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
-        "line": 19,
+        "line": 20,
         "fact_id": "76df1f573d4615240ed12cb311cebc84"
       },
       {
@@ -148,22 +148,22 @@
     ]
   },
   {
-    "title": "Performance risk (nested-loop, O(n²)): android/app/src/main/assets/public/assets.a",
+    "title": "Performance risk (nested-loop, O(n²)): android/app/src/main/assets/public/assets.o",
     "source": "performance",
     "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
     "confidence": 0.8,
     "evidence": [
       {
-        "file": "android/app/src/main/assets/public/assets/scheduler-Gmn3QC-i.js",
-        "symbol": "android/app/src/main/assets/public/assets.a",
+        "file": "android/app/src/main/assets/public/assets/scheduler-Ddy61LZ8.js",
+        "symbol": "android/app/src/main/assets/public/assets.o",
         "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
         "line": 2,
-        "fact_id": "7c0412591c8e8d25a05113365926ad54"
+        "fact_id": "7480ff13623aab37d6a756ae5bf794fc"
       },
       {
-        "symbol": "android/app/src/main/assets/public/assets.a",
+        "symbol": "android/app/src/main/assets/public/assets.o",
         "detail": "loop_depth=2, loop_count=2, cyclomatic=6",
-        "fact_id": "7c0412591c8e8d25a05113365926ad54"
+        "fact_id": "7480ff13623aab37d6a756ae5bf794fc"
       }
     ],
     "suggested_actions": [
@@ -181,7 +181,7 @@
         "file": "src/lib/scheduler.js",
         "symbol": "src/lib.buildSchedule",
         "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
-        "line": 4,
+        "line": 5,
         "fact_id": "78610198e4275691061c8d5971ea3f97"
       },
       {
@@ -205,7 +205,7 @@
         "file": "src/lib/scheduler.js",
         "symbol": "src/lib.scheduleAdhan",
         "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²).",
-        "line": 19,
+        "line": 20,
         "fact_id": "76df1f573d4615240ed12cb311cebc84"
       },
       {
