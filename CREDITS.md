@@ -8,3 +8,4 @@
 - Maps: OpenStreetMap contributors (ODbL), NASA GIBS imagery, OpenSeaMap, RainViewer radar, Leaflet (BSD-2).
 - Places: OpenStreetMap data via Overpass API. Weather and marine: Open-Meteo.
 - Emergency numbers: `emergency-numbers` package (MIT), data from Wikipedia (CC BY-SA); verify before relying on them.
+- Product data: Open Food Facts (ODbL / DbCL); halal and health notes are heuristic and advisory only. Barcode decoding: ZXing (Apache-2.0).

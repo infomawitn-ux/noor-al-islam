@@ -13,12 +13,14 @@ app.innerHTML = `
     <section id="quran" hidden></section>
     <section id="map-tab" hidden></section>
     <section id="guide" hidden></section>
+    <section id="scan" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active">الصلاة</button>
     <button data-tab="quran">القرآن</button>
     <button data-tab="map-tab">الخريطة</button>
     <button data-tab="guide">الدليل</button>
+    <button data-tab="scan">المنتجات</button>
   </nav>`;
 const root = document.getElementById('home');
 let currentLoc = null;
@@ -51,6 +53,13 @@ const mounters = {
     ]);
     mountGuide(el, { getLocation: locationForTabs, fetchPlaces, countryFromLocation, emergencyFor });
   },
+};
+
+mounters.scan = async (el) => {
+  const [{ mountScanner }, { fetchProduct }, cam] = await Promise.all([
+    import('./ui/scanner.js'), import('./lib/product.js'), import('./lib/camera.js'),
+  ]);
+  mountScanner(el, { fetchProduct, startCamera: cam.cameraSupported() ? cam.startCamera : null });
 };
 
 app.querySelector('.tabs').addEventListener('click', async (e) => {
