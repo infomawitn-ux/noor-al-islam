@@ -1,0 +1,663 @@
+{
+  "repo_path": "C:\\Lavoro su Claude\\APP",
+  "repo_label": "APP",
+  "generated_at": "2026-12-20T15:25:14Z",
+  "duration": "869.0025ms",
+  "extractors": [
+    "manifests",
+    "mdintent",
+    "java",
+    "typescript"
+  ],
+  "explainers": [
+    "cycles",
+    "layers",
+    "crossrepo",
+    "coverage",
+    "unused-routes",
+    "domain",
+    "query-loops",
+    "dead-methods",
+    "entry-points",
+    "messaging-coverage",
+    "god-class",
+    "hotspots",
+    "dependency-depth",
+    "exported-surface",
+    "complexity-outliers",
+    "intent",
+    "constraints",
+    "vendored-candidates",
+    "import-closure",
+    "package-metrics",
+    "dead-code",
+    "performance"
+  ],
+  "renderers": [
+    "llm_context"
+  ],
+  "file_hashes": [
+    {
+      "path": "android/app/src/main/assets/capacitor.plugins.json",
+      "hash": "b1e3152f514c0d7d10b44e2900b128e7555fcf800e6662e3ee5b2e3846655043",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/location-button-Ditn3d3n.js",
+      "hash": "c8517423504f307d65738155c637131b5435b0bcb13979ca892f6123ffc06943",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "hash": "58e78a618778926b1f6d9472a6468de878de8530970934e94aab5ba4ba08cc00",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "hash": "1ee4cd9ff371dcb2e3938097e434f6fb8731688ed7165e61fc63693ad5b2f455",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "hash": "18ebba36575e9461347ee67361b23caf095f158ee85dbefe1b83a4669ba5bd6c",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/build.gradle",
+      "hash": "8c00be8c8e99761a72dff52bea0701c7171d687af16c9ed3403b906d82ea313f",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/gradlew.bat",
+      "hash": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "src/lib/dates.js",
+      "hash": "8b21c472f39114a0f5e613da085764a9e6e272bc1c7664846649082d8484817e",
+      "mod_time": "2026-12-20T15:15:30Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-ext-400-normal-C_BIE9Qe.woff",
+      "hash": "9f3248a3bc93718d1371063f7a8ed4bf68ef57c73a7bad3a280739f15cd3777f",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-hdpi/splash.png",
+      "hash": "08cc34ad7713fe7ed58bceaa37b2387b670c53cd60264b4bd6442db3098e75dc",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/values/ic_launcher_background.xml",
+      "hash": "cd40bafe618ff506f4088778b135cb4faa15f25e0c9b475e22d730c74b7be115",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/xml/file_paths.xml",
+      "hash": "a46ed43ef65c90cb6778f4581decf3556e3f0055aad8f36d69dae16f9a0e99aa",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "src/lib/location.js",
+      "hash": "666821e6fd7e2b2adfaa2ea0bbbd3d87cd1221775c4e7117ce590db498c1bdc3",
+      "mod_time": "2026-12-20T15:15:30Z"
+    },
+    {
+      "path": "src/styles.css",
+      "hash": "3da6e05a549a13868364ef6a1383571a7869d721a7361299c3d4316eecb28780",
+      "mod_time": "2026-12-20T15:16:24Z"
+    },
+    {
+      "path": "vite.config.js",
+      "hash": "a8f287c4bb89677cdf04db514472ac942195b224fbe1a55a51329cb4a31c96e2",
+      "mod_time": "2026-12-20T15:14:29Z"
+    },
+    {
+      "path": "android/app/src/main/assets/capacitor.config.json",
+      "hash": "e382ca5d6e0d582a6b7896090b6ec3754c1b8d8bb9447384d9f1eeea7ed03a12",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-ext-700-normal-htXca11Z.woff",
+      "hash": "c4a8e058b817b1fb56b3ca7a84b351af8a590f1d86507194f188383a37cbbb01",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/index-Brlu1hsc.js",
+      "hash": "03408fe955c71b3b0aa5f742b93b1d51a596724fc1d739b549e30b15af8eca89",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/splash.png",
+      "hash": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-mdpi/splash.png",
+      "hash": "07fa579e1c83e04ba7f9cbcbfcf41b68e15fe3638f2c44a04e58b809103e6b69",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-xxhdpi/splash.png",
+      "hash": "0c7f1212f25b7b90e9a6e1d320013e4ff3d3e03e634cbb07b7b7981cac51627f",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "hash": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "hash": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-arabic-700-normal-D3nDedWX.woff2",
+      "hash": "673212b4908a9a6366ad6beb8a8a58c91bc3cb7e6cc4802b315a240c2dd80eb9",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-400-normal-b1R3q6Pf.woff",
+      "hash": "9d781cffbea1613c372ebaf4df891ac05081db38630f3a9aa3eb1e2564067210",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/esm-Dtza6qy8.js",
+      "hash": "67c9606bfc1be7b57fe522d0b190909b16bb16099a0491849de533c4bbd9684a",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "hash": "32baa10d2632a4417454a579f992bd640e0a3cec79321423559b2c9940de58a9",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "hash": "27ed3603010ebc278f64f8645741ab132ff517abb5308eb9df6c8e42a48956b2",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/variables.gradle",
+      "hash": "dd1cabd0ea7f5ed17a571046904dec71d60b9086374cff3f9d42fba152186397",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-20-phase1-prayer-home.md",
+      "hash": "4c6108fe823d293ab4d9320f3af54b26c3c39be9b8823d1cb0d180a1d86aa553",
+      "mod_time": "2026-12-20T15:11:32Z"
+    },
+    {
+      "path": "src/lib/prayer.js",
+      "hash": "00caaa99b0743aed3ddb2bcfc29955faf2beb7d99a10eb08fd9b122e07038b94",
+      "mod_time": "2026-12-20T15:15:08Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "hash": "d35dbfff175b83c13ef59cf924abfc810f7b6a158595d7417c5498ea8c7c7ed1",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/gradlew",
+      "hash": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "tests/home.test.js",
+      "hash": "d8a9ea81c2d9a677d4d9672584c94c8c7efeea2859650d9b002ede13f2167c89",
+      "mod_time": "2026-12-20T15:16:24Z"
+    },
+    {
+      "path": "tests/scheduler.test.js",
+      "hash": "cd63522fa97eb8a1de15790603f7a2d6bc3ac4c55202bfbba5ad440428dc8cff",
+      "mod_time": "2026-12-20T15:15:56Z"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "hash": "8dd2e87c8a9b46aa4c5f537a980b42cee6524f7d0fe7f07b3b01c5edfef23620",
+      "mod_time": "2026-12-20T15:16:58Z"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "hash": "958375c3e7bd29ee4617e1d2c9b8fec355ef38b4a11efd6a32b040df549b491d",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-20-islamic-daily-app-design.md",
+      "hash": "d092361b21689e02e0b6ca2f0ff359fa52be0b6bb32ef575805645239dc9177a",
+      "mod_time": "2026-12-20T15:10:10Z"
+    },
+    {
+      "path": "src/config.js",
+      "hash": "0bb559a69bbc9af8c9e54a93cefb1f5f32459ccec6db8a5bfb46bd9b5daeb97f",
+      "mod_time": "2026-12-20T15:16:48Z"
+    },
+    {
+      "path": "tests/cache.test.js",
+      "hash": "3556007b61cdeb6bca049cf2d6017ed4ba0d1df283c047322748c485a2334f5d",
+      "mod_time": "2026-12-20T15:15:04Z"
+    },
+    {
+      "path": ".gitignore",
+      "hash": "fdaf85637fc4962250291f574d74fe62050ab96cc6f4555231a1de0beca8f5fb",
+      "mod_time": "2026-12-20T15:14:16Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/web-D7d670Xh.js",
+      "hash": "47bc28d45e50794c370f3a9287008baa5a152122c1c69cca8f525a9b7c5d1fe1",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/index.html",
+      "hash": "75de72b6fbc7bb66e90f7b8c4e15468dd764f9a5be80f191a56251647f337373",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-xhdpi/splash.png",
+      "hash": "b73049cb37fe76d6c11b87a796766bf6af0c85483b31eb6a921657b0d764a4b9",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_main.xml",
+      "hash": "5d770feb791313b947020cbfc57e5c733c556dac5e9e49261a1190e527073253",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "hash": "bfcc1b0fa931b14bb241372c76ab4f04374b67d02363c98d9cb12edfdacdf5f3",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml",
+      "hash": "9e88eac6b89942873725d1ebc491241c6076a61dfa0c8d217c26b04b6e5b7914",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "package-lock.json",
+      "hash": "1fcb814e6a5cd91dd539c024a87252233707d68b7d5b86849b15829eb8943c9b",
+      "mod_time": "2026-12-20T15:15:56Z"
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java",
+      "hash": "ff50b4c110a7434312f9af54171f9e8523b015836f707c9b387b76d4c38a97f8",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/web-Vc-tESnC.js",
+      "hash": "f599768487d999e350d88980b886e54327d91615b362fce0a6fb48f843e65ed2",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/cordova_plugins.js",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "hash": "718ba51adf166bb55c3e9936bb8199a0148457f7f0191aaa2f37a94f3159d6ec",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "hash": "6f88083b8166cc559102f7044688de7525287632ebe09ac45d001ac8bf4b3eae",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "hash": "40911a00922868686854a4804b93fd6e56b503664696de03f450bff690affb6d",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "hash": "926d7423e18b619d070e38b08257e066e88dbbdd27f2cfb079eb30c44b26cd9c",
+      "mod_time": "2026-12-20T15:16:58Z"
+    },
+    {
+      "path": "capacitor.config.json",
+      "hash": "3775168894fd261b92b4c187dafa7fca265e0143fcc4a8228377893698fe44c8",
+      "mod_time": "2026-12-20T15:16:53Z"
+    },
+    {
+      "path": "android/app/.gitignore",
+      "hash": "99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/src/main/res/.gitkeep",
+      "hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/settings.gradle",
+      "hash": "561254f0b18ff005b704f84cb75514854b7b16619126b09cc1c3a2b12db3442b",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "index.html",
+      "hash": "6cb4adbc5ba754064e110fad2279bd722e125fb8eadc57565fa5020618b02bde",
+      "mod_time": "2026-12-20T15:14:43Z"
+    },
+    {
+      "path": "src/main.js",
+      "hash": "f8a42709b0c47b2027e19135dd84b2ce5d1e351faabe4fe9f9d1119cb3a310d5",
+      "mod_time": "2026-12-20T15:16:24Z"
+    },
+    {
+      "path": "android/.gitignore",
+      "hash": "065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "hash": "e4ec5d63327362c897609041181de6a9c345392eecca9a1639d969ed36202e9a",
+      "mod_time": "2026-12-20T15:17:07Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-arabic-400-normal-DN15VWMM.woff2",
+      "hash": "1b36945f5f6a3d1fed3783999b887d0c56cfd66a41a04212a28aa79abbdff0e1",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-400-normal-Dh7otpdh.woff2",
+      "hash": "1e12ba8a71e04bed2e7d75c3bb3f147b8650888a6a4ccd56c12931601ec3afe6",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-xxxhdpi/splash.png",
+      "hash": "3db071a03b2f8ffe0dfd4170fc59842d53cd15bba5e88af59401d58efabf7827",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "hash": "4a82bc1e9923576275869998925ce0ae021a79aa18b24a0dd87ad6b61ca85053",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java",
+      "hash": "d4045ae8fac1f0807e6b24eb34e68409a9a235df9d1a3f896fb8c9a49424363d",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "tests/dates.test.js",
+      "hash": "818293ce55dce96d8c6fef3c72b190123f7bb0e0208e97667064d743d15bc815",
+      "mod_time": "2026-12-20T15:15:25Z"
+    },
+    {
+      "path": "android/app/capacitor.build.gradle",
+      "hash": "39e0c989574eba10d84caa6ebc3db71291ae9ef15bf65f15e86b2b984a6d9afb",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/scheduler-Gmn3QC-i.js",
+      "hash": "eae3d1cd510f97ceb366dbe7f7dafdcf7869a57b5d485cbf3564c548f8d92db1",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "hash": "0166fc333074c373fbd0ce6b5defd71552166165ac778121ca9c9dff6b83f0fc",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "hash": "ed346eb1e3f0280f15709393705899b3ff55c20b88f4e0308006b3c33cf5fe14",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "hash": "87cb2f2ffe992652bb4fa768c73719a37b5852ab17fbf8e170e888f7a42b0761",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/xml/config.xml",
+      "hash": "e9dcda493e663c5c4db9e3cb3bd968477a6e90aa8840bcbba40d72ed54b767ce",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "src/lib/weather.js",
+      "hash": "275504c8eefb1f88812c03d12d70a0681b49260fcc1b9e1a76a255a40b1bd318",
+      "mod_time": "2026-12-20T15:15:30Z"
+    },
+    {
+      "path": "tests/weather.test.js",
+      "hash": "9957a221538bd1055d44c0e060fb955e9f5ba236838d0e628aa5c8b7a002a2ad",
+      "mod_time": "2026-12-20T15:15:25Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-arabic-400-normal-CAYwymWN.woff",
+      "hash": "4a8bcd7bd465a0e780b5f34da7e700bf3cc82f5b278adcdad848f9f519a9296f",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml",
+      "hash": "a8514094f754b099d3e55ce1d6e0b2de79db418b2eeacb0fc2a6bb0bfadef221",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/build.gradle",
+      "hash": "497165df3a91fd89a1280d23a4eae368a02c1bb25804cbf4f8b3c02160c19f43",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "src/lib/cache.js",
+      "hash": "5295d5317ca8772600f85c9f9635ee95902b98924b4a97a9c892e87d12531021",
+      "mod_time": "2026-12-20T15:15:08Z"
+    },
+    {
+      "path": "src/lib/scheduler.js",
+      "hash": "30d6c7c81bda5fb48c89e866788f8ec42ba1486f86ec7fbcf3dedf31c17dabb2",
+      "mod_time": "2026-12-20T15:16:00Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/dist-WqJyy259.js",
+      "hash": "02aaa891b1d908e30f08e3c08034fbd77b1207d6ce082c6cf6319c938d6022c4",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/index-D5qZI2qm.css",
+      "hash": "567873bab25111b49f8f57b0d42cf05fde290f8dafc08df67fbc809c21a322c5",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "hash": "bd24fd383253bf8d43f0a81f11c071d76d1d555114376dd647cd9fb38fa0a9da",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "package.json",
+      "hash": "514b2b5b8c48d0d116adfb555a0b8da844d5225d4cc094739a95d54e64b68372",
+      "mod_time": "2026-12-20T15:15:56Z"
+    },
+    {
+      "path": "src/ui/home.js",
+      "hash": "845d4231a912073e4832a2c18bc458a3f4f444f1f8ce68fe0421c9871d0362ef",
+      "mod_time": "2026-12-20T15:16:24Z"
+    },
+    {
+      "path": "tests/prayer.test.js",
+      "hash": "228de5b75f47f779a59aebb665a2aa01707ce212be30764392ffc21caf2777a1",
+      "mod_time": "2026-12-20T15:15:04Z"
+    },
+    {
+      "path": "android/app/proguard-rules.pro",
+      "hash": "1cf8c57e8f79c250b0af9c1a5a4edad71a5c348a79ab70243b6bae086c150ad2",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-700-normal-6fcUy4Rc.woff",
+      "hash": "76649239d3d1e88d740ec96c078083d0fe4bc428729f9e16d277afb3aa272cdf",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-700-normal-C3GYtKbV.woff2",
+      "hash": "c174069a5fe05b9a60a058a4d35553fbba7c5207ae979e8fcde5ebc4dacce5a0",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-xhdpi/splash.png",
+      "hash": "22f87e1e3bc89aa01a7dbc39c9a4db058cd0bf4ad3fe9f55712bf69eb997f4bf",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-hdpi/splash.png",
+      "hash": "c5015f4ba3628392b538386c5e210f0b94f352a3160adab934fd0311972137ca",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/capacitor.settings.gradle",
+      "hash": "6c462c018470fabc2515b86210441d0e0ef2576b922de338427f43201313e8c9",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "hash": "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/gradle.properties",
+      "hash": "3bab15c5b8bc4c2f4b6cf525497d15ad4abca53a460e6dd2eb0f0135817d31e6",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-ext-400-normal-xCL67Y2R.woff2",
+      "hash": "85cb4cd0cf1c316837d152384ccced0a2449bb4333bf0c29f6db0649c141cb9a",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/cordova.js",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mod_time": "2026-12-20T15:17:01Z"
+    },
+    {
+      "path": "android/app/src/main/java/app/alrafeeq/MainActivity.java",
+      "hash": "67cd21f4cf318f1731d280e2b7c37d1b609e78c4ee09b02fcb4f083f02489815",
+      "mod_time": "2026-12-20T15:16:58Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-mdpi/splash.png",
+      "hash": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-xxhdpi/splash.png",
+      "hash": "42aa26392546fcdee1b8d3ac6d4b41bfcceb41dc6a4f3a3c30c24a8a8f4db862",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-xxxhdpi/splash.png",
+      "hash": "60393ce8636fd263e4e1fea3fd4ab2de948c6295e898fda9b50ac4e5283be809",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "hash": "72b71c3581ca3b5a23b1c168d69b9d855b3f184fa079902a01f088eb4f0607d5",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "hash": "ab93096331e7cd8ec379f73f1e9adcaaa9ee1115c9f4ff10411a811fb9700174",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-arabic-700-normal-CyOqhaeK.woff",
+      "hash": "6d9f4ec4696a1d21b489aff7808b7aebe2b3fe3e0df1be3cf8d158b35542851b",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/cairo-latin-ext-700-normal-Cscux539.woff2",
+      "hash": "3ccad777e333c1eb82ea036ec15e28e26f37f1083903ff35bcd6390aa6662a33",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/esm-DldUvp9n.js",
+      "hash": "173aa9c5d811189f17e91be8f18da13c6a4fda891ccd900dfb2e1ea058104b84",
+      "mod_time": "2026-12-20T15:16:55Z"
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/src/main/java/.gitkeep",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mod_time": "2026-12-11T17:15:14Z"
+    },
+    {
+      "path": "tests/smoke.test.js",
+      "hash": "c8c56d6ff35aa4cad54e97a0599fb3654402db4a1b7ad779624dfb5d2d236a28",
+      "mod_time": "2026-12-20T15:14:29Z"
+    }
+  ],
+  "fact_count": 181,
+  "insight_count": 10,
+  "enola_version": "0.4.21",
+  "snapshot_id": "sha256:71c44a5bc96cfa1584f240f39101066054cb78698777b09ff1ef5b6897ea7ed7",
+  "git": {
+    "ref": "phase1-prayer-home",
+    "commit": "4560b415bb2f4d03b7ed118a7209a6d0392e412b",
+    "dirty": false
+  },
+  "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
+  "extractor_version": "v270",
+  "files_seen": 109,
+  "files_parsed": 26,
+  "source_bytes": 46675,
+  "dirs_skipped": 4,
+  "skipped_sample": [
+    ".git/ (glob: **/.git/**)",
+    "android/app/build/ (glob: **/build/**)",
+    "dist/ (glob: **/dist/**)",
+    "node_modules/ (glob: **/node_modules/**)"
+  ],
+  "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
+  "heuristic_insights": 9,
+  "coverage": {
+    "services_total": 0,
+    "coverage_gaps": 0,
+    "unresolved_edges": 0,
+    "extractors_reporting": 1,
+    "extraction_unresolved": 6
+  },
+  "census": {
+    "files_walked": 109,
+    "parsed": 26,
+    "excluded_by_ignore": 0,
+    "excluded_by_kind": 73,
+    "excluded_kinds": {
+      "(no extension)": 1,
+      ".bat": 1,
+      ".css": 2,
+      ".gitignore": 3,
+      ".gitkeep": 2,
+      ".gradle": 7,
+      ".jar": 1,
+      ".json": 3,
+      ".png": 26,
+      ".pro": 1,
+      ".properties": 2,
+      ".woff": 6,
+      ".woff2": 6,
+      ".xml": 12
+    },
+    "skipped_with_cause": 10,
+    "top_skip_causes": [
+      {
+        "cause": "claimed by typescript, no facts emitted",
+        "count": 9
+      },
+      {
+        "cause": "claimed by manifests, no facts emitted",
+        "count": 1
+      }
+    ]
+  },
+  "output_hashes": {
+    "facts.jsonl": "sha256:1c70b429eab97dd39827de138af04394fa862468005daf992952d9269d938c49",
+    "insights.json": "sha256:8262f22ba5d8a4ad32e6436412aa2ea4b70351a99f41c509b97c8b75109edc9a",
+    "llm_context.md": "sha256:4f758714f9383f96463c2d8141dc7d6097ae5489c6349284c2c79ee5b3780bb3"
+  },
+  "unseen": {
+    "files_excluded_by_ignore": 0,
+    "dirs_excluded_by_ignore": 4,
+    "outside_graph": {
+      "imports": 21
+    },
+    "dead_exemptions": 0,
+    "dynamic_feature_classes": 0
+  }
+}
