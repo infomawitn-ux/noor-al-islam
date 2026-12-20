@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0b3d2e" />
 <link rel="icon" href="logo.png" />
-<title>نور الإسلام — حمّل التطبيق</title>
+<title data-t="title">نور الإسلام — حمّل التطبيق</title>
 <meta name="description" content="تطبيق مجاني: أوقات الصلاة والأذان، القرآن الكريم بتلاوة آية آية وتفسير، خريطة وطقس، دليل أماكن قريبة، وماسح منتجات الحلال." />
 <style>
   :root { --bg:#0b3d2e; --card:#14543f; --accent:#e8c872; --text:#f4f1e6; }
@@ -22,62 +22,146 @@
   a { color:var(--accent); }
   code { direction:ltr; unicode-bidi:embed; word-break:break-all; font-size:.8rem; display:block; background:#0b3d2e; padding:8px; border-radius:8px; }
   small { opacity:.85; }
+  .lang { text-align:center; margin-bottom:6px; } .lang a { text-decoration:none; padding:2px 6px; } .lang a.on { font-weight:700; text-decoration:underline; }
 </style>
 </head>
 <body>
 <main>
+  <div class="lang" id="lang"><a href="#" data-l="ar">العربية</a> · <a href="#" data-l="en">English</a> · <a href="#" data-l="fr">Français</a></div>
   <img src="logo.png" alt="شعار نور الإسلام" style="display:block;margin:8px auto;width:160px;height:160px;border-radius:32px" />
-  <h1>نور الإسلام</h1>
-  <p class="tag">تطبيق إسلامي ويومي مجاني، يعمل في أي مكان في العالم</p>
+  <h1 data-t="h1">نور الإسلام</h1>
+  <p class="tag" data-t="tag">تطبيق إسلامي ويومي مجاني، يعمل في أي مكان في العالم</p>
 
   <div class="card">
-    <a class="btn" href="https://github.com/infomawitn-ux/noor-al-islam/releases/download/v1.0.7/Noor-al-Islam.apk">تنزيل التطبيق لأندرويد (APK)</a>
-    <a class="btn alt" href="https://al-rafeeq-hammouda1.vercel.app/">أو جرّب نسخة الويب (بعض الميزات محدودة)</a>
-    <p><small>الإصدار 1.0.7 · حجمه نحو 12 ميغابايت · مجاني بلا إعلانات</small></p>
+    <a class="btn" href="https://github.com/infomawitn-ux/noor-al-islam/releases/download/v1.0.7/Noor-al-Islam.apk"><span data-t="dl">تنزيل التطبيق لأندرويد (APK)</span></a>
+    <a class="btn alt" href="https://al-rafeeq-hammouda1.vercel.app/"><span data-t="web">أو جرّب نسخة الويب (بعض الميزات محدودة)</span></a>
+    <p><small data-t="ver">الإصدار 1.0.7 · حجمه نحو 12 ميغابايت · مجاني بلا إعلانات</small></p>
   </div>
 
   <div class="card">
-    <h2>طريقة التثبيت</h2>
+    <h2 data-t="h_inst">طريقة التثبيت</h2>
     <ol>
-      <li>افتح هذه الصفحة في متصفح هاتفك (Chrome) واضغط زر التنزيل.</li>
-      <li>إذا ظهر تحذير أن الملف قد يكون ضاراً، اضغط «تنزيل على أي حال». ظهوره طبيعي لأن التطبيق ليس في متجر Google Play بعد.</li>
-      <li>افتح الملف بعد انتهاء التنزيل. إذا طُلب منك، اسمح لمتصفحك بـ«التثبيت من مصادر غير معروفة».</li>
-      <li>اضغط «تثبيت». وإن ظهر تحذير Play Protect فاختر «التثبيت على أي حال».</li>
-      <li>عند التشغيل الأول اسمح للتطبيق بالموقع والإشعارات. وللأذان في وقته اسمح له بالمنبّهات الدقيقة.</li>
+      <li data-t="s1">افتح هذه الصفحة في متصفح هاتفك (Chrome) واضغط زر التنزيل.</li>
+      <li data-t="s2">إذا ظهر تحذير أن الملف قد يكون ضاراً، اضغط «تنزيل على أي حال». ظهوره طبيعي لأن التطبيق ليس في متجر Google Play بعد.</li>
+      <li data-t="s3">افتح الملف بعد انتهاء التنزيل. إذا طُلب منك، اسمح لمتصفحك بـ«التثبيت من مصادر غير معروفة».</li>
+      <li data-t="s4">اضغط «تثبيت». وإن ظهر تحذير Play Protect فاختر «التثبيت على أي حال».</li>
+      <li data-t="s5">عند التشغيل الأول اسمح للتطبيق بالموقع والإشعارات. وللأذان في وقته اسمح له بالمنبّهات الدقيقة.</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2>ماذا يقدّم التطبيق؟</h2>
+    <h2 data-t="h_feat">ماذا يقدّم التطبيق؟</h2>
     <ul>
-      <li>أوقات الصلاة حسب موقعك، والتاريخ الميلادي والهجري، والأذان.</li>
-      <li>القرآن الكريم: كل آية بصوت منفصل، 14 قارئاً، بحث، تفسير، ومصحف بالصفحات.</li>
-      <li>خريطة وطقس وحرارة ورياح وارتفاع الموج، مع رادار وأقمار صناعية.</li>
-      <li>دليل قريب منك: مساجد، مستشفيات، مطاعم حلال، محطات، وأرقام الطوارئ لكل بلد.</li>
-      <li>ماسح منتجات: نتيجة الحلال (تقدير آلي) وإيجابيات وسلبيات المنتج الصحية.</li>
+      <li data-t="f1">أوقات الصلاة حسب موقعك، والتاريخ الميلادي والهجري، والأذان.</li>
+      <li data-t="f2">القرآن الكريم: كل آية بصوت منفصل، 14 قارئاً، بحث، تفسير، ومصحف بالصفحات.</li>
+      <li data-t="f3">خريطة وطقس وحرارة ورياح وارتفاع الموج، مع رادار وأقمار صناعية.</li>
+      <li data-t="f4">دليل قريب منك: مساجد، مستشفيات، مطاعم حلال، محطات، وأرقام الطوارئ لكل بلد.</li>
+      <li data-t="f5">ماسح منتجات: نتيجة الحلال (تقدير آلي) وإيجابيات وسلبيات المنتج الصحية.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>تنبيهات صادقة</h2>
+    <h2 data-t="h_warn">تنبيهات صادقة</h2>
     <ul>
-      <li>حكم الحلال في ماسح المنتجات تقدير آلي من قائمة المكونات المسجَّلة، وقد يكون ناقصاً أو خاطئاً. ليس فتوى، فاسأل أهل العلم عند الشك.</li>
-      <li>التقييم الصحي عام وليس نصيحة طبية.</li>
-      <li>أماكن الدليل مصدرها خريطة OpenStreetMap التي يحرّرها متطوعون، فقد تكون غير مكتملة في بعض المدن.</li>
-      <li>التطبيق في مرحلة مبكرة، فإن واجهتك مشكلة فأخبرنا من <a href="https://github.com/infomawitn-ux/noor-al-islam/issues">صفحة البلاغات</a>.</li>
+      <li data-t="w1">حكم الحلال في ماسح المنتجات تقدير آلي من قائمة المكونات المسجَّلة، وقد يكون ناقصاً أو خاطئاً. ليس فتوى، فاسأل أهل العلم عند الشك.</li>
+      <li data-t="w2">التقييم الصحي عام وليس نصيحة طبية.</li>
+      <li data-t="w3">أماكن الدليل مصدرها خريطة OpenStreetMap التي يحرّرها متطوعون، فقد تكون غير مكتملة في بعض المدن.</li>
+      <li data-t="w4">التطبيق في مرحلة مبكرة، فإن واجهتك مشكلة فأخبرنا من <a href="https://github.com/infomawitn-ux/noor-al-islam/issues">صفحة البلاغات</a>.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>تأكد من سلامة الملف</h2>
-    <p><small>بصمة SHA-256 للملف المنشور. يمكنك مقارنتها بعد التنزيل:</small></p>
+    <h2 data-t="h_sum">تأكد من سلامة الملف</h2>
+    <p><small data-t="sum">بصمة SHA-256 للملف المنشور. يمكنك مقارنتها بعد التنزيل:</small></p>
     <code>474cb487f76aba085332ead7beeb6cf205e0b59000beb9f6fa3b46ba806364ae</code>
   </div>
 
-  <p class="tag"><small>
+  <p class="tag"><small data-t="foot">
     الشيفرة مفتوحة على <a href="https://github.com/infomawitn-ux/noor-al-islam">GitHub</a> ·
     مصادر البيانات والشكر في <a href="https://github.com/infomawitn-ux/noor-al-islam/blob/main/CREDITS.md">CREDITS</a>
   </small></p>
 </main>
+
+<script>
+(function () {
+  var L = 'https://github.com/infomawitn-ux/noor-al-islam';
+  var D = {
+    en: {
+      title: 'Noor al-Islam — Download the app', h1: 'Noor al-Islam',
+      tag: 'A free Islamic and daily-life app that works anywhere in the world',
+      dl: 'Download for Android (APK)', web: 'Or try the web version (some features are limited)',
+      ver: 'Version {v} · about 12 MB · free, no ads',
+      h_inst: 'How to install',
+      s1: 'Open this page in your phone\'s browser (Chrome) and tap the download button.',
+      s2: 'If a warning says the file may be harmful, tap "Download anyway". This is normal because the app is not on Google Play yet.',
+      s3: 'Open the file when the download finishes. If asked, allow your browser to "install from unknown sources".',
+      s4: 'Tap "Install". If Play Protect warns you, choose "Install anyway".',
+      s5: 'On first launch, allow location and notifications. For the adhan at prayer time, also allow exact alarms.',
+      h_feat: 'What the app offers',
+      f1: 'Prayer times for your location, Gregorian and Hijri dates, and the adhan.',
+      f2: 'The Holy Quran: a separate recording for every ayah, 14 reciters, search, tafsir and a page-by-page Mushaf.',
+      f3: 'Map and weather: temperature, wind and wave height, with rain radar and satellite.',
+      f4: 'A guide near you: mosques, hospitals, halal restaurants, stations, and emergency numbers for each country.',
+      f5: 'Product scanner: a halal estimate (automated) plus the product\'s health pros and cons.',
+      h_warn: 'Honest notes',
+      w1: 'The halal verdict in the scanner is an automated estimate from the recorded ingredient list and may be incomplete or wrong. It is not a fatwa; ask a scholar if in doubt.',
+      w2: 'The health rating is general and is not medical advice.',
+      w3: 'Places in the guide come from OpenStreetMap, edited by volunteers, so they may be incomplete in some cities.',
+      w4: 'The app is at an early stage. If you hit a problem, tell us on the <a href="' + L + '/issues">issues page</a>.',
+      h_sum: 'Check the file is intact',
+      sum: 'SHA-256 fingerprint of the published file. You can compare it after downloading:',
+      foot: 'Open source on <a href="' + L + '">GitHub</a> · data sources and credits in <a href="' + L + '/blob/main/CREDITS.md">CREDITS</a>'
+    },
+    fr: {
+      title: 'Noor al-Islam — Télécharger l\'application', h1: 'Noor al-Islam',
+      tag: 'Une application islamique et du quotidien, gratuite, partout dans le monde',
+      dl: 'Télécharger pour Android (APK)', web: 'Ou essayez la version web (certaines fonctions sont limitées)',
+      ver: 'Version {v} · environ 12 Mo · gratuite, sans publicité',
+      h_inst: 'Comment l\'installer',
+      s1: 'Ouvrez cette page dans le navigateur de votre téléphone (Chrome) et touchez le bouton de téléchargement.',
+      s2: 'Si un avertissement indique que le fichier peut être dangereux, touchez « Télécharger quand même ». C\'est normal : l\'application n\'est pas encore sur Google Play.',
+      s3: 'Ouvrez le fichier une fois téléchargé. Si besoin, autorisez votre navigateur à « installer depuis des sources inconnues ».',
+      s4: 'Touchez « Installer ». Si Play Protect vous avertit, choisissez « Installer quand même ».',
+      s5: 'Au premier lancement, autorisez la localisation et les notifications. Pour l\'adhan à l\'heure, autorisez aussi les alarmes exactes.',
+      h_feat: 'Ce que propose l\'application',
+      f1: 'Horaires de prière selon votre position, dates grégorienne et hégirienne, et adhan.',
+      f2: 'Le Coran : un enregistrement distinct pour chaque verset, 14 récitateurs, recherche, tafsir et Mushaf page par page.',
+      f3: 'Carte et météo : température, vent et hauteur des vagues, avec radar de pluie et satellite.',
+      f4: 'Un guide près de vous : mosquées, hôpitaux, restaurants halal, gares, et numéros d\'urgence de chaque pays.',
+      f5: 'Scanner de produits : estimation halal (automatique) et points positifs et négatifs pour la santé.',
+      h_warn: 'Remarques honnêtes',
+      w1: 'Le verdict halal du scanner est une estimation automatique à partir de la liste d\'ingrédients enregistrée ; elle peut être incomplète ou fausse. Ce n\'est pas une fatwa : en cas de doute, demandez à un savant.',
+      w2: 'L\'évaluation santé est générale et ne constitue pas un avis médical.',
+      w3: 'Les lieux du guide viennent d\'OpenStreetMap, édité par des bénévoles ; ils peuvent être incomplets dans certaines villes.',
+      w4: 'L\'application est à un stade précoce. En cas de problème, signalez-le sur la <a href="' + L + '/issues">page des signalements</a>.',
+      h_sum: 'Vérifier l\'intégrité du fichier',
+      sum: 'Empreinte SHA-256 du fichier publié. Vous pouvez la comparer après le téléchargement :',
+      foot: 'Code source ouvert sur <a href="' + L + '">GitHub</a> · sources des données et remerciements dans <a href="' + L + '/blob/main/CREDITS.md">CREDITS</a>'
+    }
+  };
+  var nodes = [].slice.call(document.querySelectorAll('[data-t]'));
+  nodes.forEach(function (n) { n._ar = n.innerHTML; });
+  var ver = (document.querySelector('a.btn').href.match(/\/v([\d.]+)\//) || [])[1] || '';
+  function set(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function (n) {
+      var k = n.getAttribute('data-t');
+      var t = lang !== 'ar' && D[lang][k];
+      n.innerHTML = t ? t.replace('{v}', ver) : n._ar;
+    });
+    document.title = lang === 'ar' ? nodes[0]._ar.replace(/<[^>]*>/g, '') : D[lang].title;
+    [].forEach.call(document.querySelectorAll('#lang a'), function (a) { a.className = a.getAttribute('data-l') === lang ? 'on' : ''; });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  document.getElementById('lang').addEventListener('click', function (e) {
+    var l = e.target.getAttribute && e.target.getAttribute('data-l');
+    if (l) { e.preventDefault(); set(l); }
+  });
+  var saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var nav = String(navigator.language || 'ar').slice(0, 2);
+  set(saved || (D[nav] || nav === 'ar' ? nav : 'en'));
+})();
+</script>
 </body>
 </html>
