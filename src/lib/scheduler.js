@@ -1,0 +1,43 @@
+import { ADHAN_PRAYERS, PRAYER_NAMES_AR, PRAYER_ORDER } from '../config.js';
+import { fetchDay } from './prayer.js';
+
+export function buildSchedule(days, now) {
+  const out = [];
+  for (const { date, times } of days) {
+    const ymd = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+    for (const name of ADHAN_PRAYERS) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(times?.[name] || '');
+      if (!m) continue;
+      const at = new Date(date.getFullYear(), date.getMonth(), date.getDate(), +m[1], +m[2]);
+      if (at <= now) continue;
+      out.push({ id: ymd * 10 + PRAYER_ORDER.indexOf(name), name, at });
+    }
+  }
+  return out;
+}
+
+export async function scheduleAdhan(lat, lon, now = new Date()) {
+  const { LocalNotifications } = await import('@capacitor/local-notifications');
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    try { days.push({ date, times: (await fetchDay(lat, lon, date)).times }); } catch { break; }
+  }
+  const items = buildSchedule(days, now);
+  const pending = await LocalNotifications.getPending();
+  if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
+  if (!items.length) return 0;
+  await LocalNotifications.createChannel({
+    id: 'adhan', name: 'الأذان', importance: 5, visibility: 1, vibration: true,
+  }).catch(() => {});
+  await LocalNotifications.schedule({
+    notifications: items.map((it) => ({
+      id: it.id,
+      title: `حان وقت صلاة ${PRAYER_NAMES_AR[it.name]}`,
+      body: 'حيّ على الصلاة',
+      channelId: 'adhan',
+      schedule: { at: it.at, allowWhileIdle: true },
+    })),
+  });
+  return items.length;
+}
