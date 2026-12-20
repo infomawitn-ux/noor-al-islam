@@ -1,3 +1,5 @@
+import { getSettings } from './settings.js';
+
 const R = 6371000;
 const rad = (d) => (d * Math.PI) / 180;
 
@@ -9,6 +11,12 @@ export function haversineM(lat1, lon1, lat2, lon2) {
 }
 
 export function formatDistance(m) {
+  if (getSettings().distUnit === 'mi') {
+    const ft = m * 3.28084;
+    if (ft < 1000) return `${Math.round(ft)} قدم`;
+    const mi = m / 1609.344;
+    return `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} ميل`;
+  }
   if (m < 1000) return `${Math.round(m)} م`;
   const km = m / 1000;
   return `${km < 10 ? km.toFixed(1) : Math.round(km)} كم`;

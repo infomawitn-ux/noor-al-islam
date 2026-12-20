@@ -16,7 +16,7 @@ main { padding-bottom: 64px; }
 .surah-row { display:flex; justify-content:space-between; width:100%; background:none; border:0; border-bottom:1px solid #ffffff22; color:var(--text); text-align:start; }
 .ayah { padding:10px 0; border-bottom:1px solid #ffffff22; }
 .ayah.playing { background:#ffffff14; border-radius:8px; }
-.ayah-text { font-size:1.4rem; line-height:2.3; }
+.ayah-text { font-size:var(--ayah-size,1.4rem); line-height:2.3; }
 .ayah .num { color:var(--accent); font-size:1rem; }
 .ayah-actions button { margin-inline-end:8px; }
 .tafsir { background:#0b3d2e; border-radius:8px; padding:10px; margin-top:6px; line-height:1.9; }
@@ -36,3 +36,12 @@ main { padding-bottom: 64px; }
 .halal-haram { border:2px solid #e5574b; } .halal-doubtful { border:2px solid #e8c872; } .halal-ok { border:2px solid #5fbf7a; } .halal-unknown { border:2px solid #888; }
 .card ul { margin:4px 0; padding-inline-start:20px; }
 .tabs button { font-size:.8rem; padding:12px 2px; }
+.brand { position:relative; }
+#gear { position:absolute; inset-inline-start:4px; top:2px; background:none; border:0; color:var(--accent); font-size:1.6rem; padding:6px 10px; margin:0; }
+.card h2 { margin:0 0 6px; font-size:1.05rem; color:var(--accent); }
+.card .chk { display:flex; align-items:center; gap:8px; }
+.card .chk input { width:20px; height:20px; }
+#city-list { list-style:none; padding:0; } #city-list button { width:100%; text-align:start; }
+.card button { padding:10px 12px; border-radius:10px; border:0; background:var(--accent); color:#0b3d2e; margin-inline-end:6px; }
+.card .surah-row, .card .search button { background:none; }
+.card .search button { background:var(--accent); }

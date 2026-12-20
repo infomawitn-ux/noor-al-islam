@@ -1,6 +1,7 @@
 import { PRAYER_ORDER, PRAYER_NAMES_AR, LIVE_STREAM_URL } from '../config.js';
 import { nextPrayer } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
+import { formatTime, formatTemp } from '../lib/settings.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -22,10 +23,10 @@ export function renderHome(root, state) {
     return;
   }
   const { now, today, tomorrow, weather, location } = state;
-  const next = nextPrayer(today.times, tomorrow?.times, now);
+  const next = nextPrayer(today.times, tomorrow?.times, now, today.tz || null);
   const rows = PRAYER_ORDER.map((p) => {
     const cls = next && next.name === p ? 'prayer-row next' : 'prayer-row';
-    return `<div class="${cls}"><span>${PRAYER_NAMES_AR[p]}</span><span>${esc(today.times[p])}</span></div>`;
+    return `<div class="${cls}"><span>${PRAYER_NAMES_AR[p]}</span><span>${esc(formatTime(today.times[p]))}</span></div>`;
   }).join('');
   const nextHtml = next
     ? `<div class="card next-card"><div>الصلاة القادمة: <b>${PRAYER_NAMES_AR[next.name]}</b></div>
@@ -37,7 +38,7 @@ export function renderHome(root, state) {
   root.innerHTML = `
     ${nextHtml}
     <div class="card dates"><div>${formatGregorian(now)}</div><div>${formatHijri(today.hijri)}</div></div>
-    <div class="card weather">${weather ? `${weather.tempC}° · ${esc(weather.textAr)}` : 'الطقس غير متاح'} <small>${esc(location?.label || '')}</small></div>
+    <div class="card weather">${weather ? `${formatTemp(weather.tempC)} · ${esc(weather.textAr)}` : 'الطقس غير متاح'} <small>${esc(location?.label || '')}</small></div>
     <div class="card">${rows}</div>
     ${stream ? `<div class="card"><div>بث مباشر من مكة</div>${stream}</div>` : ''}`;
 }

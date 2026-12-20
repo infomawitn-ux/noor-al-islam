@@ -1,4 +1,5 @@
 import { cacheGetStale, cacheSet } from './cache.js';
+import { getSettings } from './settings.js';
 
 export class LocationUnavailable extends Error {}
 
@@ -28,13 +29,18 @@ export function saveLocation(loc) {
   cacheSet(LAST, loc, 3650 * 24 * 3600 * 1000);
 }
 
-export async function getLocation() {
+export async function getLocation(strict = false) {
+  if (!strict && getSettings().locationMode === 'manual') {
+    const chosen = cacheGetStale(LAST);
+    if (chosen) return chosen;
+  }
   const pos = (await nativePosition()) || (await webPosition());
   if (pos) {
     const loc = { ...pos, label: 'موقعي الحالي' };
     saveLocation(loc);
     return loc;
   }
+  if (strict) throw new LocationUnavailable('تعذر تحديد الموقع');
   const last = cacheGetStale(LAST);
   if (last) return last;
   throw new LocationUnavailable('تعذر تحديد الموقع');

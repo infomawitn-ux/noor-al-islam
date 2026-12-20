@@ -1,23 +1,39 @@
 import { PRAYER_ORDER } from '../config.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { getSettings } from './settings.js';
 
 const DAY_MS = 24 * 3600 * 1000;
 const clean = (s) => String(s).replace(/\s*\(.*\)\s*$/, '').trim();
 const pad = (n) => String(n).padStart(2, '0');
+const dstr = (d) => `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
 
-export async function fetchDay(lat, lon, date) {
-  const ds = `${pad(date.getDate())}-${pad(date.getMonth() + 1)}-${date.getFullYear()}`;
-  const key = `day:${lat.toFixed(2)},${lon.toFixed(2)}:${ds}`;
+async function hijriShifted(date, adj) {
+  const shifted = new Date(date.getFullYear(), date.getMonth(), date.getDate() + adj);
+  const res = await fetch(`https://api.aladhan.com/v1/gToH/${dstr(shifted)}`);
+  if (!res.ok) throw new Error('http ' + res.status);
+  const h = (await res.json()).data.hijri;
+  return { day: Number(h.day), monthAr: h.month.ar, year: Number(h.year) };
+}
+
+export async function fetchDay(lat, lon, date, opts = getSettings()) {
+  const method = opts.method ?? 'auto';
+  const school = opts.school ? 1 : 0;
+  const adj = Number(opts.hijriAdjust) || 0;
+  const key = `day:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}`;
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
-    const res = await fetch(`https://api.aladhan.com/v1/timings/${ds}?latitude=${lat}&longitude=${lon}`);
+    let url = `https://api.aladhan.com/v1/timings/${dstr(date)}?latitude=${lat}&longitude=${lon}&school=${school}`;
+    if (method !== 'auto') url += `&method=${method}`;
+    const res = await fetch(url);
     if (!res.ok) throw new Error('http ' + res.status);
     const { data } = await res.json();
     const times = {};
     for (const p of PRAYER_ORDER) times[p] = clean(data.timings[p]);
     const h = data.date.hijri;
-    const out = { times, hijri: { day: Number(h.day), monthAr: h.month.ar, year: Number(h.year) } };
+    let hijri = { day: Number(h.day), monthAr: h.month.ar, year: Number(h.year) };
+    if (adj) hijri = await hijriShifted(date, adj).catch(() => hijri);
+    const out = { times, hijri, tz: data.meta?.timezone || null };
     cacheSet(key, out, 7 * DAY_MS);
     return out;
   } catch (e) {
@@ -27,18 +43,37 @@ export async function fetchDay(lat, lon, date) {
   }
 }
 
-function toDate(base, hhmm, addDays = 0) {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
-  if (!m) return null;
-  return new Date(base.getFullYear(), base.getMonth(), base.getDate() + addDays, +m[1], +m[2]);
+function tzParts(ms, tz) {
+  const f = new Intl.DateTimeFormat('en-CA', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const o = {};
+  for (const p of f.formatToParts(new Date(ms))) o[p.type] = Number(p.value);
+  return o;
 }
 
-export function nextPrayer(timesToday, timesTomorrow, now) {
+const tzOffsetMs = (ms, tz) => {
+  const p = tzParts(ms, tz);
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+};
+
+// Wall-clock hh:mm on day (y,m,d)+add in time zone tz -> absolute Date.
+export function zonedDate(y, m, d, add, hh, mm, tz) {
+  const guess = Date.UTC(y, m - 1, d + add, hh, mm);
+  const first = guess - tzOffsetMs(guess, tz);
+  return new Date(guess - tzOffsetMs(first, tz));
+}
+
+export function nextPrayer(timesToday, timesTomorrow, now, tz = null) {
+  let y; let m; let d;
+  if (tz) { const p = tzParts(now.getTime(), tz); ({ year: y, month: m, day: d } = p); }
   for (const [times, add] of [[timesToday, 0], [timesTomorrow, 1]]) {
     for (const name of PRAYER_ORDER) {
       if (name === 'Sunrise') continue;
-      const at = toDate(now, times?.[name], add);
-      if (at && at > now) return { name, at };
+      const hm = /^(\d{1,2}):(\d{2})$/.exec(times?.[name] || '');
+      if (!hm) continue;
+      const at = tz
+        ? zonedDate(y, m, d, add, +hm[1], +hm[2], tz)
+        : new Date(now.getFullYear(), now.getMonth(), now.getDate() + add, +hm[1], +hm[2]);
+      if (at > now) return { name, at };
     }
   }
   return null;

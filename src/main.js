@@ -4,16 +4,18 @@ import { getLocation, saveLocation, searchCity, LocationUnavailable } from './li
 import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
+import { getSettings, setSetting, setAdhan, appVersion } from './lib/settings.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `
-  <header class="brand">نور الإسلام</header>
+  <header class="brand"><span>نور الإسلام</span><button id="gear" aria-label="الإعدادات">⚙</button></header>
   <main>
     <section id="home"></section>
     <section id="quran" hidden></section>
     <section id="map-tab" hidden></section>
     <section id="guide" hidden></section>
     <section id="scan" hidden></section>
+    <section id="settings" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active">الصلاة</button>
@@ -55,6 +57,63 @@ const mounters = {
   },
 };
 
+function remount(tab) {
+  mounted[tab] = null;
+  const el = document.getElementById(tab);
+  if (el) el.textContent = '';
+}
+
+async function nativeNotif() {
+  if (!isNative()) return null;
+  const { LocalNotifications } = await import('@capacitor/local-notifications');
+  const { ensureAdhanPermissions } = await import('./lib/permissions.js');
+  return {
+    async check() {
+      const { display } = await LocalNotifications.checkPermissions();
+      let exact = 'granted';
+      try { exact = (await LocalNotifications.checkExactNotificationSetting()).exact_alarm; } catch { /* old Android */ }
+      return `الإشعارات: ${display === 'granted' ? 'ممنوحة' : 'غير ممنوحة'} · المنبّه الدقيق: ${exact === 'granted' ? 'ممنوح' : 'غير ممنوح'}`;
+    },
+    request: () => ensureAdhanPermissions(LocalNotifications),
+    async test() {
+      if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
+      await LocalNotifications.createChannel({ id: 'adhan-v2', name: 'الأذان', importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg' }).catch(() => {});
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: 'تجربة الأذان', body: 'هكذا سيصلك التنبيه', channelId: 'adhan-v2', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
+      return true;
+    },
+  };
+}
+
+function applyDisplay() {
+  document.documentElement.style.setProperty('--ayah-size', `${getSettings().ayahSize}rem`);
+}
+
+async function onSettingChange(key) {
+  applyDisplay();
+  if (['method', 'school', 'hijriAdjust', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
+    if (key === 'location') currentLoc = null;
+    try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
+    if (currentLoc) await load(currentLoc, true);
+  }
+  if (key === 'adhan' && currentLoc && isNative()) {
+    cacheSet('scheduledDay', '', 1);
+    await load(currentLoc, true);
+  }
+  if (['quran', 'ayahSize'].includes(key)) remount('quran');
+  if (['distUnit', 'tempUnit', 'location'].includes(key)) { remount('guide'); remount('map-tab'); }
+}
+
+mounters.settings = async (el) => {
+  const [{ mountSettings }, { searchCity, saveLocation }] = await Promise.all([import('./ui/settings.js'), import('./lib/location.js')]);
+  const notif = await nativeNotif();
+  mountSettings(el, {
+    getSettings, setSetting, setAdhan, onChange: onSettingChange, notif, searchCity, saveLocation,
+    useGps: async () => { currentLoc = await getLocation(true); return currentLoc; },
+    getLabel: () => currentLoc?.label || cacheGetStale('lastLocation')?.label || '',
+    version: appVersion(),
+  });
+};
+
 mounters.scan = async (el) => {
   const [{ mountScanner }, { fetchProduct }, cam] = await Promise.all([
     import('./ui/scanner.js'), import('./lib/product.js'), import('./lib/camera.js'),
@@ -62,10 +121,7 @@ mounters.scan = async (el) => {
   mountScanner(el, { fetchProduct, startCamera: cam.cameraSupported() ? cam.startCamera : null });
 };
 
-app.querySelector('.tabs').addEventListener('click', async (e) => {
-  const b = e.target.closest('button[data-tab]');
-  if (!b) return;
-  const tab = b.dataset.tab;
+async function showTab(tab, b) {
   app.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
   app.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== tab; });
   const el = document.getElementById(tab);
@@ -82,12 +138,19 @@ app.querySelector('.tabs').addEventListener('click', async (e) => {
   } else if (mounted[tab]?.invalidate) {
     mounted[tab].invalidate();
   }
+}
+
+app.querySelector('.tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tab]');
+  if (b) showTab(b.dataset.tab, b);
 });
+document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
 let timer;
+applyDisplay();
 
 function isNative() { return window.Capacitor?.isNativePlatform?.(); }
 
-async function load(loc) {
+async function load(loc, force = false) {
   const now = new Date();
   const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   try {
@@ -104,7 +167,7 @@ async function load(loc) {
       const prev = cacheGetStale('scheduledFor');
       const moved = !prev || Math.abs(prev.lat - loc.lat) > 0.2 || Math.abs(prev.lon - loc.lon) > 0.2;
       const day = now.toDateString();
-      if (moved || cacheGetStale('scheduledDay') !== day) {
+      if (force || moved || cacheGetStale('scheduledDay') !== day) {
         const { scheduleAdhan } = await import('./lib/scheduler.js');
         const n = await scheduleAdhan(loc.lat, loc.lon).catch(() => 0);
         if (n > 0) {

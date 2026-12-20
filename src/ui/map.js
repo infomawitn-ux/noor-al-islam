@@ -2,6 +2,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { CATEGORIES } from '../lib/places.js';
 import { radarTileUrl } from '../lib/weathermap.js';
+import { formatTemp } from '../lib/settings.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -56,7 +57,7 @@ export function mountMap(root, deps) {
     const popup = L.popup().setLatLng(e.latlng).setContent('جارٍ التحميل…').openOn(map);
     try {
       const w = await deps.fetchPointWeather(e.latlng.lat, e.latlng.lng);
-      popup.setContent(`<b>${w.tempC}°</b> · ${esc(w.textAr)}<br>الرياح: ${w.windKmh} كم/س${w.waveM != null ? `<br>ارتفاع الموج: ${w.waveM} م` : ''}`);
+      popup.setContent(`<b>${formatTemp(w.tempC)}</b> · ${esc(w.textAr)}<br>الرياح: ${w.windKmh} كم/س${w.waveM != null ? `<br>ارتفاع الموج: ${w.waveM} م` : ''}`);
     } catch { popup.setContent('الطقس غير متاح هنا.'); }
   });
 
