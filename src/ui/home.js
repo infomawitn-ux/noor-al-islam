@@ -4,6 +4,7 @@ import { weatherText } from '../lib/weather.js';
 import { nextPrayer, nightTimes } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
 import { formatTime, formatTemp, getSettings } from '../lib/settings.js';
+import { clockOffsetMs } from '../lib/clock.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -56,6 +57,6 @@ export function startCountdown(root) {
   return setInterval(() => {
     const el = root.querySelector('.countdown');
     if (!el) return;
-    el.textContent = formatCountdown(Number(el.dataset.at) - Date.now(), el.dataset.sec !== '0');
+    el.textContent = formatCountdown(Number(el.dataset.at) - (Date.now() + clockOffsetMs()), el.dataset.sec !== '0');
   }, 1000);
 }

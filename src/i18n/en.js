@@ -150,4 +150,8 @@ export default {
   // Dashboard
   'الميزات': 'Features', 'تشغيل البث المباشر': 'Play the live stream', 'تم حفظ الإعدادات ✓': 'Settings saved ✓',
   'الشاشة الرئيسية': 'Home screen', 'إظهار البث المباشر من مكة أسفل الشاشة الرئيسية': 'Show the live stream from Makkah at the bottom of the home screen',
+  // App clock
+  'ساعة التطبيق': 'App clock', 'الوقت الآن في التطبيق': 'Time now in the app', 'الساعة مضبوطة يدوياً (الفرق {n} ثانية عن الهاتف).': 'The clock is set manually ({n} s from the phone).',
+  'الساعة تتبع ساعة الهاتف.': 'The clock follows the phone\'s clock.', 'اضبط التاريخ والوقت': 'Set date and time', 'تطبيق': 'Apply', 'دقيقة': 'min', 'ثانية': 'sec',
+  'مزامنة مع ساعة الهاتف': 'Sync with the phone\'s clock',
 };

@@ -3,6 +3,7 @@ import { prayerName, LIVE_STREAM_URL } from '../config.js';
 import { nextPrayer } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
 import { formatTime, getSettings } from '../lib/settings.js';
+import { appNow } from '../lib/clock.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -43,7 +44,7 @@ export function mountDashboard(root, deps) {
   }
 
   function tick() {
-    const now = new Date();
+    const now = appNow();
     const el = (id) => root.querySelector('#' + id);
     if (!el('d-time')) return;
     el('d-time').textContent = formatTime(`${pad(now.getHours())}:${pad(now.getMinutes())}`);

@@ -133,4 +133,8 @@ export default {
   // Écran d'accueil
   'الميزات': 'Fonctionnalités', 'تشغيل البث المباشر': 'Lancer le direct', 'تم حفظ الإعدادات ✓': 'Réglages enregistrés ✓',
   'الشاشة الرئيسية': 'Écran d\'accueil', 'إظهار البث المباشر من مكة أسفل الشاشة الرئيسية': 'Afficher le direct de La Mecque en bas de l\'écran d\'accueil',
+  // Horloge de l'application
+  'ساعة التطبيق': 'Horloge de l\'application', 'الوقت الآن في التطبيق': 'Heure actuelle dans l\'application', 'الساعة مضبوطة يدوياً (الفرق {n} ثانية عن الهاتف).': 'L\'horloge est réglée manuellement ({n} s par rapport au téléphone).',
+  'الساعة تتبع ساعة الهاتف.': 'L\'horloge suit celle du téléphone.', 'اضبط التاريخ والوقت': 'Régler la date et l\'heure', 'تطبيق': 'Appliquer', 'دقيقة': 'min', 'ثانية': 's',
+  'مزامنة مع ساعة الهاتف': 'Synchroniser avec l\'horloge du téléphone',
 };

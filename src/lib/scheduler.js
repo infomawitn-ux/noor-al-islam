@@ -3,6 +3,7 @@ import { ADHAN_PRAYERS, prayerName, PRAYER_ORDER } from '../config.js';
 import { fetchDay, zonedDate } from './prayer.js';
 import { getSettings } from './settings.js';
 import { ensureAdhanPermissions } from './permissions.js';
+import { appNow, clockOffsetMs } from './clock.js';
 
 export function buildSchedule(days, now, enabled = null, opts = {}) {
   const alerts = opts.alerts || {};
@@ -43,7 +44,7 @@ const CHANNELS = {
 // A reminder before the prayer never plays the full adhan.
 const channelFor = (it) => (it.pre && it.mode === 'adhan' ? CHANNELS.soft : CHANNELS[it.mode] || CHANNELS.adhan);
 
-export async function scheduleAdhan(lat, lon, now = new Date()) {
+export async function scheduleAdhan(lat, lon, now = appNow()) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
   if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
   const days = [];
@@ -66,7 +67,8 @@ export async function scheduleAdhan(lat, lon, now = new Date()) {
       title: it.pre ? t('بعد {m} دقيقة: صلاة {p}', { m: it.minutes, p: prayerName(it.name) }) : t('حان وقت صلاة {p}', { p: prayerName(it.name) }),
       body: it.pre ? t('استعد للصلاة') : t('حيّ على الصلاة'),
       channelId: channelFor(it).id,
-      schedule: { at: it.at, allowWhileIdle: true },
+      // the phone fires by its own clock, which is the app's clock minus the correction
+      schedule: { at: new Date(it.at.getTime() - clockOffsetMs()), allowWhileIdle: true },
     })),
   });
   return items.length;

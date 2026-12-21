@@ -1,4 +1,5 @@
 import { t as tr, LANGS } from '../lib/i18n.js';
+import { appNow, setAppTime, nudgeClock, resetClock, toInputValue, fromInputValue } from '../lib/clock.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PRIVACY = 'https://infomawitn-ux.github.io/noor-al-islam/privacy.html';
@@ -15,6 +16,14 @@ export function mountSettings(root, deps) {
     root.innerHTML = `
       <div class="card"><h2>${tr('اللغة')}</h2>
         <label>${tr('لغة التطبيق')} <select data-set="lang">${opts(LANGS, s.lang)}</select></label>
+      </div>
+      <div class="card"><h2>${tr('ساعة التطبيق')}</h2>
+        <div>${tr('الوقت الآن في التطبيق')}: <b id="clock-now" dir="ltr">${esc(toInputValue(appNow()).replace('T', ' '))}</b></div>
+        <small>${s.clockOffsetSec ? tr('الساعة مضبوطة يدوياً (الفرق {n} ثانية عن الهاتف).', { n: s.clockOffsetSec }) : tr('الساعة تتبع ساعة الهاتف.')}</small>
+        <label>${tr('اضبط التاريخ والوقت')} <input type="datetime-local" step="1" id="clock-input" value="${toInputValue(appNow())}" /></label>
+        <button data-act="clock-apply">${tr('تطبيق')}</button>
+        <div class="clock-nudge"><button data-act="clock-nudge" data-s="-60">−1 ${tr('دقيقة')}</button><button data-act="clock-nudge" data-s="-1">−1 ${tr('ثانية')}</button><button data-act="clock-nudge" data-s="1">+1 ${tr('ثانية')}</button><button data-act="clock-nudge" data-s="60">+1 ${tr('دقيقة')}</button></div>
+        <button data-act="clock-reset">${tr('مزامنة مع ساعة الهاتف')}</button>
       </div>
       <div class="card"><h2>${tr('الموقع')}</h2>
         <div>${tr('الحالي')}: <b id="loc-label">${esc(getLabel() || '—')}</b> <small>(${s.locationMode === 'manual' ? tr('مدينة اخترتها') : 'GPS'})</small></div>
@@ -81,6 +90,15 @@ export function mountSettings(root, deps) {
   root.addEventListener('click', async (e) => {
     const b = e.target.closest('button[data-act]');
     if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'clock-apply') {
+      const d = fromInputValue(root.querySelector('#clock-input').value);
+      if (d) { setAppTime(d); onChange('clockOffsetSec'); render(); }
+    } else if (act === 'clock-nudge') {
+      nudgeClock(Number(b.dataset.s)); onChange('clockOffsetSec'); render();
+    } else if (act === 'clock-reset') {
+      resetClock(); onChange('clockOffsetSec'); render();
+    }
     if (b.dataset.act === 'gps') {
       say('loc-status', tr('جارٍ تحديد موقعك…'));
       try {

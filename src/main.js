@@ -7,6 +7,7 @@ import { cacheGetStale, cacheSet } from './lib/cache.js';
 import { getSettings, setSetting, setAdhan, setOffset, setAlert, appVersion } from './lib/settings.js';
 import { t, applyLang, isRtl } from './lib/i18n.js';
 import { mountDashboard } from './ui/dashboard.js';
+import { appNow } from './lib/clock.js';
 
 applyLang();
 
@@ -120,7 +121,7 @@ function applyDisplay() {
 async function onSettingChange(key) {
   applyDisplay();
   toast(t('تم حفظ الإعدادات ✓'));
-  if (['showLive', 'dateMode', 'timeFormat', 'showSeconds', 'lang'].includes(key)) dash.render();
+  if (['showLive', 'dateMode', 'timeFormat', 'showSeconds', 'lang', 'clockOffsetSec'].includes(key)) dash.render();
   if (key === 'lang') {
     applyLang();
     labelShell();
@@ -131,12 +132,12 @@ async function onSettingChange(key) {
     if (cur && !['home', 'settings', 'dashboard'].includes(cur.id)) showTab(cur.id, null, { push: false });
     return;
   }
-  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'imsakMinutes', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
+  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'imsakMinutes', 'location', 'timeFormat', 'tempUnit', 'clockOffsetSec'].includes(key) && currentLoc) {
     if (key === 'location') currentLoc = null;
     try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
     if (currentLoc) await load(currentLoc, true);
   }
-  if (['adhan', 'alert', 'preMinutes'].includes(key) && currentLoc && isNative()) {
+  if (['adhan', 'alert', 'preMinutes', 'clockOffsetSec'].includes(key) && currentLoc && isNative()) {
     cacheSet('scheduledDay', '', 1);
     await load(currentLoc, true);
   }
@@ -272,7 +273,7 @@ applyDisplay();
 function isNative() { return window.Capacitor?.isNativePlatform?.(); }
 
 async function load(loc, force = false) {
-  const now = new Date();
+  const now = appNow();
   const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   try {
     const [today, tomorrow, weather] = await Promise.all([
@@ -329,7 +330,7 @@ async function start() {
     await load(await getLocation());
   } catch (e) {
     if (e instanceof LocationUnavailable) {
-      renderHome(root, { now: new Date(), error: 'no-location' });
+      renderHome(root, { now: appNow(), error: 'no-location' });
       wireCityForm();
     } else throw e;
   }
