@@ -44,6 +44,10 @@ export const DEFAULTS = {
   preMinutes: 0,
   alert: { Fajr: 'adhan', Dhuhr: 'adhan', Asr: 'adhan', Maghrib: 'adhan', Isha: 'adhan' },
   showSunrise: true,
+  ayahRepeat: 1,
+  playSpeed: 1,
+  autoNext: false,
+  resumeLast: true,
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

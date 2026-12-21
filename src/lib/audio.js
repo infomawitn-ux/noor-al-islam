@@ -32,8 +32,12 @@ export function createPlayer(factory = () => new Audio()) {
     clearTimeout(slowTimer);
     if (audio) { try { audio.pause(); } catch {} }
   }
-  function playRange(edition, from, to, onEvent = () => {}) {
+  // opts: { repeat: times each ayah is played, rate: playback speed }
+  function playRange(edition, from, to, onEvent = () => {}, opts = {}) {
     stop();
+    const repeat = Math.max(1, Number(opts.repeat) || 1);
+    const rate = Number(opts.rate) || 1;
+    let played = 0;
     const my = token;
     audio = factory();
     let cur = from;
@@ -44,10 +48,16 @@ export function createPlayer(factory = () => new Audio()) {
       clearTimeout(slowTimer);
       slowTimer = setTimeout(() => { if (my === token) onEvent({ type: 'slow', global: cur }); }, 10000);
       audio.src = ayahAudioUrl(edition, cur);
+      try { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; } catch { /* unsupported */ }
       Promise.resolve(audio.play()).catch((e) => { if (my === token) onEvent({ type: 'error', reason: e?.name || 'play' }); });
     };
     audio.addEventListener('playing', () => { if (my === token) { clearTimeout(slowTimer); onEvent({ type: 'playing', global: cur }); } });
-    audio.addEventListener('ended', () => { cur++; next(); });
+    audio.addEventListener('ended', () => {
+      if (my !== token) return;
+      played++;
+      if (played < repeat) { audio.currentTime = 0; Promise.resolve(audio.play()).catch(() => {}); return; }
+      played = 0; cur++; next();
+    });
     audio.addEventListener('error', () => { if (my === token) onEvent({ type: 'error', reason: 'media' + (audio.error?.code ?? '') }); });
     next();
   }

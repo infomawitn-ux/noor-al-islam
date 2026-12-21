@@ -20,6 +20,7 @@ app.innerHTML = `
     <section id="scan" hidden></section>
     <section id="settings" hidden></section>
     <section id="prayer-settings" hidden></section>
+    <section id="quran-settings" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active"></button>
@@ -120,7 +121,7 @@ async function onSettingChange(key) {
     cacheSet('scheduledDay', '', 1);
     await load(currentLoc, true);
   }
-  if (['quran', 'ayahSize'].includes(key)) remount('quran');
+  if (['quran', 'ayahSize', 'resumeLast'].includes(key)) remount('quran');
   if (['distUnit', 'tempUnit', 'location'].includes(key)) { remount('guide'); remount('map-tab'); }
 }
 
@@ -141,6 +142,14 @@ mounters['prayer-settings'] = async (el) => {
   mountPrayerSettings(el, {
     getSettings, setSetting, setOffset, setAlert, onChange: onSettingChange, notif,
     onBack: () => showTab('home', app.querySelector('.tabs button[data-tab="home"]')),
+  });
+};
+
+mounters['quran-settings'] = async (el) => {
+  const { mountQuranSettings } = await import('./ui/quran-settings.js');
+  mountQuranSettings(el, {
+    getSettings, setSetting, onChange: onSettingChange,
+    onBack: () => showTab('quran', app.querySelector('.tabs button[data-tab="quran"]')),
   });
 };
 
@@ -175,6 +184,9 @@ app.querySelector('.tabs').addEventListener('click', (e) => {
   if (b) showTab(b.dataset.tab, b);
 });
 document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
+document.getElementById('quran').addEventListener('click', (e) => {
+  if (e.target.closest('[data-act="quran-settings"]')) showTab('quran-settings', app.querySelector('.tabs button[data-tab="quran"]'));
+});
 root.addEventListener('click', (e) => {
   if (e.target.closest('[data-act="prayer-settings"]')) showTab('prayer-settings', app.querySelector('.tabs button[data-tab="home"]'));
 });

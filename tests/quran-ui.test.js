@@ -24,13 +24,13 @@ describe('quran ui', () => {
     const { root, player } = setup();
     click(root, '.surah-row[data-n="1"]');
     click(root, 'button[data-act="play"][data-g="2"]');
-    expect(player.playRange).toHaveBeenCalledWith('ar.alafasy', 2, 2, expect.any(Function));
+    expect(player.playRange).toHaveBeenCalledWith('ar.alafasy', 2, 2, expect.any(Function), expect.any(Object));
   });
   it('plays whole surah ayah by ayah', () => {
     const { root, player } = setup();
     click(root, '.surah-row[data-n="2"]');
     click(root, 'button[data-act="play-range"]');
-    expect(player.playRange).toHaveBeenCalledWith('ar.alafasy', 4, 5, expect.any(Function));
+    expect(player.playRange).toHaveBeenCalledWith('ar.alafasy', 4, 5, expect.any(Function), expect.any(Object));
   });
   it('search shows matches and empty state', () => {
     const { root } = setup();
@@ -57,11 +57,5 @@ describe('quran ui', () => {
     fetchTafsir.mockRejectedValue(new Error('التفسير غير متاح بدون اتصال'));
     click(root, 'button[data-act="tafsir"][data-g="2"]');
     await vi.waitFor(() => expect(root.querySelector('#tafsir-2').textContent).toContain('غير متاح'));
-  });
-  it('remembers reciter choice', () => {
-    const { root } = setup();
-    const sel = root.querySelector('select[data-pref="reciter"]');
-    sel.value = 'ar.husary'; sel.dispatchEvent(new Event('change', { bubbles: true }));
-    expect(JSON.parse(localStorage.getItem('rf:prefs')).reciter).toBe('ar.husary');
   });
 });

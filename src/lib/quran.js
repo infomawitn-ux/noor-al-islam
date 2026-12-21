@@ -22,6 +22,12 @@ export function surahAyahs(q, n) {
   return Array.from({ length: s.count }, (_, k) => toAyah(q, s, s.start + k));
 }
 
+export function ayahByGlobal(q, global) {
+  if (!(global >= 1 && global <= q.ayahs.length)) return null;
+  const loc = locate(q, global);
+  return loc ? toAyah(q, q.surahs[loc.surah - 1], global - 1) : null;
+}
+
 export function locate(q, global) {
   for (let k = q.surahs.length - 1; k >= 0; k--) {
     const s = q.surahs[k];

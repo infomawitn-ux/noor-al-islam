@@ -1,18 +1,9 @@
-import { RECITERS } from '../lib/audio.js';
-import { TAFSIRS } from '../lib/tafsir.js';
 import { t as tr, LANGS } from '../lib/i18n.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const PREF = 'rf:prefs';
-const SIZES = () => [['1.2', tr('صغير')], ['1.4', tr('متوسط')], ['1.7', tr('كبير')], ['2', tr('كبير جداً')]];
 const PRIVACY = 'https://infomawitn-ux.github.io/noor-al-islam/privacy.html';
 const REPO = 'https://github.com/infomawitn-ux/noor-al-islam';
 
-function readPrefs() {
-  try { return { reciter: RECITERS[0].id, tafsir: TAFSIRS[0].id, ...JSON.parse(localStorage.getItem(PREF) || '{}') }; }
-  catch { return { reciter: RECITERS[0].id, tafsir: TAFSIRS[0].id }; }
-}
-function writePrefs(p) { try { localStorage.setItem(PREF, JSON.stringify(p)); } catch { /* storage unavailable */ } }
 
 const opts = (list, cur) => list.map(([v, label]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`).join('');
 
@@ -21,7 +12,6 @@ export function mountSettings(root, deps) {
 
   function render() {
     const s = getSettings();
-    const prefs = readPrefs();
     root.innerHTML = `
       <div class="card"><h2>${tr('اللغة')}</h2>
         <label>${tr('لغة التطبيق')} <select data-set="lang">${opts(LANGS, s.lang)}</select></label>
@@ -32,11 +22,6 @@ export function mountSettings(root, deps) {
         <form data-form="city" class="search"><input name="city" placeholder="${tr('أو اكتب اسم مدينة')}" /><button>${tr('بحث')}</button></form>
         <ul id="city-list"></ul>
         <div class="status" id="loc-status" role="status"></div>
-      </div>
-      <div class="card"><h2>${tr('القرآن')}</h2>
-        <label>${tr('القارئ')} <select data-pref="reciter">${opts(RECITERS.map((r) => [r.id, tr(r.name)]), prefs.reciter)}</select></label>
-        <label>${tr('التفسير')} <select data-pref="tafsir">${opts(TAFSIRS.map((x) => [x.id, tr(x.name)]), prefs.tafsir)}</select></label>
-        <label>${tr('حجم خط الآيات')} <select data-set="ayahSize">${opts(SIZES(), String(s.ayahSize))}</select></label>
       </div>
       <div class="card"><h2>${tr('العرض والوحدات')}</h2>
         <label>${tr('صيغة الوقت')} <select data-set="timeFormat">${opts([['24', tr('24 ساعة')], ['12', tr('12 ساعة (ص / م)')]], s.timeFormat)}</select></label>
@@ -62,14 +47,8 @@ export function mountSettings(root, deps) {
     if (el.dataset.set) {
       const key = el.dataset.set;
       let v = el.value;
-      if (key === 'ayahSize') v = Number(v);
       setSetting(key, v);
       Promise.resolve(onChange(key)).then(() => { if (key === 'lang') render(); });
-    } else if (el.dataset.pref) {
-      const p = readPrefs();
-      p[el.dataset.pref] = el.value;
-      writePrefs(p);
-      onChange('quran');
     }
   });
 

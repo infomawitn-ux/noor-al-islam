@@ -26,13 +26,7 @@ describe('settings screen', () => {
 
   it('renders every section and the version', () => {
     const { root } = setup();
-    for (const t of ['اللغة', 'الموقع', 'القرآن', 'العرض والوحدات', 'حول التطبيق', 'الإصدار 1.0.2']) expect(root.textContent).toContain(t);
-  });
-  it('quran prefs go to the same key the quran screen reads', () => {
-    const { root, onChange } = setup();
-    change(root.querySelector('[data-pref=reciter]'), 'ar.husary');
-    expect(JSON.parse(localStorage.getItem('rf:prefs')).reciter).toBe('ar.husary');
-    expect(onChange).toHaveBeenCalledWith('quran');
+    for (const t of ['اللغة', 'الموقع', 'العرض والوحدات', 'حول التطبيق', 'الإصدار 1.0.2']) expect(root.textContent).toContain(t);
   });
   it('picking a city switches to manual mode', async () => {
     const { root, deps, onChange } = setup();

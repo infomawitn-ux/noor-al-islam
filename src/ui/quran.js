@@ -1,17 +1,11 @@
-import { surahAyahs, pageAyahs } from '../lib/quran.js';
+import { surahAyahs, pageAyahs, ayahByGlobal } from '../lib/quran.js';
+import { loadPrefs } from '../lib/qprefs.js';
+import { getSettings } from '../lib/settings.js';
+import { getBookmarks, isBookmarked, toggleBookmark, getLastRead, setLastRead } from '../lib/bookmarks.js';
 import { searchAyahs } from '../lib/search.js';
-import { RECITERS } from '../lib/audio.js';
-import { TAFSIRS } from '../lib/tafsir.js';
 import { t as tr, isRtl } from '../lib/i18n.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const PREF = 'rf:prefs';
-
-function loadPrefs() {
-  try { return { reciter: RECITERS[0].id, tafsir: TAFSIRS[0].id, ...JSON.parse(localStorage.getItem(PREF) || '{}') }; }
-  catch { return { reciter: RECITERS[0].id, tafsir: TAFSIRS[0].id }; }
-}
-const savePrefs = (p) => { try { localStorage.setItem(PREF, JSON.stringify(p)); } catch {} };
 
 // deps: { quran, player, fetchTafsir }
 export function mountQuran(root, deps) {
@@ -27,20 +21,20 @@ export function mountQuran(root, deps) {
       <div class="ayah-actions">
         <button data-act="play" data-g="${a.global}">▶ ${tr('استماع')}</button>
         <button data-act="tafsir" data-g="${a.global}">${tr('تفسير')}</button>
+        <button data-act="bookmark" data-g="${a.global}" aria-label="${tr('إشارة مرجعية')}">${isBookmarked(a.global) ? '★' : '☆'}</button>
       </div>
       <div class="tafsir" id="tafsir-${a.global}" hidden></div>
-    </div>`;
-
-  const settings = `
-    <div class="card settings">
-      <label>${tr('القارئ')} <select data-pref="reciter">${RECITERS.map((r) => `<option value="${r.id}"${r.id === prefs.reciter ? ' selected' : ''}>${esc(tr(r.name))}</option>`).join('')}</select></label>
-      <label>${tr('التفسير')} <select data-pref="tafsir">${TAFSIRS.map((x) => `<option value="${x.id}"${x.id === prefs.tafsir ? ' selected' : ''}>${esc(tr(x.name))}</option>`).join('')}</select></label>
     </div>`;
 
   function render() {
     let body = '';
     if (view.type === 'list') {
-      body = `<div class="card"><button data-act="mushaf">${tr('فتح المصحف الشريف (صفحات)')}</button></div>
+      const last = getSettings().resumeLast !== false ? getLastRead() : null;
+      const bm = getBookmarks().length;
+      body = `<div class="card"><button data-act="quran-settings">⚙ ${tr('إعدادات القرآن')}</button>
+        ${last ? `<button data-act="resume">${tr('متابعة القراءة')}</button>` : ''}
+        ${bm ? `<button data-act="bookmarks">★ ${tr('الإشارات المرجعية')} (${bm})</button>` : ''}</div>
+        <div class="card"><button data-act="mushaf">${tr('فتح المصحف الشريف (صفحات)')}</button></div>
         <div class="card">${quran.surahs.map((s) => `<button class="surah-row" data-act="surah" data-n="${s.n}"><span>${s.n}. ${esc(s.name)}</span><small>${tr('{n} آية', { n: s.count })}</small></button>`).join('')}</div>`;
     } else if (view.type === 'surah') {
       const s = quran.surahs[view.n - 1];
@@ -56,13 +50,17 @@ export function mountQuran(root, deps) {
         <button data-act="page" data-p="${view.page + 1}"${view.page >= 604 ? ' disabled' : ''}>${isRtl() ? '‹' : '›'}</button>
         <div><button data-act="play-range" data-from="${list[0]?.global}" data-to="${list.at(-1)?.global}">▶ ${tr('تشغيل الصفحة')}</button></div></div>
         <div class="card">${list.map((a) => ayahHtml(a, a.numberInSurah === 1)).join('')}</div>`;
+    } else if (view.type === 'bookmarks') {
+      const list = getBookmarks().map((g) => ayahByGlobal(quran, g)).filter(Boolean);
+      body = `<div class="card"><button data-act="back">‹ ${tr('السور')}</button> ${tr('الإشارات المرجعية')} (${list.length})</div>
+        <div class="card">${list.map((a) => ayahHtml(a, true)).join('') || `<p>${tr('لا إشارات مرجعية بعد')}</p>`}</div>`;
     } else if (view.type === 'search') {
       body = `<div class="card"><button data-act="back">‹ ${tr('السور')}</button> ${tr('نتائج البحث')} (${view.results.length})</div>
         <div class="card">${view.results.map((a) => ayahHtml(a, true)).join('') || `<p>${tr('لا نتائج')}</p>`}</div>`;
     }
     root.innerHTML = `
       <form class="card search" data-form="search"><input name="q" placeholder="${tr('ابحث في الآيات…')}" value="${view.type === 'search' ? esc(view.q) : ''}" /><button>${tr('بحث')}</button></form>
-      ${settings}${body}<div class="status" role="status"></div>`;
+      ${body}<div class="status" role="status"></div>`;
   }
 
   const status = (msg) => { const el = root.querySelector('.status'); if (el) el.textContent = msg || ''; };
@@ -73,6 +71,28 @@ export function mountQuran(root, deps) {
     el?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
   };
 
+  // Plays from..to with the saved repeat and speed; after a whole surah it may continue with the next one.
+  function startPlayback(from, to, wholeSurah) {
+    const st = getSettings();
+    status('');
+    player.playRange(loadPrefs().reciter, from, to, (ev) => {
+      if (ev.type === 'ayah') { mark(ev.global); status(tr('جارٍ تحميل الصوت…')); }
+      if (ev.type === 'playing') status('');
+      if (ev.type === 'slow') status(tr('الصوت لا يصل بعد. تحقق من الإنترنت أو جرّب قارئاً آخر من الإعدادات.'));
+      if (ev.type === 'error') status(`${tr('تعذر تشغيل الصوت')}${ev.reason ? ' (' + ev.reason + ')' : ''}. ${tr('تحقق من الإنترنت أو جرّب قارئاً آخر.')}`);
+      if (ev.type === 'done') {
+        mark(null); status('');
+        if (wholeSurah && st.autoNext && view.type === 'surah' && view.n < quran.surahs.length) {
+          view = { type: 'surah', n: view.n + 1 };
+          setLastRead(view);
+          render();
+          const next = surahAyahs(quran, view.n);
+          startPlayback(next[0].global, next.at(-1).global, true);
+        }
+      }
+    }, { repeat: st.ayahRepeat, rate: st.playSpeed });
+  }
+
   root.addEventListener('submit', (e) => {
     if (e.target.dataset.form !== 'search') return;
     e.preventDefault();
@@ -81,37 +101,32 @@ export function mountQuran(root, deps) {
     render();
   });
   root.addEventListener('change', (e) => {
-    if (e.target.dataset.pref) { prefs[e.target.dataset.pref] = e.target.value; savePrefs(prefs); }
     if (e.target.classList.contains('page-input')) {
       const p = Math.min(604, Math.max(1, Number(e.target.value) || 1));
-      view = { type: 'page', page: p }; render();
+      view = { type: 'page', page: p }; setLastRead(view); render();
     }
   });
   root.addEventListener('click', async (e) => {
     const b = e.target.closest('button[data-act]');
     if (!b) return;
     const act = b.dataset.act;
-    if (act === 'surah') { view = { type: 'surah', n: Number(b.dataset.n) }; render(); }
-    else if (act === 'mushaf') { view = { type: 'page', page: 1 }; render(); }
-    else if (act === 'page') { view = { type: 'page', page: Number(b.dataset.p) }; render(); }
+    if (act === 'surah') { view = { type: 'surah', n: Number(b.dataset.n) }; setLastRead(view); render(); }
+    else if (act === 'mushaf') { view = { type: 'page', page: 1 }; setLastRead(view); render(); }
+    else if (act === 'page') { view = { type: 'page', page: Number(b.dataset.p) }; setLastRead(view); render(); }
+    else if (act === 'resume') { const l = getLastRead(); if (l) { view = l; render(); } }
+    else if (act === 'bookmarks') { view = { type: 'bookmarks' }; render(); }
+    else if (act === 'bookmark') { b.textContent = toggleBookmark(Number(b.dataset.g)) ? '★' : '☆'; }
     else if (act === 'back') { player.stop(); view = { type: 'list' }; render(); }
     else if (act === 'play' || act === 'play-range') {
       const from = Number(act === 'play' ? b.dataset.g : b.dataset.from);
       const to = act === 'play' ? from : Number(b.dataset.to);
-      status('');
-      player.playRange(prefs.reciter, from, to, (ev) => {
-        if (ev.type === 'ayah') { mark(ev.global); status(tr('جارٍ تحميل الصوت…')); }
-        if (ev.type === 'playing') status('');
-        if (ev.type === 'slow') status(tr('الصوت لا يصل بعد. تحقق من الإنترنت أو جرّب قارئاً آخر من الإعدادات.'));
-        if (ev.type === 'error') status(`${tr('تعذر تشغيل الصوت')}${ev.reason ? ' (' + ev.reason + ')' : ''}. ${tr('تحقق من الإنترنت أو جرّب قارئاً آخر.')}`);
-        if (ev.type === 'done') { mark(null); status(''); }
-      });
+      startPlayback(from, to, act === 'play-range' && view.type === 'surah');
     } else if (act === 'tafsir') {
       const g = Number(b.dataset.g);
       const box = root.querySelector(`#tafsir-${g}`);
       if (!box.hidden) { box.hidden = true; return; }
       box.hidden = false; box.textContent = tr('جارٍ التحميل…');
-      try { box.textContent = await fetchTafsir(g, prefs.tafsir); }
+      try { box.textContent = await fetchTafsir(g, loadPrefs().tafsir); }
       catch (err) { box.textContent = err.message; }
     }
   });

@@ -113,4 +113,9 @@ export default {
   'إعادة الضبط': 'Reset', 'التنبيهات': 'Alerts', 'أذان كامل': 'Full adhan', 'صوت قصير': 'Short sound', 'اهتزاز فقط': 'Vibration only', 'إيقاف': 'Off',
   'تنبيه قبل الصلاة': 'Reminder before prayer', 'بدون': 'None', '{n} دقيقة': '{n} min', 'عرض الأوقات': 'Display', 'إظهار وقت الشروق': 'Show sunrise time',
   'تنبيه قصير': 'Short alert', 'بعد {m} دقيقة: صلاة {p}': '{p} prayer in {m} min', 'استعد للصلاة': 'Get ready for prayer',
+  // Quran settings
+  'إعدادات القرآن': 'Quran settings', 'القراءة': 'Reading', 'إظهار زر متابعة القراءة': 'Show the "Continue reading" button', 'التلاوة': 'Recitation',
+  'تكرار كل آية': 'Repeat each ayah', 'مرة واحدة': 'Once', 'مرتان': 'Twice', '{n} مرات': '{n} times', 'سرعة التلاوة': 'Recitation speed',
+  'الانتقال تلقائياً إلى السورة التالية': 'Continue to the next surah automatically', 'الإشارات المرجعية': 'Bookmarks', 'عدد الآيات المحفوظة': 'Saved ayahs',
+  'حذف كل الإشارات': 'Delete all bookmarks', 'إشارة مرجعية': 'Bookmark', 'متابعة القراءة': 'Continue reading', 'لا إشارات مرجعية بعد': 'No bookmarks yet',
 };
