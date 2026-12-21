@@ -56,6 +56,13 @@ export const DEFAULTS = {
   mapRadius: 4000,
   mapMaxPlaces: 60,
   mapClickWeather: true,
+  guideCat: 'mosque',
+  guideRadius: 3000,
+  guideMax: 40,
+  guideSort: 'distance',
+  guideOnlyPhone: false,
+  guideOnlyHours: false,
+  guideEmergency: true,
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

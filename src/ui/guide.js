@@ -1,6 +1,7 @@
 import { t } from '../lib/i18n.js';
 import { CATEGORIES } from '../lib/places.js';
 import { formatDistance, directionsUrl } from '../lib/geo.js';
+import { getSettings } from '../lib/settings.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : null);
@@ -8,22 +9,25 @@ const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : null);
 // deps: { getLocation, fetchPlaces, countryFromLocation, emergencyFor }
 export function mountGuide(root, deps) {
   let loc = null;
-  let category = 'mosque';
-  let radius = 3000;
+  const st = getSettings();
+  let category = CATEGORIES.some((c) => c.id === st.guideCat) ? st.guideCat : 'mosque';
+  let radius = st.guideRadius;
 
   root.innerHTML = `
-    <div class="card emergency" id="emergency">${t('جارٍ تحديد بلدك…')}</div>
+    ${st.guideEmergency ? `<div class="card emergency" id="emergency">${t('جارٍ تحديد بلدك…')}</div>` : ''}
     <div class="card">
       <label>${t('ماذا تبحث عنه؟')}
-        <select id="cat">${CATEGORIES.map((c) => `<option value="${c.id}">${esc(t(c.name))}</option>`).join('')}</select></label>
+        <select id="cat">${CATEGORIES.map((c) => `<option value="${c.id}"${c.id === category ? ' selected' : ''}>${esc(t(c.name))}</option>`).join('')}</select></label>
       <label>${t('المسافة')}
-        <select id="radius">${[[1000, 1], [3000, 3], [5000, 5], [10000, 10]].map(([m, k]) => `<option value="${m}"${m === 3000 ? ' selected' : ''}>${k} ${t('كم')}</option>`).join('')}</select></label>
+        <select id="radius">${[[1000, 1], [3000, 3], [5000, 5], [10000, 10], [20000, 20]].map(([m, k]) => `<option value="${m}"${m === radius ? ' selected' : ''}>${k} ${t('كم')}</option>`).join('')}</select></label>
+      <button data-act="guide-settings">⚙ ${t('إعدادات الدليل')}</button>
     </div>
     <div id="places" role="status"></div>`;
   const el = (id) => root.querySelector('#' + id);
 
   async function showEmergency() {
     const box = el('emergency');
+    if (!box) return;
     const c = await deps.countryFromLocation(loc.lat, loc.lon);
     const n = deps.emergencyFor(c?.code);
     const tel = (v) => `<a href="tel:${esc(v)}">${esc(v)}</a>`;
@@ -38,9 +42,12 @@ export function mountGuide(root, deps) {
     const box = el('places');
     box.innerHTML = `<div class="card">${t('جارٍ البحث…')}</div>`;
     try {
-      const list = await deps.fetchPlaces(category, loc.lat, loc.lon, radius);
+      let list = await deps.fetchPlaces(category, loc.lat, loc.lon, radius);
+      if (st.guideOnlyPhone) list = list.filter((p) => p.phone);
+      if (st.guideOnlyHours) list = list.filter((p) => p.hours);
+      if (st.guideSort === 'name') list = [...list].sort((a, b) => String(a.name).localeCompare(String(b.name)));
       if (!list.length) { box.innerHTML = `<div class="card">${t('لا نتائج في هذه المنطقة. جرّب مسافة أكبر.')}</div>`; return; }
-      box.innerHTML = `<div class="card">${list.slice(0, 40).map((p) => {
+      box.innerHTML = `<div class="card">${list.slice(0, st.guideMax).map((p) => {
         const site = p.website && safeUrl(p.website);
         return `<div class="place">
           <div><b>${esc(p.name)}</b> <small>${formatDistance(p.distanceM)}</small></div>
@@ -63,7 +70,7 @@ export function mountGuide(root, deps) {
 
   (async () => {
     try { loc = await deps.getLocation(); }
-    catch { el('emergency').textContent = t('تعذر تحديد موقعك. اختر مدينتك من تبويب الصلاة أولاً.'); return; }
+    catch { const m = t('تعذر تحديد موقعك. اختر مدينتك من تبويب الصلاة أولاً.'); (el('emergency') || el('places')).textContent = m; return; }
     showEmergency();
     showPlaces();
   })();

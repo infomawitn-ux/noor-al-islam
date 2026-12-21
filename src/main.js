@@ -22,6 +22,7 @@ app.innerHTML = `
     <section id="prayer-settings" hidden></section>
     <section id="quran-settings" hidden></section>
     <section id="map-settings" hidden></section>
+    <section id="guide-settings" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active"></button>
@@ -125,6 +126,7 @@ async function onSettingChange(key) {
   if (['quran', 'ayahSize', 'resumeLast'].includes(key)) remount('quran');
   if (['distUnit', 'tempUnit', 'location'].includes(key)) { remount('guide'); remount('map-tab'); }
   if (key.startsWith('map')) remount('map-tab');
+  if (key.startsWith('guide')) remount('guide');
 }
 
 mounters.settings = async (el) => {
@@ -163,6 +165,14 @@ mounters['map-settings'] = async (el) => {
   });
 };
 
+mounters['guide-settings'] = async (el) => {
+  const { mountGuideSettings } = await import('./ui/guide-settings.js');
+  mountGuideSettings(el, {
+    getSettings, setSetting, onChange: onSettingChange,
+    onBack: () => showTab('guide', app.querySelector('.tabs button[data-tab="guide"]')),
+  });
+};
+
 mounters.scan = async (el) => {
   const [{ mountScanner }, { fetchProduct }, cam] = await Promise.all([
     import('./ui/scanner.js'), import('./lib/product.js'), import('./lib/camera.js'),
@@ -196,6 +206,9 @@ app.querySelector('.tabs').addEventListener('click', (e) => {
 document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
 document.getElementById('map-tab').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="map-settings"]')) showTab('map-settings', app.querySelector('.tabs button[data-tab="map-tab"]'));
+});
+document.getElementById('guide').addEventListener('click', (e) => {
+  if (e.target.closest('[data-act="guide-settings"]')) showTab('guide-settings', app.querySelector('.tabs button[data-tab="guide"]'));
 });
 document.getElementById('quran').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="quran-settings"]')) showTab('quran-settings', app.querySelector('.tabs button[data-tab="quran"]'));

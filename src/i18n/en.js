@@ -123,4 +123,8 @@ export default {
   'واسع': 'Wide', 'متوسط': 'Medium', 'قريب': 'Close', 'إظهار رادار الأمطار تلقائياً': 'Show rain radar automatically', 'إظهار الخريطة البحرية تلقائياً': 'Show sea chart automatically',
   'الأماكن': 'Places', 'الفئة الافتراضية': 'Default category', 'نطاق البحث': 'Search radius', 'أقصى عدد للنتائج': 'Maximum results',
   'الطقس على الخريطة': 'Weather on the map', 'عرض الطقس عند الضغط على نقطة': 'Show weather when tapping a point',
+  // Guide settings
+  'إعدادات الدليل': 'Guide settings', 'البحث': 'Search', 'النتائج': 'Results', 'ترتيب النتائج': 'Sort results', 'الأقرب أولاً': 'Nearest first', 'حسب الاسم': 'By name',
+  'إظهار الأماكن التي لها رقم هاتف فقط': 'Only show places with a phone number', 'إظهار الأماكن التي لها ساعات عمل فقط': 'Only show places with opening hours',
+  'الطوارئ': 'Emergency', 'إظهار أرقام الطوارئ في أعلى الدليل': 'Show emergency numbers at the top of the guide',
 };

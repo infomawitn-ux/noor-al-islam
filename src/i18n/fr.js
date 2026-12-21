@@ -106,4 +106,8 @@ export default {
   'واسع': 'Large', 'متوسط': 'Moyen', 'قريب': 'Proche', 'إظهار رادار الأمطار تلقائياً': 'Afficher le radar de pluie automatiquement', 'إظهار الخريطة البحرية تلقائياً': 'Afficher la carte marine automatiquement',
   'الأماكن': 'Lieux', 'الفئة الافتراضية': 'Catégorie par défaut', 'نطاق البحث': 'Rayon de recherche', 'أقصى عدد للنتائج': 'Nombre maximal de résultats',
   'الطقس على الخريطة': 'Météo sur la carte', 'عرض الطقس عند الضغط على نقطة': 'Afficher la météo en touchant un point',
+  // Réglages du guide
+  'إعدادات الدليل': 'Réglages du guide', 'البحث': 'Recherche', 'النتائج': 'Résultats', 'ترتيب النتائج': 'Trier les résultats', 'الأقرب أولاً': 'Les plus proches d\'abord', 'حسب الاسم': 'Par nom',
+  'إظهار الأماكن التي لها رقم هاتف فقط': 'Afficher uniquement les lieux avec un numéro de téléphone', 'إظهار الأماكن التي لها ساعات عمل فقط': 'Afficher uniquement les lieux avec des horaires',
+  'الطوارئ': 'Urgences', 'إظهار أرقام الطوارئ في أعلى الدليل': 'Afficher les numéros d\'urgence en haut du guide',
 };
