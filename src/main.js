@@ -23,6 +23,7 @@ app.innerHTML = `
     <section id="quran-settings" hidden></section>
     <section id="map-settings" hidden></section>
     <section id="guide-settings" hidden></section>
+    <section id="scan-settings" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active"></button>
@@ -127,6 +128,7 @@ async function onSettingChange(key) {
   if (['distUnit', 'tempUnit', 'location'].includes(key)) { remount('guide'); remount('map-tab'); }
   if (key.startsWith('map')) remount('map-tab');
   if (key.startsWith('guide')) remount('guide');
+  if (key.startsWith('scan')) remount('scan');
 }
 
 mounters.settings = async (el) => {
@@ -173,6 +175,15 @@ mounters['guide-settings'] = async (el) => {
   });
 };
 
+mounters['scan-settings'] = async (el) => {
+  const [{ mountScannerSettings }, cam] = await Promise.all([import('./ui/scanner-settings.js'), import('./lib/camera.js')]);
+  mountScannerSettings(el, {
+    getSettings, setSetting, cameraAvailable: cam.cameraSupported(),
+    onChange: onSettingChange,
+    onBack: () => showTab('scan', app.querySelector('.tabs button[data-tab="scan"]')),
+  });
+};
+
 mounters.scan = async (el) => {
   const [{ mountScanner }, { fetchProduct }, cam] = await Promise.all([
     import('./ui/scanner.js'), import('./lib/product.js'), import('./lib/camera.js'),
@@ -209,6 +220,9 @@ document.getElementById('map-tab').addEventListener('click', (e) => {
 });
 document.getElementById('guide').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="guide-settings"]')) showTab('guide-settings', app.querySelector('.tabs button[data-tab="guide"]'));
+});
+document.getElementById('scan').addEventListener('click', (e) => {
+  if (e.target.closest('[data-act="scan-settings"]')) showTab('scan-settings', app.querySelector('.tabs button[data-tab="scan"]'));
 });
 document.getElementById('quran').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="quran-settings"]')) showTab('quran-settings', app.querySelector('.tabs button[data-tab="quran"]'));

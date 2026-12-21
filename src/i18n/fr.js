@@ -110,4 +110,11 @@ export default {
   'إعدادات الدليل': 'Réglages du guide', 'البحث': 'Recherche', 'النتائج': 'Résultats', 'ترتيب النتائج': 'Trier les résultats', 'الأقرب أولاً': 'Les plus proches d\'abord', 'حسب الاسم': 'Par nom',
   'إظهار الأماكن التي لها رقم هاتف فقط': 'Afficher uniquement les lieux avec un numéro de téléphone', 'إظهار الأماكن التي لها ساعات عمل فقط': 'Afficher uniquement les lieux avec des horaires',
   'الطوارئ': 'Urgences', 'إظهار أرقام الطوارئ في أعلى الدليل': 'Afficher les numéros d\'urgence en haut du guide',
+  // Réglages des produits
+  'إعدادات المنتجات': 'Réglages des produits', 'ما يظهر بعد البحث': 'Affiché après une recherche', 'إظهار تقدير الحلال': 'Afficher l\'estimation halal',
+  'إظهار الإيجابيات والسلبيات والنصيحة': 'Afficher les points positifs, négatifs et le conseil', 'إظهار قائمة المكونات': 'Afficher la liste des ingrédients', 'إظهار صورة المنتج': 'Afficher l\'image du produit',
+  'مسببات الحساسية عندي': 'Mes allergènes', 'سنحذّرك بوضوح إذا احتوى المنتج على أي منها.': 'Nous vous avertirons clairement si un produit en contient.',
+  'الكاميرا والسجل': 'Caméra et historique', 'تشغيل الكاميرا تلقائياً عند فتح التبويب': 'Démarrer la caméra automatiquement à l\'ouverture de l\'onglet',
+  'حفظ سجل المنتجات التي بحثت عنها': 'Garder l\'historique des produits recherchés', 'عدد المنتجات المحفوظة': 'Produits enregistrés', 'حذف السجل': 'Supprimer l\'historique',
+  'آخر ما بحثت عنه': 'Recherches récentes', 'تحذير: يحتوي على مسبب حساسية اخترته': 'Attention : contient un allergène que vous avez choisi',
 };

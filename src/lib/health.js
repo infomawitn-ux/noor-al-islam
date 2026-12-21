@@ -1,5 +1,8 @@
 import { t } from './i18n.js';
 const ALLERGENS = { milk: 'الحليب', nuts: 'المكسرات', peanuts: 'الفول السوداني', gluten: 'الغلوتين', soybeans: 'الصويا', eggs: 'البيض', fish: 'السمك', crustaceans: 'القشريات', sesame: 'السمسم', celery: 'الكرفس', mustard: 'الخردل', lupin: 'الترمس', molluscs: 'الرخويات', 'sulphur-dioxide-and-sulphites': 'الكبريتيت' };
+export const ALLERGEN_KEYS = Object.entries(ALLERGENS);
+// Allergen keys a product declares (en:milk -> milk).
+export const allergenKeys = (p) => (p.allergens || []).map((a) => a.replace(/^en:/, ''));
 const NUTR = { sugars: 'السكر', fat: 'الدهون', 'saturated-fat': 'الدهون المشبعة', salt: 'الملح' };
 
 export function assessHealth(p) {

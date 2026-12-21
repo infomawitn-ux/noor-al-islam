@@ -63,6 +63,13 @@ export const DEFAULTS = {
   guideOnlyPhone: false,
   guideOnlyHours: false,
   guideEmergency: true,
+  scanHalal: true,
+  scanHealth: true,
+  scanIngredients: true,
+  scanImage: true,
+  scanAllergens: [],
+  scanHistory: true,
+  scanAutoCamera: false,
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

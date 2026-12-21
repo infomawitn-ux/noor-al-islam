@@ -127,4 +127,11 @@ export default {
   'إعدادات الدليل': 'Guide settings', 'البحث': 'Search', 'النتائج': 'Results', 'ترتيب النتائج': 'Sort results', 'الأقرب أولاً': 'Nearest first', 'حسب الاسم': 'By name',
   'إظهار الأماكن التي لها رقم هاتف فقط': 'Only show places with a phone number', 'إظهار الأماكن التي لها ساعات عمل فقط': 'Only show places with opening hours',
   'الطوارئ': 'Emergency', 'إظهار أرقام الطوارئ في أعلى الدليل': 'Show emergency numbers at the top of the guide',
+  // Product settings
+  'إعدادات المنتجات': 'Product settings', 'ما يظهر بعد البحث': 'Shown after a search', 'إظهار تقدير الحلال': 'Show the halal estimate',
+  'إظهار الإيجابيات والسلبيات والنصيحة': 'Show pros, cons and advice', 'إظهار قائمة المكونات': 'Show the ingredients list', 'إظهار صورة المنتج': 'Show the product image',
+  'مسببات الحساسية عندي': 'My allergens', 'سنحذّرك بوضوح إذا احتوى المنتج على أي منها.': 'We will warn you clearly if a product contains any of them.',
+  'الكاميرا والسجل': 'Camera and history', 'تشغيل الكاميرا تلقائياً عند فتح التبويب': 'Start the camera automatically when the tab opens',
+  'حفظ سجل المنتجات التي بحثت عنها': 'Keep a history of products I looked up', 'عدد المنتجات المحفوظة': 'Saved products', 'حذف السجل': 'Delete history',
+  'آخر ما بحثت عنه': 'Recently looked up', 'تحذير: يحتوي على مسبب حساسية اخترته': 'Warning: contains an allergen you selected',
 };
