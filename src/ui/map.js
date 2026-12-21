@@ -42,7 +42,7 @@ export function mountMap(root, deps) {
     } catch { setStatus(t('الرادار غير متاح الآن.')); }
   });
 
-  L.circleMarker([loc.lat, loc.lon], { radius: 8, color: '#e8c872', fillOpacity: 0.9 }).addTo(map).bindPopup(t('موقعك'));
+  L.circleMarker([loc.lat, loc.lon], { radius: 8, color: '#6cc1ff', fillOpacity: 0.9 }).addTo(map).bindPopup(t('موقعك'));
 
   const markers = L.layerGroup().addTo(map);
   if (st.mapRadar) radar.addTo(map);
@@ -53,7 +53,7 @@ export function mountMap(root, deps) {
     setStatus(t('جارٍ البحث…'));
     try {
       const list = await deps.fetchPlaces(e.target.value, c.lat, c.lng, st.mapRadius);
-      list.slice(0, st.mapMaxPlaces).forEach((p) => L.circleMarker([p.lat, p.lon], { radius: 6, color: '#ffffff', fillColor: '#14543f', fillOpacity: 1 }).addTo(markers).bindPopup(esc(p.name)));
+      list.slice(0, st.mapMaxPlaces).forEach((p) => L.circleMarker([p.lat, p.lon], { radius: 6, color: '#ffffff', fillColor: '#123a6e', fillOpacity: 1 }).addTo(markers).bindPopup(esc(p.name)));
       setStatus(list.length ? t('{n} نتيجة', { n: list.length }) : t('لا نتائج في هذه المنطقة.'));
     } catch (err) { setStatus(err.message); }
   });
