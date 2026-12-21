@@ -139,4 +139,8 @@ export default {
   'مزامنة مع ساعة الهاتف': 'Synchroniser avec l\'horloge du téléphone',
   // Avis de mise à jour
   'يوجد إصدار جديد {v}': 'Nouvelle version {v} disponible', 'تحديث': 'Mettre à jour', 'لاحقاً': 'Plus tard', 'تنبيهي عند صدور إصدار جديد': 'Me prévenir lors d\'une nouvelle version',
+  // Calendriers et direct
+  'التقويم الميلادي': 'Calendrier grégorien', 'التقويم الهجري': 'Calendrier hégirien', 'التقويم': 'Calendrier', 'السنة السابقة': 'Année précédente', 'الشهر السابق': 'Mois précédent',
+  'الشهر التالي': 'Mois suivant', 'السنة التالية': 'Année suivante', 'اليوم': 'Aujourd\'hui', 'عرض السنة كاملة': 'Afficher toute l\'année', 'عرض الشهر': 'Afficher le mois', 'بداية الأسبوع': 'Début de la semaine',
+  'السبت': 'Samedi', 'الأحد': 'Dimanche', 'الاثنين': 'Lundi', 'فتح البث في يوتيوب': 'Ouvrir le direct dans YouTube',
 };

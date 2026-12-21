@@ -1,5 +1,6 @@
 import { t as tr } from '../lib/i18n.js';
-import { prayerName, LIVE_STREAM_URL } from '../config.js';
+import { prayerName } from '../config.js';
+import { liveVideoId, embedUrl, LIVE_PAGE } from '../lib/live.js';
 import { nextPrayer } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
 import { formatTime, getSettings } from '../lib/settings.js';
@@ -14,8 +15,11 @@ export const ICONS = {
   quran: svg('<path d="M24 11c-4-3-10-4-17-3v28c7-1 13 0 17 3 4-3 10-4 17-3V8c-7-1-13 0-17 3z"/><path d="M24 11v28"/><path d="M13 17h6M13 23h6M29 17h6M29 23h6"/>'),
   'map-tab': svg('<path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z"/><path d="M18 8v28M30 12v28"/><circle cx="24" cy="22" r="3"/>'),
   guide: svg('<circle cx="24" cy="24" r="17"/><path d="M30 18l-3.5 8.5L18 30l3.5-8.5z"/><circle cx="24" cy="24" r="1.2" fill="currentColor"/>'),
+  'cal-greg': svg('<rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15 26h4M22 26h4M29 26h4M15 33h4M22 33h4M29 33h4"/>'),
+  'cal-hijri': svg('<rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M28 24a6.5 6.5 0 1 0 0 11 5 5 0 0 1 0-11z"/>'),
   scan: svg('<path d="M8 16v-5a3 3 0 0 1 3-3h5M32 8h5a3 3 0 0 1 3 3v5M40 32v5a3 3 0 0 1-3 3h-5M16 40h-5a3 3 0 0 1-3-3v-5"/><path d="M15 17v14M20 17v14M25 17v14M30 17v14M34 17v14"/>'),
 };
+export const CALENDARS = [['cal-greg', 'التقويم الميلادي'], ['cal-hijri', 'التقويم الهجري']];
 export const TILES = [
   ['home', 'الصلاة'], ['quran', 'القرآن'], ['map-tab', 'الخريطة'], ['guide', 'الدليل'], ['scan', 'المنتجات'],
 ];
@@ -29,7 +33,7 @@ export function mountDashboard(root, deps) {
   }
 
   function render() {
-    const live = getSettings().showLive !== false && LIVE_STREAM_URL;
+    const live = getSettings().showLive !== false;
     const up = deps.getUpdate?.();
     root.innerHTML = `
       ${up ? `<div class="update" role="alert"><span>${esc(tr('يوجد إصدار جديد {v}', { v: up.version }))}</span><a class="update-go" href="${esc(up.url)}" target="_blank" rel="noopener">${esc(tr('تحديث'))}</a><button data-act="update-later">${esc(tr('لاحقاً'))}</button></div>` : ''}
@@ -39,9 +43,11 @@ export function mountDashboard(root, deps) {
         <div class="hero-next" id="d-next"></div>
         <div class="hero-loc" id="d-loc"></div>
       </div>
+      <nav class="cals" aria-label="${esc(tr('التقويم'))}">${CALENDARS.map(([id, ar]) => `<button class="cal-tile" data-open="${id}"><span class="tile-ic">${ICONS[id]}</span><span class="tile-name">${esc(tr(ar))}</span></button>`).join('')}</nav>
       <nav class="tiles" aria-label="${esc(tr('الميزات'))}">${renderTiles()}</nav>
       ${live ? `<div class="card live"><div class="live-title">${esc(tr('بث مباشر من مكة'))}</div>
-        <div class="live-box" id="live-box"><button class="live-play" data-act="live">▶ ${esc(tr('تشغيل البث المباشر'))}</button></div></div>` : ''}`;
+        <div class="live-box" id="live-box"><button class="live-play" data-act="live">▶ ${esc(tr('تشغيل البث المباشر'))}</button></div>
+        <a class="live-yt" href="${esc(LIVE_PAGE)}" target="_blank" rel="noopener">${esc(tr('فتح البث في يوتيوب'))}</a></div>` : ''}`;
     tick();
   }
 
@@ -72,7 +78,11 @@ export function mountDashboard(root, deps) {
       return;
     }
     if (e.target.closest('[data-act=live]')) {
-      root.querySelector('#live-box').innerHTML = `<iframe class="stream" src="${esc(LIVE_STREAM_URL)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      const box = root.querySelector('#live-box');
+      box.textContent = tr('جارٍ التحميل…');
+      liveVideoId().then((id) => {
+        box.innerHTML = `<iframe class="stream" src="${esc(embedUrl(id))}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      });
     }
   });
 

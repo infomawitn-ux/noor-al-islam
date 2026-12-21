@@ -29,6 +29,8 @@ app.innerHTML = `
     <section id="guide-settings" hidden></section>
     <section id="scan-settings" hidden></section>
     <section id="qibla" hidden></section>
+    <section id="cal-greg" hidden></section>
+    <section id="cal-hijri" hidden></section>
   </main>`;
 function labelShell() {
   document.getElementById('brand-name').textContent = t('نور الإسلام');
@@ -41,7 +43,7 @@ function labelShell() {
 // Where the back arrow leads from each screen.
 const PARENT = {
   home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', settings: 'dashboard',
-  'prayer-settings': 'home', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
+  'cal-greg': 'dashboard', 'cal-hijri': 'dashboard', 'prayer-settings': 'home', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
 };
 let toastTimer;
 function toast(msg) {
@@ -124,6 +126,7 @@ async function onSettingChange(key) {
   toast(t('تم حفظ الإعدادات ✓'));
   if (['showLive', 'dateMode', 'timeFormat', 'showSeconds', 'lang', 'clockOffsetSec'].includes(key)) dash.render();
   if (key === 'updateCheck') lookForUpdate();
+  if (key === 'hijriAdjust') remount('cal-hijri');
   if (key === 'lang') {
     applyLang();
     labelShell();
@@ -210,6 +213,9 @@ mounters.qibla = async (el) => {
     onBack: () => { mounted.qibla = null; showTab('home', app.querySelector('.tabs button[data-tab="home"]')); },
   });
 };
+
+mounters['cal-greg'] = async (el) => (await import('./ui/calendar.js')).mountCalendar(el, 'greg');
+mounters['cal-hijri'] = async (el) => (await import('./ui/calendar.js')).mountCalendar(el, 'hijri');
 
 mounters.scan = async (el) => {
   const [{ mountScanner }, { fetchProduct }, cam] = await Promise.all([

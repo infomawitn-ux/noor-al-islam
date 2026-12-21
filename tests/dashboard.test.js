@@ -51,17 +51,20 @@ describe('dashboard', () => {
     expect(open).toHaveBeenCalledWith('quran');
     d.stop();
   });
-  it('live stream is click-to-play, at the bottom, and can be turned off', () => {
+  it('live stream is click-to-play, at the bottom, and can be turned off', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     let { root, d } = mk();
     expect(root.querySelector('iframe')).toBeNull();
     expect(root.lastElementChild.classList.contains('live')).toBe(true);
     root.querySelector('[data-act=live]').click();
+    await vi.advanceTimersByTimeAsync(50);
     expect(root.querySelector('iframe')).not.toBeNull();
     d.stop();
     setSetting('showLive', false);
     ({ root, d } = mk());
     expect(root.querySelector('.live')).toBeNull();
     d.stop();
+    vi.unstubAllGlobals();
   });
   it('12-hour clock follows the setting', () => {
     setSetting('timeFormat', '12');

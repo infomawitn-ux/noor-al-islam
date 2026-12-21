@@ -76,6 +76,7 @@ export const DEFAULTS = {
   imsakMinutes: 10,
   showLive: true,
   clockOffsetSec: 0,
+  weekStart: 'auto',
   updateCheck: true,
   dismissedUpdate: '',
 };

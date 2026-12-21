@@ -156,4 +156,8 @@ export default {
   'مزامنة مع ساعة الهاتف': 'Sync with the phone\'s clock',
   // Update notice
   'يوجد إصدار جديد {v}': 'New version {v} available', 'تحديث': 'Update', 'لاحقاً': 'Later', 'تنبيهي عند صدور إصدار جديد': 'Tell me when a new version is released',
+  // Calendars and live stream
+  'التقويم الميلادي': 'Gregorian calendar', 'التقويم الهجري': 'Hijri calendar', 'التقويم': 'Calendar', 'السنة السابقة': 'Previous year', 'الشهر السابق': 'Previous month',
+  'الشهر التالي': 'Next month', 'السنة التالية': 'Next year', 'اليوم': 'Today', 'عرض السنة كاملة': 'Show the whole year', 'عرض الشهر': 'Show the month', 'بداية الأسبوع': 'Week starts on',
+  'السبت': 'Saturday', 'الأحد': 'Sunday', 'الاثنين': 'Monday', 'فتح البث في يوتيوب': 'Open the stream in YouTube',
 };
