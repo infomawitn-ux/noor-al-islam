@@ -134,4 +134,12 @@ export default {
   'الكاميرا والسجل': 'Camera and history', 'تشغيل الكاميرا تلقائياً عند فتح التبويب': 'Start the camera automatically when the tab opens',
   'حفظ سجل المنتجات التي بحثت عنها': 'Keep a history of products I looked up', 'عدد المنتجات المحفوظة': 'Saved products', 'حذف السجل': 'Delete history',
   'آخر ما بحثت عنه': 'Recently looked up', 'تحذير: يحتوي على مسبب حساسية اخترته': 'Warning: contains an allergen you selected',
+  'ستصلك إشعار الأذان بعد 5 ثوانٍ. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.': 'A notification will arrive in 5 seconds. If you do not hear the adhan: raise the notification volume, turn off Do Not Disturb, and make sure the "Adhan" channel is not muted in the app notification settings.',
+  // Qibla
+  'اتجاه القبلة': 'Qibla direction', 'من الشمال': 'from north', '{n} كم إلى مكة': '{n} km to Makkah', 'جارٍ تشغيل البوصلة…': 'Starting the compass…',
+  'إيقاف البوصلة': 'Stop compass', 'تشغيل البوصلة': 'Start compass', 'أنت متجه نحو القبلة ✓': 'You are facing the Qibla ✓',
+  'أدر الهاتف {n}° لليمين': 'Turn the phone {n}° to the right', 'أدر الهاتف {n}° لليسار': 'Turn the phone {n}° to the left',
+  'لا يوجد حساس بوصلة في هذا الجهاز. اتجه إلى {n}° من الشمال.': 'No compass sensor on this device. Face {n}° from north.',
+  'اتجاه القبلة {n}° من الشمال.': 'Qibla is {n}° from north.',
+  'ضع الهاتف أفقياً بعيداً عن المعادن والمغانط. إن كانت الإبرة غير دقيقة حرّك الهاتف على شكل ∞.': 'Hold the phone flat, away from metal and magnets. If the needle is inaccurate, move the phone in a figure ∞.',
 };

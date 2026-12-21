@@ -42,7 +42,7 @@ export function renderHome(root, state) {
     ${nextHtml}
     <div class="card dates"><div>${formatGregorian(now)}</div><div>${formatHijri(today.hijri)}</div></div>
     <div class="card weather">${weather ? `${formatTemp(weather.tempC)} · ${esc(weather.code != null ? weatherText(weather.code) : t(weather.textAr))}` : t('الطقس غير متاح')} <small>${esc(location?.label || '')}</small></div>
-    <div class="card">${rows}<button class="linkbtn" data-act="prayer-settings">⚙ ${t('إعدادات الصلاة')}</button></div>
+    <div class="card">${rows}<button class="linkbtn" data-act="qibla">🧭 ${t('اتجاه القبلة')}</button><button class="linkbtn" data-act="prayer-settings">⚙ ${t('إعدادات الصلاة')}</button></div>
     ${stream ? `<div class="card"><div>${t('بث مباشر من مكة')}</div>${stream}</div>` : ''}`;
 }
 

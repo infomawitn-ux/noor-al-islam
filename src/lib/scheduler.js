@@ -31,8 +31,12 @@ export function buildSchedule(days, now, enabled = null, opts = {}) {
   return out;
 }
 
+// Android keeps a channel's sound and mute choices forever, so a new id starts clean.
+export const ADHAN_CHANNEL = { id: 'adhan-v3', name: 'الأذان', importance: 5, sound: 'adhan.ogg' };
+const OLD_CHANNELS = ['adhan', 'adhan-v2'];
+
 const CHANNELS = {
-  adhan: { id: 'adhan-v2', name: 'الأذان', importance: 5, sound: 'adhan.ogg' },
+  adhan: ADHAN_CHANNEL,
   soft: { id: 'prayer-soft', name: 'تنبيه قصير', importance: 4 },
   vibrate: { id: 'prayer-vibrate', name: 'اهتزاز فقط', importance: 2 },
 };
@@ -52,6 +56,7 @@ export async function scheduleAdhan(lat, lon, now = new Date()) {
   const pending = await LocalNotifications.getPending();
   if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
   if (!items.length) return 0;
+  for (const id of OLD_CHANNELS) await LocalNotifications.deleteChannel({ id }).catch(() => {});
   for (const c of Object.values(CHANNELS)) {
     await LocalNotifications.createChannel({ ...c, name: t(c.name), visibility: 1, vibration: true }).catch(() => {});
   }

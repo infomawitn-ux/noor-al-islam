@@ -117,4 +117,12 @@ export default {
   'الكاميرا والسجل': 'Caméra et historique', 'تشغيل الكاميرا تلقائياً عند فتح التبويب': 'Démarrer la caméra automatiquement à l\'ouverture de l\'onglet',
   'حفظ سجل المنتجات التي بحثت عنها': 'Garder l\'historique des produits recherchés', 'عدد المنتجات المحفوظة': 'Produits enregistrés', 'حذف السجل': 'Supprimer l\'historique',
   'آخر ما بحثت عنه': 'Recherches récentes', 'تحذير: يحتوي على مسبب حساسية اخترته': 'Attention : contient un allergène que vous avez choisi',
+  'ستصلك إشعار الأذان بعد 5 ثوانٍ. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.': 'Une notification arrivera dans 5 secondes. Si vous n\'entendez pas l\'adhan : augmentez le volume des notifications, désactivez Ne pas déranger et vérifiez que le canal « Adhan » n\'est pas coupé dans les réglages de notification de l\'application.',
+  // Qibla
+  'اتجاه القبلة': 'Direction de la Qibla', 'من الشمال': 'depuis le nord', '{n} كم إلى مكة': '{n} km jusqu\'à La Mecque', 'جارٍ تشغيل البوصلة…': 'Démarrage de la boussole…',
+  'إيقاف البوصلة': 'Arrêter la boussole', 'تشغيل البوصلة': 'Démarrer la boussole', 'أنت متجه نحو القبلة ✓': 'Vous faites face à la Qibla ✓',
+  'أدر الهاتف {n}° لليمين': 'Tournez le téléphone de {n}° vers la droite', 'أدر الهاتف {n}° لليسار': 'Tournez le téléphone de {n}° vers la gauche',
+  'لا يوجد حساس بوصلة في هذا الجهاز. اتجه إلى {n}° من الشمال.': 'Pas de capteur de boussole sur cet appareil. Orientez-vous à {n}° depuis le nord.',
+  'اتجاه القبلة {n}° من الشمال.': 'La Qibla est à {n}° depuis le nord.',
+  'ضع الهاتف أفقياً بعيداً عن المعادن والمغانط. إن كانت الإبرة غير دقيقة حرّك الهاتف على شكل ∞.': 'Tenez le téléphone à plat, loin des métaux et des aimants. Si l\'aiguille est imprécise, faites un mouvement en ∞.',
 };

@@ -24,6 +24,7 @@ app.innerHTML = `
     <section id="map-settings" hidden></section>
     <section id="guide-settings" hidden></section>
     <section id="scan-settings" hidden></section>
+    <section id="qibla" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active"></button>
@@ -92,8 +93,10 @@ async function nativeNotif() {
     request: () => ensureAdhanPermissions(LocalNotifications),
     async test() {
       if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
-      await LocalNotifications.createChannel({ id: 'adhan-v2', name: t('الأذان'), importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg' }).catch(() => {});
-      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: 'adhan-v2', schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
+      const { ADHAN_CHANNEL } = await import('./lib/scheduler.js');
+      for (const id of ['adhan', 'adhan-v2']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
+      await LocalNotifications.createChannel({ ...ADHAN_CHANNEL, name: t(ADHAN_CHANNEL.name), visibility: 1, vibration: true }).catch(() => {});
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
       return true;
     },
   };
@@ -184,6 +187,14 @@ mounters['scan-settings'] = async (el) => {
   });
 };
 
+mounters.qibla = async (el) => {
+  const [{ mountQibla }, { watchHeading }, loc] = await Promise.all([import('./ui/qibla.js'), import('./lib/qibla.js'), locationForTabs()]);
+  return mountQibla(el, {
+    location: loc, watch: watchHeading,
+    onBack: () => { mounted.qibla = null; showTab('home', app.querySelector('.tabs button[data-tab="home"]')); },
+  });
+};
+
 mounters.scan = async (el) => {
   const [{ mountScanner }, { fetchProduct }, cam] = await Promise.all([
     import('./ui/scanner.js'), import('./lib/product.js'), import('./lib/camera.js'),
@@ -228,6 +239,7 @@ document.getElementById('quran').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="quran-settings"]')) showTab('quran-settings', app.querySelector('.tabs button[data-tab="quran"]'));
 });
 root.addEventListener('click', (e) => {
+  if (e.target.closest('[data-act="qibla"]')) showTab('qibla', app.querySelector('.tabs button[data-tab="home"]'));
   if (e.target.closest('[data-act="prayer-settings"]')) showTab('prayer-settings', app.querySelector('.tabs button[data-tab="home"]'));
 });
 let timer;
