@@ -130,4 +130,7 @@ export default {
   'هجري وميلادي': 'Hégirien et grégorien', 'هجري فقط': 'Hégirien seulement', 'ميلادي فقط': 'Grégorien seulement', 'الصيام والليل': 'Jeûne et nuit',
   'إظهار الإمساك ومنتصف الليل والثلث الأخير': 'Afficher l\'Imsak, minuit et le dernier tiers de la nuit', 'الإمساك قبل الفجر بـ': 'Imsak avant le Fajr de',
   'الإمساك': 'Imsak', 'منتصف الليل': 'Minuit', 'الثلث الأخير من الليل': 'Dernier tiers de la nuit',
+  // Écran d'accueil
+  'الميزات': 'Fonctionnalités', 'تشغيل البث المباشر': 'Lancer le direct', 'تم حفظ الإعدادات ✓': 'Réglages enregistrés ✓',
+  'الشاشة الرئيسية': 'Écran d\'accueil', 'إظهار البث المباشر من مكة أسفل الشاشة الرئيسية': 'Afficher le direct de La Mecque en bas de l\'écran d\'accueil',
 };

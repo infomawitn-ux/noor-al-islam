@@ -1,4 +1,4 @@
-import { PRAYER_ORDER, prayerName, LIVE_STREAM_URL } from '../config.js';
+import { PRAYER_ORDER, prayerName } from '../config.js';
 import { t } from '../lib/i18n.js';
 import { weatherText } from '../lib/weather.js';
 import { nextPrayer, nightTimes } from '../lib/prayer.js';
@@ -43,16 +43,13 @@ export function renderHome(root, state) {
       ${nt.Imsak ? `<div class="night-row"><span>${t('الإمساك')}</span><span>${esc(formatTime(nt.Imsak))}</span></div>` : ''}
       ${nt.Midnight ? `<div class="night-row"><span>${t('منتصف الليل')}</span><span>${esc(formatTime(nt.Midnight))}</span></div>` : ''}
       ${nt.LastThird ? `<div class="night-row"><span>${t('الثلث الأخير من الليل')}</span><span>${esc(formatTime(nt.LastThird))}</span></div>` : ''}</div>` : '';
-  const stream = LIVE_STREAM_URL
-    ? `<iframe class="stream" src="${esc(LIVE_STREAM_URL)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`
-    : '';
   root.innerHTML = `
     ${nextHtml}
     <div class="card dates">${st.dateMode === 'hijri' ? '' : `<div>${formatGregorian(now)}</div>`}${st.dateMode === 'greg' ? '' : `<div>${formatHijri(today.hijri)}</div>`}</div>
     <div class="card weather">${weather ? `${formatTemp(weather.tempC)} · ${esc(weather.code != null ? weatherText(weather.code) : t(weather.textAr))}` : t('الطقس غير متاح')} <small>${esc(location?.label || '')}</small></div>
     <div class="card">${rows}<button class="linkbtn" data-act="qibla">🧭 ${t('اتجاه القبلة')}</button><button class="linkbtn" data-act="prayer-settings">⚙ ${t('إعدادات الصلاة')}</button></div>
     ${night}
-    ${stream ? `<div class="card"><div>${t('بث مباشر من مكة')}</div>${stream}</div>` : ''}`;
+`;
 }
 
 export function startCountdown(root) {

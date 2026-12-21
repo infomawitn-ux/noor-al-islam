@@ -5,15 +5,17 @@ import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
 import { getSettings, setSetting, setAdhan, setOffset, setAlert, appVersion } from './lib/settings.js';
-import { t, applyLang } from './lib/i18n.js';
+import { t, applyLang, isRtl } from './lib/i18n.js';
+import { mountDashboard } from './ui/dashboard.js';
 
 applyLang();
 
 const app = document.getElementById('app');
 app.innerHTML = `
-  <header class="brand"><span id="brand-name"></span><button id="gear">⚙</button></header>
+  <header class="brand"><button id="back" hidden></button><span id="brand-name"></span><button id="gear">⚙</button></header>
   <main>
-    <section id="home"></section>
+    <section id="dashboard"></section>
+    <section id="home" hidden></section>
     <section id="quran" hidden></section>
     <section id="map-tab" hidden></section>
     <section id="guide" hidden></section>
@@ -25,19 +27,28 @@ app.innerHTML = `
     <section id="guide-settings" hidden></section>
     <section id="scan-settings" hidden></section>
     <section id="qibla" hidden></section>
-  </main>
-  <nav class="tabs">
-    <button data-tab="home" class="active"></button>
-    <button data-tab="quran"></button>
-    <button data-tab="map-tab"></button>
-    <button data-tab="guide"></button>
-    <button data-tab="scan"></button>
-  </nav>`;
-const TAB_LABELS = { home: 'الصلاة', quran: 'القرآن', 'map-tab': 'الخريطة', guide: 'الدليل', scan: 'المنتجات' };
+  </main>`;
 function labelShell() {
   document.getElementById('brand-name').textContent = t('نور الإسلام');
   document.getElementById('gear').setAttribute('aria-label', t('الإعدادات'));
-  app.querySelectorAll('.tabs button').forEach((b) => { b.textContent = t(TAB_LABELS[b.dataset.tab]); });
+  const back = document.getElementById('back');
+  back.setAttribute('aria-label', t('رجوع'));
+  back.textContent = isRtl() ? '→' : '←';
+}
+
+// Where the back arrow leads from each screen.
+const PARENT = {
+  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', settings: 'dashboard',
+  'prayer-settings': 'home', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
+};
+let toastTimer;
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
 }
 labelShell();
 const root = document.getElementById('home');
@@ -108,6 +119,8 @@ function applyDisplay() {
 
 async function onSettingChange(key) {
   applyDisplay();
+  toast(t('تم حفظ الإعدادات ✓'));
+  if (['showLive', 'dateMode', 'timeFormat', 'showSeconds', 'lang'].includes(key)) dash.render();
   if (key === 'lang') {
     applyLang();
     labelShell();
@@ -115,7 +128,7 @@ async function onSettingChange(key) {
     cacheSet('scheduledDay', '', 1);
     if (currentLoc) await load(currentLoc, true);
     const cur = app.querySelector('main > section:not([hidden])');
-    if (cur && cur.id !== 'home' && cur.id !== 'settings') showTab(cur.id, app.querySelector(`.tabs button[data-tab="${cur.id}"]`));
+    if (cur && !['home', 'settings', 'dashboard'].includes(cur.id)) showTab(cur.id, null, { push: false });
     return;
   }
   if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'imsakMinutes', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
@@ -202,9 +215,14 @@ mounters.scan = async (el) => {
   mountScanner(el, { fetchProduct, startCamera: cam.cameraSupported() ? cam.startCamera : null });
 };
 
-async function showTab(tab, b) {
-  app.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
+async function showTab(tab, b, opts = {}) {
   app.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== tab; });
+  document.getElementById('back').hidden = tab === 'dashboard';
+  document.getElementById('gear').hidden = tab === 'settings';
+  window.scrollTo(0, 0);
+  if (opts.push !== false) {
+    try { history.pushState({ tab }, ''); } catch { /* history unavailable */ }
+  }
   const el = document.getElementById(tab);
   if (mounters[tab] && !mounted[tab]) {
     mounted[tab] = 'loading';
@@ -221,10 +239,16 @@ async function showTab(tab, b) {
   }
 }
 
-app.querySelector('.tabs').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-tab]');
-  if (b) showTab(b.dataset.tab, b);
+function currentTab() { return app.querySelector('main > section:not([hidden])')?.id || 'dashboard'; }
+// Same path as the phone's own back button, so the two never disagree.
+document.getElementById('back').addEventListener('click', () => {
+  if (history.state?.tab && history.state.tab !== 'dashboard') history.back();
+  else showTab(PARENT[currentTab()] || 'dashboard', null);
 });
+window.addEventListener('popstate', (e) => showTab(e.state?.tab || 'dashboard', null, { push: false }));
+try { history.replaceState({ tab: 'dashboard' }, ''); } catch { /* history unavailable */ }
+let dashData = null;
+const dash = mountDashboard(document.getElementById('dashboard'), { open: (tab) => showTab(tab, null), getData: () => dashData });
 document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
 document.getElementById('map-tab').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="map-settings"]')) showTab('map-settings', app.querySelector('.tabs button[data-tab="map-tab"]'));
@@ -257,6 +281,8 @@ async function load(loc, force = false) {
       fetchWeather(loc.lat, loc.lon).catch(() => null),
     ]);
     currentLoc = loc;
+    dashData = { today, tomorrow, location: loc };
+    dash.tick();
     clearInterval(timer);
     renderHome(root, { now, location: loc, today, tomorrow, weather });
     timer = startCountdown(root);

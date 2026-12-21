@@ -28,6 +28,9 @@ export function mountSettings(root, deps) {
         <label>${tr('الحرارة')} <select data-set="tempUnit">${opts([['C', tr('سيلسيوس °م')], ['F', tr('فهرنهايت °ف')]], s.tempUnit)}</select></label>
         <label>${tr('المسافة')} <select data-set="distUnit">${opts([['km', tr('كيلومتر')], ['mi', tr('ميل')]], s.distUnit)}</select></label>
       </div>
+      <div class="card"><h2>${tr('الشاشة الرئيسية')}</h2>
+        <label class="chk"><input type="checkbox" data-bool="showLive"${s.showLive ? ' checked' : ''} /> ${tr('إظهار البث المباشر من مكة أسفل الشاشة الرئيسية')}</label>
+      </div>
       <div class="card"><h2>${tr('حول التطبيق')}</h2>
         <img class="about-logo" src="./icon-192.png" alt="" />
         <div>${tr('نور الإسلام')}${version ? ' · ' + tr('الإصدار') + ' ' + esc(version) : ''}</div>
@@ -49,6 +52,9 @@ export function mountSettings(root, deps) {
       let v = el.value;
       setSetting(key, v);
       Promise.resolve(onChange(key)).then(() => { if (key === 'lang') render(); });
+    } else if (el.dataset.bool) {
+      setSetting(el.dataset.bool, el.checked);
+      onChange(el.dataset.bool);
     }
   });
 

@@ -74,6 +74,7 @@ export const DEFAULTS = {
   dateMode: 'both',
   showNight: true,
   imsakMinutes: 10,
+  showLive: true,
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

@@ -147,4 +147,7 @@ export default {
   'هجري وميلادي': 'Hijri and Gregorian', 'هجري فقط': 'Hijri only', 'ميلادي فقط': 'Gregorian only', 'الصيام والليل': 'Fasting and night',
   'إظهار الإمساك ومنتصف الليل والثلث الأخير': 'Show Imsak, midnight and the last third of the night', 'الإمساك قبل الفجر بـ': 'Imsak before Fajr by',
   'الإمساك': 'Imsak', 'منتصف الليل': 'Midnight', 'الثلث الأخير من الليل': 'Last third of the night',
+  // Dashboard
+  'الميزات': 'Features', 'تشغيل البث المباشر': 'Play the live stream', 'تم حفظ الإعدادات ✓': 'Settings saved ✓',
+  'الشاشة الرئيسية': 'Home screen', 'إظهار البث المباشر من مكة أسفل الشاشة الرئيسية': 'Show the live stream from Makkah at the bottom of the home screen',
 };

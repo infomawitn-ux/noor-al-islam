@@ -1,0 +1,74 @@
+import { t as tr } from '../lib/i18n.js';
+import { prayerName, LIVE_STREAM_URL } from '../config.js';
+import { nextPrayer } from '../lib/prayer.js';
+import { formatGregorian, formatHijri } from '../lib/dates.js';
+import { formatTime, getSettings } from '../lib/settings.js';
+
+const pad = (n) => String(n).padStart(2, '0');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const svg = (body) => `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+export const ICONS = {
+  home: svg('<path d="M8 40V26h32v14M6 40h36"/><path d="M12 26c0-8 5-12 12-12s12 4 12 12"/><path d="M24 14V8m-2-2a2.5 2.5 0 1 0 4 2"/><path d="M20 40v-7a4 4 0 0 1 8 0v7"/>'),
+  quran: svg('<path d="M24 11c-4-3-10-4-17-3v28c7-1 13 0 17 3 4-3 10-4 17-3V8c-7-1-13 0-17 3z"/><path d="M24 11v28"/><path d="M13 17h6M13 23h6M29 17h6M29 23h6"/>'),
+  'map-tab': svg('<path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z"/><path d="M18 8v28M30 12v28"/><circle cx="24" cy="22" r="3"/>'),
+  guide: svg('<circle cx="24" cy="24" r="17"/><path d="M30 18l-3.5 8.5L18 30l3.5-8.5z"/><circle cx="24" cy="24" r="1.2" fill="currentColor"/>'),
+  scan: svg('<path d="M8 16v-5a3 3 0 0 1 3-3h5M32 8h5a3 3 0 0 1 3 3v5M40 32v5a3 3 0 0 1-3 3h-5M16 40h-5a3 3 0 0 1-3-3v-5"/><path d="M15 17v14M20 17v14M25 17v14M30 17v14M34 17v14"/>'),
+};
+export const TILES = [
+  ['home', 'الصلاة'], ['quran', 'القرآن'], ['map-tab', 'الخريطة'], ['guide', 'الدليل'], ['scan', 'المنتجات'],
+];
+
+// deps: { open(tab), getData() -> { today, tomorrow, location } | null }
+export function mountDashboard(root, deps) {
+  let timer = null;
+
+  function renderTiles() {
+    return TILES.map(([id, ar]) => `<button class="tile" data-open="${id}"><span class="tile-ic">${ICONS[id]}</span><span class="tile-name">${esc(tr(ar))}</span></button>`).join('');
+  }
+
+  function render() {
+    const live = getSettings().showLive !== false && LIVE_STREAM_URL;
+    root.innerHTML = `
+      <div class="hero">
+        <div class="hero-clock" dir="ltr"><span id="d-time"></span><small id="d-sec"></small></div>
+        <div class="hero-date" id="d-date"></div>
+        <div class="hero-next" id="d-next"></div>
+        <div class="hero-loc" id="d-loc"></div>
+      </div>
+      <nav class="tiles" aria-label="${esc(tr('الميزات'))}">${renderTiles()}</nav>
+      ${live ? `<div class="card live"><div class="live-title">${esc(tr('بث مباشر من مكة'))}</div>
+        <div class="live-box" id="live-box"><button class="live-play" data-act="live">▶ ${esc(tr('تشغيل البث المباشر'))}</button></div></div>` : ''}`;
+    tick();
+  }
+
+  function tick() {
+    const now = new Date();
+    const el = (id) => root.querySelector('#' + id);
+    if (!el('d-time')) return;
+    el('d-time').textContent = formatTime(`${pad(now.getHours())}:${pad(now.getMinutes())}`);
+    el('d-sec').textContent = `:${pad(now.getSeconds())}`;
+    const data = deps.getData?.();
+    const mode = getSettings().dateMode;
+    el('d-date').innerHTML = [mode === 'hijri' ? '' : formatGregorian(now), mode === 'greg' || !data ? '' : formatHijri(data.today.hijri)].filter(Boolean).map((x) => `<div>${esc(x)}</div>`).join('');
+    el('d-loc').textContent = data?.location?.label ? data.location.label.split(',')[0] : '';
+    const next = data ? nextPrayer(data.today.times, data.tomorrow?.times, now, data.today.tz || null) : null;
+    if (next) {
+      const s = Math.max(0, Math.floor((next.at - now) / 1000));
+      const left = getSettings().showSeconds === false ? `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}` : `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+      el('d-next').innerHTML = `${esc(tr('الصلاة القادمة'))}: <b>${esc(prayerName(next.name))}</b> <span dir="ltr">${left}</span>`;
+    } else el('d-next').textContent = '';
+  }
+
+  root.addEventListener('click', (e) => {
+    const tile = e.target.closest('[data-open]');
+    if (tile) { deps.open(tile.dataset.open); return; }
+    if (e.target.closest('[data-act=live]')) {
+      root.querySelector('#live-box').innerHTML = `<iframe class="stream" src="${esc(LIVE_STREAM_URL)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    }
+  });
+
+  render();
+  timer = setInterval(tick, 1000);
+  return { render, tick, stop: () => clearInterval(timer) };
+}
