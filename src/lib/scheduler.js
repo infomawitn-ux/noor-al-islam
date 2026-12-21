@@ -4,23 +4,40 @@ import { fetchDay, zonedDate } from './prayer.js';
 import { getSettings } from './settings.js';
 import { ensureAdhanPermissions } from './permissions.js';
 
-export function buildSchedule(days, now, enabled = null) {
+export function buildSchedule(days, now, enabled = null, opts = {}) {
+  const alerts = opts.alerts || {};
+  const pre = Number(opts.pre) || 0;
   const out = [];
   for (const { date, times, tz } of days) {
     const ymd = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
     for (const name of ADHAN_PRAYERS) {
       if (enabled && enabled[name] === false) continue;
+      const mode = alerts[name] || 'adhan';
+      if (mode === 'off') continue;
       const m = /^(\d{1,2}):(\d{2})$/.exec(times?.[name] || '');
       if (!m) continue;
       const at = tz
         ? zonedDate(date.getFullYear(), date.getMonth() + 1, date.getDate(), 0, +m[1], +m[2], tz)
         : new Date(date.getFullYear(), date.getMonth(), date.getDate(), +m[1], +m[2]);
       if (at <= now) continue;
-      out.push({ id: ymd * 10 + PRAYER_ORDER.indexOf(name), name, at });
+      const id = ymd * 10 + PRAYER_ORDER.indexOf(name);
+      out.push({ id, name, at, mode, pre: false });
+      if (pre > 0) {
+        const preAt = new Date(at.getTime() - pre * 60000);
+        if (preAt > now) out.push({ id: 1000000000 + id, name, at: preAt, mode, pre: true, minutes: pre });
+      }
     }
   }
   return out;
 }
+
+const CHANNELS = {
+  adhan: { id: 'adhan-v2', name: 'الأذان', importance: 5, sound: 'adhan.ogg' },
+  soft: { id: 'prayer-soft', name: 'تنبيه قصير', importance: 4 },
+  vibrate: { id: 'prayer-vibrate', name: 'اهتزاز فقط', importance: 2 },
+};
+// A reminder before the prayer never plays the full adhan.
+const channelFor = (it) => (it.pre && it.mode === 'adhan' ? CHANNELS.soft : CHANNELS[it.mode] || CHANNELS.adhan);
 
 export async function scheduleAdhan(lat, lon, now = new Date()) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
@@ -30,19 +47,20 @@ export async function scheduleAdhan(lat, lon, now = new Date()) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
     try { const r = await fetchDay(lat, lon, date); days.push({ date, times: r.times, tz: r.tz }); } catch { break; }
   }
-  const items = buildSchedule(days, now, getSettings().adhan);
+  const st = getSettings();
+  const items = buildSchedule(days, now, st.adhan, { alerts: st.alert, pre: st.preMinutes });
   const pending = await LocalNotifications.getPending();
   if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
   if (!items.length) return 0;
-  await LocalNotifications.createChannel({
-    id: 'adhan-v2', name: t('الأذان'), importance: 5, visibility: 1, vibration: true, sound: 'adhan.ogg',
-  }).catch(() => {});
+  for (const c of Object.values(CHANNELS)) {
+    await LocalNotifications.createChannel({ ...c, name: t(c.name), visibility: 1, vibration: true }).catch(() => {});
+  }
   await LocalNotifications.schedule({
     notifications: items.map((it) => ({
       id: it.id,
-      title: t('حان وقت صلاة {p}', { p: prayerName(it.name) }),
-      body: t('حيّ على الصلاة'),
-      channelId: 'adhan-v2',
+      title: it.pre ? t('بعد {m} دقيقة: صلاة {p}', { m: it.minutes, p: prayerName(it.name) }) : t('حان وقت صلاة {p}', { p: prayerName(it.name) }),
+      body: it.pre ? t('استعد للصلاة') : t('حيّ على الصلاة'),
+      channelId: channelFor(it).id,
       schedule: { at: it.at, allowWhileIdle: true },
     })),
   });

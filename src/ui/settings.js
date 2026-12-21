@@ -1,7 +1,5 @@
-import { METHODS } from '../lib/settings.js';
 import { RECITERS } from '../lib/audio.js';
 import { TAFSIRS } from '../lib/tafsir.js';
-import { prayerName, ADHAN_PRAYERS } from '../config.js';
 import { t as tr, LANGS } from '../lib/i18n.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -27,16 +25,6 @@ export function mountSettings(root, deps) {
     root.innerHTML = `
       <div class="card"><h2>${tr('اللغة')}</h2>
         <label>${tr('لغة التطبيق')} <select data-set="lang">${opts(LANGS, s.lang)}</select></label>
-      </div>
-      <div class="card"><h2>${tr('الصلاة')}</h2>
-        <label>${tr('طريقة الحساب')} <select data-set="method">${opts(METHODS.map((m) => [m.id, tr(m.name)]), s.method)}</select></label>
-        <label>${tr('المذهب في العصر')} <select data-set="school">${opts([[0, tr('الجمهور (الشافعي والمالكي والحنبلي)')], [1, tr('الحنفي')]], s.school)}</select></label>
-        <label>${tr('تعديل التاريخ الهجري')} <select data-set="hijriAdjust">${opts([[-2, tr('يومان أقل')], [-1, tr('يوم أقل')], [0, tr('بلا تعديل')], [1, tr('يوم أكثر')], [2, tr('يومان أكثر')]], s.hijriAdjust)}</select></label>
-      </div>
-      <div class="card"><h2>${tr('الأذان')}</h2>
-        ${ADHAN_PRAYERS.map((p) => `<label class="chk"><input type="checkbox" data-adhan="${p}"${s.adhan[p] ? ' checked' : ''} /> ${tr('أذان {p}', { p: prayerName(p) })}</label>`).join('')}
-        ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بعد 5 ثوانٍ')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
-        <div class="status" id="adhan-status" role="status"></div>
       </div>
       <div class="card"><h2>${tr('الموقع')}</h2>
         <div>${tr('الحالي')}: <b id="loc-label">${esc(getLabel() || '—')}</b> <small>(${s.locationMode === 'manual' ? tr('مدينة اخترتها') : 'GPS'})</small></div>
@@ -74,14 +62,9 @@ export function mountSettings(root, deps) {
     if (el.dataset.set) {
       const key = el.dataset.set;
       let v = el.value;
-      if (['school', 'hijriAdjust'].includes(key)) v = Number(v);
-      else if (key === 'ayahSize') v = Number(v);
-      else if (key === 'method' && v !== 'auto') v = Number(v);
+      if (key === 'ayahSize') v = Number(v);
       setSetting(key, v);
       Promise.resolve(onChange(key)).then(() => { if (key === 'lang') render(); });
-    } else if (el.dataset.adhan) {
-      setAdhan(el.dataset.adhan, el.checked);
-      onChange('adhan');
     } else if (el.dataset.pref) {
       const p = readPrefs();
       p[el.dataset.pref] = el.value;
@@ -121,12 +104,6 @@ export function mountSettings(root, deps) {
         onChange('location');
         render();
       } catch { say('loc-status', tr('تعذر تحديد موقعك. فعّل الموقع وامنح التطبيق الإذن.')); }
-    } else if (b.dataset.act === 'perm') {
-      say('adhan-status', await notif.check());
-      if (await notif.request()) say('adhan-status', tr('الأذونات ممنوحة. سيعمل الأذان في وقته.'));
-      else say('adhan-status', tr('الأذونات ناقصة. فعّل الإشعارات والمنبّهات الدقيقة من إعدادات الهاتف ثم أعد المحاولة.'));
-    } else if (b.dataset.act === 'test') {
-      say('adhan-status', (await notif.test()) ? tr('ستصلك إشعار الأذان بعد 5 ثوانٍ. أبقِ الهاتف مفتوحاً أو أغلق الشاشة.') : tr('تعذر إرسال التجربة. تحقق من الأذونات.'));
     }
   });
 

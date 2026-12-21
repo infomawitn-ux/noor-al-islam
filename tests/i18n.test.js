@@ -112,6 +112,6 @@ describe('language switch effects', () => {
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 0));
     expect(root.textContent).toContain('App language');
-    expect(root.textContent).toContain('Calculation method');
+    expect(root.textContent).toContain('Display and units');
   });
 });

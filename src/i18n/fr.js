@@ -89,4 +89,11 @@ export default {
   'الأذونات ناقصة. فعّل الإشعارات والمنبّهات الدقيقة من إعدادات الهاتف ثم أعد المحاولة.': 'Autorisations manquantes. Activez les notifications et les alarmes exactes dans les réglages du téléphone, puis réessayez.',
   'ستصلك إشعار الأذان بعد 5 ثوانٍ. أبقِ الهاتف مفتوحاً أو أغلق الشاشة.': 'L\'alerte d\'adhan arrivera dans 5 secondes. Laissez le téléphone ouvert ou verrouillez l\'écran.',
   'تعذر إرسال التجربة. تحقق من الأذونات.': 'Impossible d\'envoyer le test. Vérifiez les autorisations.',
+  // Réglages de la prière
+  'إعدادات الصلاة': 'Réglages de la prière', 'رجوع': 'Retour', 'حساب الأوقات': 'Calcul', 'قاعدة المناطق القريبة من القطبين': 'Règle des hautes latitudes',
+  'تلقائي': 'Automatique', 'منتصف الليل': 'Milieu de la nuit', 'سُبع الليل': 'Septième de la nuit', 'حسب الزاوية': 'Selon l\'angle',
+  'تعديل الدقائق لكل صلاة': 'Ajustement en minutes par prière', 'اضبط الدقائق (من -30 إلى +30) إذا اختلف التوقيت عن مسجدك المحلي.': 'Réglez les minutes (-30 à +30) si l\'heure diffère de votre mosquée locale.',
+  'إعادة الضبط': 'Réinitialiser', 'التنبيهات': 'Alertes', 'أذان كامل': 'Adhan complet', 'صوت قصير': 'Son court', 'اهتزاز فقط': 'Vibration seule', 'إيقاف': 'Désactivé',
+  'تنبيه قبل الصلاة': 'Rappel avant la prière', 'بدون': 'Aucun', '{n} دقيقة': '{n} min', 'عرض الأوقات': 'Affichage', 'إظهار وقت الشروق': 'Afficher l\'heure du lever du soleil',
+  'تنبيه قصير': 'Alerte courte', 'بعد {m} دقيقة: صلاة {p}': 'Prière de {p} dans {m} min', 'استعد للصلاة': 'Préparez-vous à la prière',
 };

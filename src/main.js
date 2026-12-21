@@ -4,7 +4,7 @@ import { getLocation, saveLocation, searchCity, LocationUnavailable } from './li
 import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
-import { getSettings, setSetting, setAdhan, appVersion } from './lib/settings.js';
+import { getSettings, setSetting, setAdhan, setOffset, setAlert, appVersion } from './lib/settings.js';
 import { t, applyLang } from './lib/i18n.js';
 
 applyLang();
@@ -19,6 +19,7 @@ app.innerHTML = `
     <section id="guide" hidden></section>
     <section id="scan" hidden></section>
     <section id="settings" hidden></section>
+    <section id="prayer-settings" hidden></section>
   </main>
   <nav class="tabs">
     <button data-tab="home" class="active"></button>
@@ -110,12 +111,12 @@ async function onSettingChange(key) {
     if (cur && cur.id !== 'home' && cur.id !== 'settings') showTab(cur.id, app.querySelector(`.tabs button[data-tab="${cur.id}"]`));
     return;
   }
-  if (['method', 'school', 'hijriAdjust', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
+  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
     if (key === 'location') currentLoc = null;
     try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
     if (currentLoc) await load(currentLoc, true);
   }
-  if (key === 'adhan' && currentLoc && isNative()) {
+  if (['adhan', 'alert', 'preMinutes'].includes(key) && currentLoc && isNative()) {
     cacheSet('scheduledDay', '', 1);
     await load(currentLoc, true);
   }
@@ -131,6 +132,15 @@ mounters.settings = async (el) => {
     useGps: async () => { currentLoc = await getLocation(true); return currentLoc; },
     getLabel: () => currentLoc?.label || cacheGetStale('lastLocation')?.label || '',
     version: appVersion(),
+  });
+};
+
+mounters['prayer-settings'] = async (el) => {
+  const { mountPrayerSettings } = await import('./ui/prayer-settings.js');
+  const notif = await nativeNotif();
+  mountPrayerSettings(el, {
+    getSettings, setSetting, setOffset, setAlert, onChange: onSettingChange, notif,
+    onBack: () => showTab('home', app.querySelector('.tabs button[data-tab="home"]')),
   });
 };
 
@@ -165,6 +175,9 @@ app.querySelector('.tabs').addEventListener('click', (e) => {
   if (b) showTab(b.dataset.tab, b);
 });
 document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
+root.addEventListener('click', (e) => {
+  if (e.target.closest('[data-act="prayer-settings"]')) showTab('prayer-settings', app.querySelector('.tabs button[data-tab="home"]'));
+});
 let timer;
 applyDisplay();
 

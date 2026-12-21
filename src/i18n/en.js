@@ -106,4 +106,11 @@ export default {
   'الأذونات ناقصة. فعّل الإشعارات والمنبّهات الدقيقة من إعدادات الهاتف ثم أعد المحاولة.': 'Permissions are missing. Turn on notifications and exact alarms in your phone settings, then try again.',
   'ستصلك إشعار الأذان بعد 5 ثوانٍ. أبقِ الهاتف مفتوحاً أو أغلق الشاشة.': 'The adhan alert will arrive in 5 seconds. Keep the phone open or lock the screen.',
   'تعذر إرسال التجربة. تحقق من الأذونات.': 'Could not send the test. Check the permissions.',
+  // Prayer settings
+  'إعدادات الصلاة': 'Prayer settings', 'رجوع': 'Back', 'حساب الأوقات': 'Calculation', 'قاعدة المناطق القريبة من القطبين': 'High-latitude rule',
+  'تلقائي': 'Automatic', 'منتصف الليل': 'Middle of the night', 'سُبع الليل': 'One-seventh of the night', 'حسب الزاوية': 'Angle-based',
+  'تعديل الدقائق لكل صلاة': 'Minute adjustment per prayer', 'اضبط الدقائق (من -30 إلى +30) إذا اختلف التوقيت عن مسجدك المحلي.': 'Set minutes (-30 to +30) if the time differs from your local mosque.',
+  'إعادة الضبط': 'Reset', 'التنبيهات': 'Alerts', 'أذان كامل': 'Full adhan', 'صوت قصير': 'Short sound', 'اهتزاز فقط': 'Vibration only', 'إيقاف': 'Off',
+  'تنبيه قبل الصلاة': 'Reminder before prayer', 'بدون': 'None', '{n} دقيقة': '{n} min', 'عرض الأوقات': 'Display', 'إظهار وقت الشروق': 'Show sunrise time',
+  'تنبيه قصير': 'Short alert', 'بعد {m} دقيقة: صلاة {p}': '{p} prayer in {m} min', 'استعد للصلاة': 'Get ready for prayer',
 };

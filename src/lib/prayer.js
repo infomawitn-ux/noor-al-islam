@@ -16,16 +16,18 @@ async function hijriShifted(date, adj) {
   return { day: Number(h.day), monthAr: h.month.ar, monthEn: h.month.en, year: Number(h.year) };
 }
 
-export async function fetchDay(lat, lon, date, opts = getSettings()) {
+async function fetchRaw(lat, lon, date, opts) {
   const method = opts.method ?? 'auto';
+  const hl = opts.highLat ?? 'auto';
   const school = opts.school ? 1 : 0;
   const adj = Number(opts.hijriAdjust) || 0;
-  const key = `day2:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}`;
+  const key = `day2:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}`;
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
     let url = `https://api.aladhan.com/v1/timings/${dstr(date)}?latitude=${lat}&longitude=${lon}&school=${school}`;
     if (method !== 'auto') url += `&method=${method}`;
+    if (hl !== 'auto') url += `&latitudeAdjustmentMethod=${hl}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('http ' + res.status);
     const { data } = await res.json();
@@ -42,6 +44,25 @@ export async function fetchDay(lat, lon, date, opts = getSettings()) {
     if (stale) return stale;
     throw new Error(t('لا اتصال ولا بيانات محفوظة'));
   }
+}
+
+// Per-prayer minute corrections (e.g. to match the local mosque), applied after the cache.
+export function applyOffsets(times, offsets) {
+  if (!offsets) return times;
+  const out = { ...times };
+  for (const [p, off] of Object.entries(offsets)) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(out[p] || '');
+    const d = Number(off);
+    if (!m || !d) continue;
+    const total = (((+m[1] * 60 + +m[2] + d) % 1440) + 1440) % 1440;
+    out[p] = `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
+  }
+  return out;
+}
+
+export async function fetchDay(lat, lon, date, opts = getSettings()) {
+  const r = await fetchRaw(lat, lon, date, opts);
+  return opts.offsets ? { ...r, times: applyOffsets(r.times, opts.offsets) } : r;
 }
 
 function tzParts(ms, tz) {

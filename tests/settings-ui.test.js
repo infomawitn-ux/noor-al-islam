@@ -26,47 +26,7 @@ describe('settings screen', () => {
 
   it('renders every section and the version', () => {
     const { root } = setup();
-    for (const t of ['الصلاة', 'الأذان', 'الموقع', 'القرآن', 'العرض والوحدات', 'حول التطبيق', 'الإصدار 1.0.2']) expect(root.textContent).toContain(t);
-  });
-  it('changing the method saves a number and notifies', () => {
-    const { root, onChange } = setup();
-    change(root.querySelector('[data-set=method]'), '21');
-    expect(getSettings().method).toBe(21);
-    expect(onChange).toHaveBeenCalledWith('method');
-  });
-  it('keeps method auto as a string', () => {
-    const { root } = setup();
-    change(root.querySelector('[data-set=method]'), '3');
-    change(root.querySelector('[data-set=method]'), 'auto');
-    expect(getSettings().method).toBe('auto');
-  });
-  it('school and hijri adjust are numeric', () => {
-    const { root } = setup();
-    change(root.querySelector('[data-set=school]'), '1');
-    change(root.querySelector('[data-set=hijriAdjust]'), '-1');
-    expect(getSettings().school).toBe(1);
-    expect(getSettings().hijriAdjust).toBe(-1);
-  });
-  it('unchecking one adhan only disables that prayer', () => {
-    const { root, onChange } = setup();
-    const box = root.querySelector('[data-adhan=Maghrib]');
-    box.checked = false; change(box);
-    expect(getSettings().adhan.Maghrib).toBe(false);
-    expect(getSettings().adhan.Fajr).toBe(true);
-    expect(onChange).toHaveBeenCalledWith('adhan');
-  });
-  it('web build explains adhan is app-only and has no test button', () => {
-    const { root } = setup();
-    expect(root.textContent).toContain('تطبيق أندرويد فقط');
-    expect(root.querySelector('[data-act=test]')).toBeNull();
-  });
-  it('native build shows permission and test buttons and reports the result', async () => {
-    const notif = { check: vi.fn().mockResolvedValue('ok'), request: vi.fn().mockResolvedValue(false), test: vi.fn().mockResolvedValue(true) };
-    const { root } = setup({ notif });
-    root.querySelector('[data-act=perm]').click();
-    await vi.waitFor(() => expect(root.querySelector('#adhan-status').textContent).toContain('ناقصة'));
-    root.querySelector('[data-act=test]').click();
-    await vi.waitFor(() => expect(root.querySelector('#adhan-status').textContent).toContain('5 ثوانٍ'));
+    for (const t of ['اللغة', 'الموقع', 'القرآن', 'العرض والوحدات', 'حول التطبيق', 'الإصدار 1.0.2']) expect(root.textContent).toContain(t);
   });
   it('quran prefs go to the same key the quran screen reads', () => {
     const { root, onChange } = setup();

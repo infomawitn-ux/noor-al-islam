@@ -39,7 +39,14 @@ export const DEFAULTS = {
   distUnit: 'km',
   ayahSize: 1.4,
   lang: 'auto',
+  offsets: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 },
+  highLat: 'auto',
+  preMinutes: 0,
+  alert: { Fajr: 'adhan', Dhuhr: 'adhan', Asr: 'adhan', Maghrib: 'adhan', Isha: 'adhan' },
+  showSunrise: true,
 };
+
+export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];
 
 function read() {
   try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
@@ -47,7 +54,12 @@ function read() {
 
 export function getSettings() {
   const s = read();
-  return { ...DEFAULTS, ...s, adhan: { ...DEFAULTS.adhan, ...(s.adhan || {}) } };
+  return {
+    ...DEFAULTS, ...s,
+    adhan: { ...DEFAULTS.adhan, ...(s.adhan || {}) },
+    offsets: { ...DEFAULTS.offsets, ...(s.offsets || {}) },
+    alert: { ...DEFAULTS.alert, ...(s.alert || {}) },
+  };
 }
 
 export function setSetting(key, value) {
@@ -58,8 +70,28 @@ export function setSetting(key, value) {
 }
 
 export function setAdhan(prayer, enabled) {
-  const cur = getSettings().adhan;
-  return setSetting('adhan', { ...cur, [prayer]: !!enabled });
+  const s = getSettings();
+  setSetting('adhan', { ...s.adhan, [prayer]: !!enabled });
+  if (!enabled) return setSetting('alert', { ...s.alert, [prayer]: 'off' });
+  if (s.alert[prayer] === 'off') return setSetting('alert', { ...s.alert, [prayer]: 'adhan' });
+  return getSettings();
+}
+
+// How a prayer alerts: 'adhan' | 'soft' | 'vibrate' | 'off'.
+export function alertFor(s, prayer) {
+  return s.adhan[prayer] === false ? 'off' : (s.alert[prayer] || 'adhan');
+}
+
+export function setAlert(prayer, mode) {
+  const s = getSettings();
+  const m = ALERT_MODES.includes(mode) ? mode : 'adhan';
+  setSetting('adhan', { ...s.adhan, [prayer]: m !== 'off' });
+  return setSetting('alert', { ...s.alert, [prayer]: m });
+}
+
+export function setOffset(prayer, minutes) {
+  const n = Math.max(-30, Math.min(30, Math.round(Number(minutes) || 0)));
+  return setSetting('offsets', { ...getSettings().offsets, [prayer]: n });
 }
 
 export function formatTime(hhmm) {

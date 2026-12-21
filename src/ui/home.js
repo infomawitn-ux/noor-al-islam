@@ -3,7 +3,7 @@ import { t } from '../lib/i18n.js';
 import { weatherText } from '../lib/weather.js';
 import { nextPrayer } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
-import { formatTime, formatTemp } from '../lib/settings.js';
+import { formatTime, formatTemp, getSettings } from '../lib/settings.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
@@ -26,7 +26,8 @@ export function renderHome(root, state) {
   }
   const { now, today, tomorrow, weather, location } = state;
   const next = nextPrayer(today.times, tomorrow?.times, now, today.tz || null);
-  const rows = PRAYER_ORDER.map((p) => {
+  const showSunrise = getSettings().showSunrise !== false;
+  const rows = PRAYER_ORDER.filter((p) => showSunrise || p !== 'Sunrise').map((p) => {
     const cls = next && next.name === p ? 'prayer-row next' : 'prayer-row';
     return `<div class="${cls}"><span>${prayerName(p)}</span><span>${esc(formatTime(today.times[p]))}</span></div>`;
   }).join('');
@@ -41,7 +42,7 @@ export function renderHome(root, state) {
     ${nextHtml}
     <div class="card dates"><div>${formatGregorian(now)}</div><div>${formatHijri(today.hijri)}</div></div>
     <div class="card weather">${weather ? `${formatTemp(weather.tempC)} · ${esc(weather.code != null ? weatherText(weather.code) : t(weather.textAr))}` : t('الطقس غير متاح')} <small>${esc(location?.label || '')}</small></div>
-    <div class="card">${rows}</div>
+    <div class="card">${rows}<button class="linkbtn" data-act="prayer-settings">⚙ ${t('إعدادات الصلاة')}</button></div>
     ${stream ? `<div class="card"><div>${t('بث مباشر من مكة')}</div>${stream}</div>` : ''}`;
 }
 
