@@ -118,4 +118,9 @@ export default {
   'تكرار كل آية': 'Repeat each ayah', 'مرة واحدة': 'Once', 'مرتان': 'Twice', '{n} مرات': '{n} times', 'سرعة التلاوة': 'Recitation speed',
   'الانتقال تلقائياً إلى السورة التالية': 'Continue to the next surah automatically', 'الإشارات المرجعية': 'Bookmarks', 'عدد الآيات المحفوظة': 'Saved ayahs',
   'حذف كل الإشارات': 'Delete all bookmarks', 'إشارة مرجعية': 'Bookmark', 'متابعة القراءة': 'Continue reading', 'لا إشارات مرجعية بعد': 'No bookmarks yet',
+  // Map settings
+  'إعدادات الخريطة': 'Map settings', 'العرض الافتراضي': 'Default view', 'نوع الخريطة': 'Map type', 'مستوى التقريب عند الفتح': 'Zoom level on open',
+  'واسع': 'Wide', 'متوسط': 'Medium', 'قريب': 'Close', 'إظهار رادار الأمطار تلقائياً': 'Show rain radar automatically', 'إظهار الخريطة البحرية تلقائياً': 'Show sea chart automatically',
+  'الأماكن': 'Places', 'الفئة الافتراضية': 'Default category', 'نطاق البحث': 'Search radius', 'أقصى عدد للنتائج': 'Maximum results',
+  'الطقس على الخريطة': 'Weather on the map', 'عرض الطقس عند الضغط على نقطة': 'Show weather when tapping a point',
 };

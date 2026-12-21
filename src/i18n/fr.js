@@ -101,4 +101,9 @@ export default {
   'تكرار كل آية': 'Répéter chaque verset', 'مرة واحدة': 'Une fois', 'مرتان': 'Deux fois', '{n} مرات': '{n} fois', 'سرعة التلاوة': 'Vitesse de récitation',
   'الانتقال تلقائياً إلى السورة التالية': 'Passer automatiquement à la sourate suivante', 'الإشارات المرجعية': 'Marque-pages', 'عدد الآيات المحفوظة': 'Versets enregistrés',
   'حذف كل الإشارات': 'Supprimer tous les marque-pages', 'إشارة مرجعية': 'Marque-page', 'متابعة القراءة': 'Reprendre la lecture', 'لا إشارات مرجعية بعد': 'Aucun marque-page pour l\'instant',
+  // Réglages de la carte
+  'إعدادات الخريطة': 'Réglages de la carte', 'العرض الافتراضي': 'Affichage par défaut', 'نوع الخريطة': 'Type de carte', 'مستوى التقريب عند الفتح': 'Niveau de zoom à l\'ouverture',
+  'واسع': 'Large', 'متوسط': 'Moyen', 'قريب': 'Proche', 'إظهار رادار الأمطار تلقائياً': 'Afficher le radar de pluie automatiquement', 'إظهار الخريطة البحرية تلقائياً': 'Afficher la carte marine automatiquement',
+  'الأماكن': 'Lieux', 'الفئة الافتراضية': 'Catégorie par défaut', 'نطاق البحث': 'Rayon de recherche', 'أقصى عدد للنتائج': 'Nombre maximal de résultats',
+  'الطقس على الخريطة': 'Météo sur la carte', 'عرض الطقس عند الضغط على نقطة': 'Afficher la météo en touchant un point',
 };

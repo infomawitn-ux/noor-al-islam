@@ -48,6 +48,14 @@ export const DEFAULTS = {
   playSpeed: 1,
   autoNext: false,
   resumeLast: true,
+  mapBase: 'osm',
+  mapZoom: 11,
+  mapRadar: false,
+  mapSea: false,
+  mapCat: '',
+  mapRadius: 4000,
+  mapMaxPlaces: 60,
+  mapClickWeather: true,
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];
