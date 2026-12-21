@@ -15,14 +15,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Look up the current live video id
         run: bash scripts/update-live.sh
-      - name: Debug
-        run: |
-          curl -sL --max-time 30 -A 'Mozilla/5.0' -H 'Accept-Language: en' -b 'CONSENT=YES+1' -o /tmp/p.html https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live
-          grep -o '<link rel="canonical"[^>]*>' /tmp/p.html | head -3
-          grep -o '"videoId":"[^"]*"' /tmp/p.html | sort | uniq -c | sort -rn | head -4
-          grep -o '"isLive[A-Za-z]*":[a-z]*' /tmp/p.html | sort | uniq -c
-          grep -o '"style":"LIVE"' /tmp/p.html | wc -l
-          grep -o 'ytInitialPlayerResponse' /tmp/p.html | wc -l
       - name: Commit when it changed
         run: |
           if ! git diff --quiet -- docs/live.json; then
