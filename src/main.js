@@ -8,6 +8,7 @@ import { getSettings, setSetting, setAdhan, setOffset, setAlert, appVersion } fr
 import { t, applyLang, isRtl } from './lib/i18n.js';
 import { mountDashboard } from './ui/dashboard.js';
 import { appNow } from './lib/clock.js';
+import { checkUpdate } from './lib/update.js';
 
 applyLang();
 
@@ -122,6 +123,7 @@ async function onSettingChange(key) {
   applyDisplay();
   toast(t('تم حفظ الإعدادات ✓'));
   if (['showLive', 'dateMode', 'timeFormat', 'showSeconds', 'lang', 'clockOffsetSec'].includes(key)) dash.render();
+  if (key === 'updateCheck') lookForUpdate();
   if (key === 'lang') {
     applyLang();
     labelShell();
@@ -249,7 +251,19 @@ document.getElementById('back').addEventListener('click', () => {
 window.addEventListener('popstate', (e) => showTab(e.state?.tab || 'dashboard', null, { push: false }));
 try { history.replaceState({ tab: 'dashboard' }, ''); } catch { /* history unavailable */ }
 let dashData = null;
-const dash = mountDashboard(document.getElementById('dashboard'), { open: (tab) => showTab(tab, null), getData: () => dashData });
+let pendingUpdate = null;
+const dash = mountDashboard(document.getElementById('dashboard'), {
+  open: (tab) => showTab(tab, null),
+  getData: () => dashData,
+  getUpdate: () => (pendingUpdate && pendingUpdate.version !== getSettings().dismissedUpdate ? pendingUpdate : null),
+  dismissUpdate: (v) => setSetting('dismissedUpdate', v || ''),
+});
+async function lookForUpdate() {
+  if (!getSettings().updateCheck) { pendingUpdate = null; dash.render(); return; }
+  pendingUpdate = await checkUpdate(appVersion());
+  dash.render();
+}
+lookForUpdate();
 document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
 document.getElementById('map-tab').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="map-settings"]')) showTab('map-settings', app.querySelector('.tabs button[data-tab="map-tab"]'));

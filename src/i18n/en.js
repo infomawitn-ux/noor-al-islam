@@ -154,4 +154,6 @@ export default {
   'ساعة التطبيق': 'App clock', 'الوقت الآن في التطبيق': 'Time now in the app', 'الساعة مضبوطة يدوياً (الفرق {n} ثانية عن الهاتف).': 'The clock is set manually ({n} s from the phone).',
   'الساعة تتبع ساعة الهاتف.': 'The clock follows the phone\'s clock.', 'اضبط التاريخ والوقت': 'Set date and time', 'تطبيق': 'Apply', 'دقيقة': 'min', 'ثانية': 'sec',
   'مزامنة مع ساعة الهاتف': 'Sync with the phone\'s clock',
+  // Update notice
+  'يوجد إصدار جديد {v}': 'New version {v} available', 'تحديث': 'Update', 'لاحقاً': 'Later', 'تنبيهي عند صدور إصدار جديد': 'Tell me when a new version is released',
 };

@@ -20,7 +20,7 @@ export const TILES = [
   ['home', 'الصلاة'], ['quran', 'القرآن'], ['map-tab', 'الخريطة'], ['guide', 'الدليل'], ['scan', 'المنتجات'],
 ];
 
-// deps: { open(tab), getData() -> { today, tomorrow, location } | null }
+// deps: { open(tab), getData() -> { today, tomorrow, location } | null, getUpdate() -> { version, url } | null, dismissUpdate(version) }
 export function mountDashboard(root, deps) {
   let timer = null;
 
@@ -30,7 +30,9 @@ export function mountDashboard(root, deps) {
 
   function render() {
     const live = getSettings().showLive !== false && LIVE_STREAM_URL;
+    const up = deps.getUpdate?.();
     root.innerHTML = `
+      ${up ? `<div class="update" role="alert"><span>${esc(tr('يوجد إصدار جديد {v}', { v: up.version }))}</span><a class="update-go" href="${esc(up.url)}" target="_blank" rel="noopener">${esc(tr('تحديث'))}</a><button data-act="update-later">${esc(tr('لاحقاً'))}</button></div>` : ''}
       <div class="hero">
         <div class="hero-clock" dir="ltr"><span id="d-time"></span><small id="d-sec"></small></div>
         <div class="hero-date" id="d-date"></div>
@@ -64,6 +66,11 @@ export function mountDashboard(root, deps) {
   root.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-open]');
     if (tile) { deps.open(tile.dataset.open); return; }
+    if (e.target.closest('[data-act=update-later]')) {
+      deps.dismissUpdate?.(deps.getUpdate?.()?.version);
+      root.querySelector('.update')?.remove();
+      return;
+    }
     if (e.target.closest('[data-act=live]')) {
       root.querySelector('#live-box').innerHTML = `<iframe class="stream" src="${esc(LIVE_STREAM_URL)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
     }

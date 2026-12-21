@@ -137,4 +137,6 @@ export default {
   'ساعة التطبيق': 'Horloge de l\'application', 'الوقت الآن في التطبيق': 'Heure actuelle dans l\'application', 'الساعة مضبوطة يدوياً (الفرق {n} ثانية عن الهاتف).': 'L\'horloge est réglée manuellement ({n} s par rapport au téléphone).',
   'الساعة تتبع ساعة الهاتف.': 'L\'horloge suit celle du téléphone.', 'اضبط التاريخ والوقت': 'Régler la date et l\'heure', 'تطبيق': 'Appliquer', 'دقيقة': 'min', 'ثانية': 's',
   'مزامنة مع ساعة الهاتف': 'Synchroniser avec l\'horloge du téléphone',
+  // Avis de mise à jour
+  'يوجد إصدار جديد {v}': 'Nouvelle version {v} disponible', 'تحديث': 'Mettre à jour', 'لاحقاً': 'Plus tard', 'تنبيهي عند صدور إصدار جديد': 'Me prévenir lors d\'une nouvelle version',
 };

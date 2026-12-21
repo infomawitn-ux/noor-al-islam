@@ -76,6 +76,8 @@ export const DEFAULTS = {
   imsakMinutes: 10,
   showLive: true,
   clockOffsetSec: 0,
+  updateCheck: true,
+  dismissedUpdate: '',
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

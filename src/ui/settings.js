@@ -39,6 +39,7 @@ export function mountSettings(root, deps) {
       </div>
       <div class="card"><h2>${tr('الشاشة الرئيسية')}</h2>
         <label class="chk"><input type="checkbox" data-bool="showLive"${s.showLive ? ' checked' : ''} /> ${tr('إظهار البث المباشر من مكة أسفل الشاشة الرئيسية')}</label>
+        <label class="chk"><input type="checkbox" data-bool="updateCheck"${s.updateCheck ? ' checked' : ''} /> ${tr('تنبيهي عند صدور إصدار جديد')}</label>
       </div>
       <div class="card"><h2>${tr('حول التطبيق')}</h2>
         <img class="about-logo" src="./icon-192.png" alt="" />
