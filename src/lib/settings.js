@@ -70,6 +70,10 @@ export const DEFAULTS = {
   scanAllergens: [],
   scanHistory: true,
   scanAutoCamera: false,
+  showSeconds: true,
+  dateMode: 'both',
+  showNight: true,
+  imsakMinutes: 10,
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

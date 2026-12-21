@@ -118,7 +118,7 @@ async function onSettingChange(key) {
     if (cur && cur.id !== 'home' && cur.id !== 'settings') showTab(cur.id, app.querySelector(`.tabs button[data-tab="${cur.id}"]`));
     return;
   }
-  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
+  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'imsakMinutes', 'location', 'timeFormat', 'tempUnit'].includes(key) && currentLoc) {
     if (key === 'location') currentLoc = null;
     try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
     if (currentLoc) await load(currentLoc, true);

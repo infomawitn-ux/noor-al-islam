@@ -31,6 +31,14 @@ export function mountPrayerSettings(root, deps) {
         ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بعد 5 ثوانٍ')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
         <div class="status" id="adhan-status" role="status"></div>
       </div>
+      <div class="card"><h2>${tr('العدّ التنازلي والتاريخ')}</h2>
+        <label class="chk"><input type="checkbox" data-bool="showSeconds"${s.showSeconds ? ' checked' : ''} /> ${tr('إظهار الثواني في العدّ التنازلي')}</label>
+        <label>${tr('عرض التاريخ')} <select data-set="dateMode">${opts([['both', tr('هجري وميلادي')], ['hijri', tr('هجري فقط')], ['greg', tr('ميلادي فقط')]], s.dateMode)}</select></label>
+      </div>
+      <div class="card"><h2>${tr('الصيام والليل')}</h2>
+        <label class="chk"><input type="checkbox" data-bool="showNight"${s.showNight ? ' checked' : ''} /> ${tr('إظهار الإمساك ومنتصف الليل والثلث الأخير')}</label>
+        <label>${tr('الإمساك قبل الفجر بـ')} <select data-set="imsakMinutes">${opts([0, 5, 10, 15, 20].map((n) => [n, tr('{n} دقيقة', { n })]), s.imsakMinutes)}</select></label>
+      </div>
       <div class="card"><h2>${tr('عرض الأوقات')}</h2>
         <label class="chk"><input type="checkbox" data-bool="showSunrise"${s.showSunrise ? ' checked' : ''} /> ${tr('إظهار وقت الشروق')}</label>
         <label>${tr('صيغة الوقت')} <select data-set="timeFormat">${opts([['24', tr('24 ساعة')], ['12', tr('12 ساعة (ص / م)')]], s.timeFormat)}</select></label>
@@ -44,7 +52,7 @@ export function mountPrayerSettings(root, deps) {
     if (el.dataset.set) {
       const key = el.dataset.set;
       let v = el.value;
-      if (['school', 'hijriAdjust', 'preMinutes'].includes(key)) v = Number(v);
+      if (['school', 'hijriAdjust', 'preMinutes', 'imsakMinutes'].includes(key)) v = Number(v);
       else if (key === 'method' && v !== 'auto') v = Number(v);
       else if (key === 'highLat' && v !== 'auto') v = Number(v);
       setSetting(key, v);

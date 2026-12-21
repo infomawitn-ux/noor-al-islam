@@ -125,4 +125,9 @@ export default {
   'لا يوجد حساس بوصلة في هذا الجهاز. اتجه إلى {n}° من الشمال.': 'Pas de capteur de boussole sur cet appareil. Orientez-vous à {n}° depuis le nord.',
   'اتجاه القبلة {n}° من الشمال.': 'La Qibla est à {n}° depuis le nord.',
   'ضع الهاتف أفقياً بعيداً عن المعادن والمغانط. إن كانت الإبرة غير دقيقة حرّك الهاتف على شكل ∞.': 'Tenez le téléphone à plat, loin des métaux et des aimants. Si l\'aiguille est imprécise, faites un mouvement en ∞.',
+  // Réglages horaires
+  'العدّ التنازلي والتاريخ': 'Compte à rebours et date', 'إظهار الثواني في العدّ التنازلي': 'Afficher les secondes dans le compte à rebours', 'عرض التاريخ': 'Affichage de la date',
+  'هجري وميلادي': 'Hégirien et grégorien', 'هجري فقط': 'Hégirien seulement', 'ميلادي فقط': 'Grégorien seulement', 'الصيام والليل': 'Jeûne et nuit',
+  'إظهار الإمساك ومنتصف الليل والثلث الأخير': 'Afficher l\'Imsak, minuit et le dernier tiers de la nuit', 'الإمساك قبل الفجر بـ': 'Imsak avant le Fajr de',
+  'الإمساك': 'Imsak', 'منتصف الليل': 'Minuit', 'الثلث الأخير من الليل': 'Dernier tiers de la nuit',
 };

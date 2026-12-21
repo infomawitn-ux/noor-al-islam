@@ -142,4 +142,9 @@ export default {
   'لا يوجد حساس بوصلة في هذا الجهاز. اتجه إلى {n}° من الشمال.': 'No compass sensor on this device. Face {n}° from north.',
   'اتجاه القبلة {n}° من الشمال.': 'Qibla is {n}° from north.',
   'ضع الهاتف أفقياً بعيداً عن المعادن والمغانط. إن كانت الإبرة غير دقيقة حرّك الهاتف على شكل ∞.': 'Hold the phone flat, away from metal and magnets. If the needle is inaccurate, move the phone in a figure ∞.',
+  // Timing settings
+  'العدّ التنازلي والتاريخ': 'Countdown and date', 'إظهار الثواني في العدّ التنازلي': 'Show seconds in the countdown', 'عرض التاريخ': 'Date display',
+  'هجري وميلادي': 'Hijri and Gregorian', 'هجري فقط': 'Hijri only', 'ميلادي فقط': 'Gregorian only', 'الصيام والليل': 'Fasting and night',
+  'إظهار الإمساك ومنتصف الليل والثلث الأخير': 'Show Imsak, midnight and the last third of the night', 'الإمساك قبل الفجر بـ': 'Imsak before Fajr by',
+  'الإمساك': 'Imsak', 'منتصف الليل': 'Midnight', 'الثلث الأخير من الليل': 'Last third of the night',
 };

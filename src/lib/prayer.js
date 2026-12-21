@@ -46,6 +46,20 @@ async function fetchRaw(lat, lon, date, opts) {
   }
 }
 
+// Imsak, middle of the night and last third, worked out from Maghrib and the next Fajr.
+export function nightTimes(times, tomorrowTimes, imsakMinutes = 10) {
+  const mins = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  const fmt = (n) => { const v = ((Math.round(n) % 1440) + 1440) % 1440; return `${pad(Math.floor(v / 60))}:${pad(v % 60)}`; };
+  const fajr = mins(times?.Fajr); const mag = mins(times?.Maghrib); const nextFajr = mins(tomorrowTimes?.Fajr);
+  const out = { Imsak: fajr == null ? null : fmt(fajr - imsakMinutes), Midnight: null, LastThird: null };
+  if (mag != null && nextFajr != null) {
+    const night = (nextFajr + 1440 - mag) % 1440;
+    out.Midnight = fmt(mag + night / 2);
+    out.LastThird = fmt(mag + (night * 2) / 3);
+  }
+  return out;
+}
+
 // Per-prayer minute corrections (e.g. to match the local mosque), applied after the cache.
 export function applyOffsets(times, offsets) {
   if (!offsets) return times;
