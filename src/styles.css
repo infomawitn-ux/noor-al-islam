@@ -51,7 +51,7 @@ main { padding-bottom: 24px; }
 .brand #brand-name { flex:1; text-align:center; }
 .brand button { background:none; border:0; color:var(--accent); font-size:1.5rem; width:44px; height:44px; margin:0; padding:0; }
 .brand button[hidden] { display:block; visibility:hidden; }
-#gear { position:absolute; inset-inline-start:4px; top:2px; background:none; border:0; color:var(--accent); font-size:1.6rem; padding:6px 10px; margin:0; }
+#gear { font-size:1.6rem; }
 .card h2 { margin:0 0 6px; font-size:1.05rem; color:var(--accent); }
 .card .chk { display:flex; align-items:center; gap:8px; }
 .card .chk input { width:20px; height:20px; }
