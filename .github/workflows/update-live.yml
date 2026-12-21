@@ -15,6 +15,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Look up the current live video id
         run: bash scripts/update-live.sh
+      - name: Debug
+        run: |
+          curl -sL --max-time 30 -A 'Mozilla/5.0' -H 'Accept-Language: en' -b 'CONSENT=YES+1' -o /tmp/p.html -w 'code=%{http_code} url=%{url_effective} size=%{size_download}\n' https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live
+          grep -o '<title>[^<]*' /tmp/p.html | head -2; grep -c canonical /tmp/p.html; grep -o 'consent[^"]\{0,40\}' /tmp/p.html | head -3
+          curl -s --max-time 30 'https://www.youtube.com/feeds/videos.xml?channel_id=UCos52azQNBgW63_9uDJoPDA' | grep -o '<yt:videoId>[^<]*\|<title>[^<]*' | head -6
       - name: Commit when it changed
         run: |
           if ! git diff --quiet -- docs/live.json; then
