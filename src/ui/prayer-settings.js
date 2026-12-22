@@ -151,7 +151,8 @@ export function mountPrayerSettings(root, deps) {
       if (await notif.request()) say(tr('الأذونات ممنوحة. سيعمل الأذان في وقته.'));
       else say(tr('الأذونات ناقصة. فعّل الإشعارات والمنبّهات الدقيقة من إعدادات الهاتف ثم أعد المحاولة.'));
     } else if (act === 'preview') {
-      showAdhanScreen('Fajr', { play: true });
+      say(tr('جارٍ تشغيل المعاينة…'));
+      try { showAdhanScreen('Fajr', { play: true }); say(''); } catch (err) { say(tr('تعذر عرض المعاينة: {e}', { e: err?.message || 'error' })); }
     } else if (act === 'test') {
       const sec = Number(root.querySelector('#test-delay')?.value) || 5;
       say((await notif.test(sec)) ? tr('سيصلك إشعار الأذان خلال المهلة التي اخترتها. اقفل الهاتف الآن. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.') : tr('تعذر إرسال التجربة. تحقق من الأذونات.'));

@@ -18,6 +18,7 @@ export function showAdhanScreen(prayer, { onClose, play = false } = {}) {
     <div class="adhan-box">
       <div class="adhan-now">${esc(tr('حان وقت صلاة {p}', { p: prayerName(prayer) }))}</div>
       <div class="adhan-time" id="adhan-clock">${esc(clock())}</div>
+      <div class="adhan-err" role="status"></div>
       <div class="adhan-call">${esc(tr('حيّ على الصلاة'))}</div>
       <button class="adhan-stop" data-act="adhan-stop">${esc(tr('إيقاف الأذان وإغلاق'))}</button>
     </div>`;
@@ -25,7 +26,8 @@ export function showAdhanScreen(prayer, { onClose, play = false } = {}) {
   const tick = setInterval(() => { const c = el.querySelector('#adhan-clock'); if (c) c.textContent = clock(); }, 15000);
   let audio = null;
   if (play) {
-    try { audio = new Audio('./adhan.ogg'); audio.play?.().catch?.(() => {}); } catch { audio = null; }
+    const fail = (e) => { const m = el.querySelector('.adhan-err'); if (m) m.textContent = tr('تعذر تشغيل الصوت: {e}', { e: e?.name || e?.message || 'error' }); };
+    try { audio = new Audio('./adhan.ogg'); audio.addEventListener?.('error', () => fail({ name: 'MEDIA_ERROR' })); audio.play?.().catch?.(fail); } catch (e) { audio = null; fail(e); }
   }
   const close = () => { clearInterval(tick); if (audio) { audio.pause?.(); audio = null; } el.remove(); onClose?.(); };
   el.querySelector('[data-act=adhan-stop]').addEventListener('click', close);

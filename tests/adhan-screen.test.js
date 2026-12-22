@@ -92,4 +92,11 @@ describe('full-screen adhan', () => {
     root.querySelector('[data-act=test]').click();
     await vi.waitFor(() => expect(notif.test).toHaveBeenCalledWith(60));
   });
+
+  it('when the sound cannot play, the page says so instead of staying silent', async () => {
+    vi.stubGlobal('Audio', class { play() { return Promise.reject({ name: 'NotAllowedError' }); } pause() {} });
+    showAdhanScreen('Fajr', { play: true });
+    await vi.waitFor(() => expect(document.querySelector('.adhan-err').textContent).toContain('NotAllowedError'));
+    vi.unstubAllGlobals();
+  });
 });

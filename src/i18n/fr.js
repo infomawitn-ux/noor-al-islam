@@ -217,4 +217,7 @@ export default {
   'أنت تستخدم أحدث إصدار.': 'Vous utilisez la dernière version.',
   'تعذر التحقق. تأكد من الاتصال بالإنترنت.': 'Vérification impossible. Vérifiez votre connexion.',
   'تحديد موقعي': 'Trouver ma position',
+  'تعذر تشغيل الصوت: {e}': 'Impossible de jouer le son : {e}',
+  'جارٍ تشغيل المعاينة…': 'Lancement de l\'aperçu…',
+  'تعذر عرض المعاينة: {e}': 'Impossible d\'afficher l\'aperçu : {e}',
 };
