@@ -84,3 +84,27 @@ describe('check for updates now', () => {
     }
   });
 });
+
+describe('update button downloads inside the app', () => {
+  it('hands the link to the app downloader and says what to do next; a failure points to the browser', async () => {
+    const mount = (downloadUpdate) => {
+      document.body.innerHTML = '';
+      const root = document.createElement('div'); document.body.appendChild(root);
+      mountDashboard(root, { open() {}, getData: () => null, getUpdate: () => ({ version: '9.9.9', url: LATEST_APK }), downloadUpdate });
+      return root;
+    };
+    const ok = vi.fn(async () => {});
+    let root = mount(ok);
+    root.querySelector('.update-go').click();
+    await vi.waitFor(() => expect(root.querySelector('.update span').textContent).toContain('الإشعار'));
+    expect(ok).toHaveBeenCalledWith(LATEST_APK);
+    root = mount(vi.fn(async () => { throw new Error('x'); }));
+    root.querySelector('.update-go').click();
+    await vi.waitFor(() => expect(root.querySelector('.update span').textContent).toContain('متصفح'));
+  });
+  it('native side: plugin registered, only this repository can be downloaded', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('android/app/src/main/java/app/alrafeeq/MainActivity.java', 'utf8')).toContain('AppUpdatePlugin.class');
+    expect(readFileSync('android/app/src/main/java/app/alrafeeq/AppUpdatePlugin.java', 'utf8')).toContain('https://github.com/infomawitn-ux/noor-al-islam/');
+  });
+});

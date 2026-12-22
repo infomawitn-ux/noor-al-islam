@@ -238,4 +238,6 @@ export default {
   'جارٍ تشغيل المعاينة…': 'Starting the preview…',
   'تعذر عرض المعاينة: {e}': 'Could not show the preview: {e}',
   'فحص حساب الأوقات': 'Check prayer-time calculation',
+  'بدأ التنزيل. عند انتهائه اضغط الإشعار في أعلى الهاتف ثم «تثبيت».': 'Download started. When it finishes, tap the notification at the top of the phone, then "Install".',
+  'تعذر بدء التنزيل. افتح الرابط من متصفح الهاتف.': 'Could not start the download. Open the link from your phone\'s browser.',
 };

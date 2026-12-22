@@ -292,6 +292,12 @@ const dash = mountDashboard(document.getElementById('dashboard'), {
   getData: () => dashData,
   getUpdate: () => (pendingUpdate && pendingUpdate.version !== getSettings().dismissedUpdate ? pendingUpdate : null),
   dismissUpdate: (v) => setSetting('dismissedUpdate', v || ''),
+  // inside the app the download goes through Android's download manager; the web build just opens the link
+  downloadUpdate: async (url) => {
+    if (!isNative()) { window.open(url, '_blank', 'noopener'); return; }
+    const { registerPlugin } = await import('@capacitor/core');
+    await registerPlugin('AppUpdate').download({ url });
+  },
   // the user tapped their location: find them again, name the place, and recompute everything for it
   locate: async () => {
     setSetting('locationMode', 'gps');

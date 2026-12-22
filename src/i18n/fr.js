@@ -221,4 +221,6 @@ export default {
   'جارٍ تشغيل المعاينة…': 'Lancement de l\'aperçu…',
   'تعذر عرض المعاينة: {e}': 'Impossible d\'afficher l\'aperçu : {e}',
   'فحص حساب الأوقات': 'Vérifier le calcul des horaires',
+  'بدأ التنزيل. عند انتهائه اضغط الإشعار في أعلى الهاتف ثم «تثبيت».': 'Téléchargement lancé. Une fois terminé, touchez la notification en haut du téléphone puis « Installer ».',
+  'تعذر بدء التنزيل. افتح الرابط من متصفح الهاتف.': 'Impossible de lancer le téléchargement. Ouvrez le lien depuis le navigateur du téléphone.',
 };

@@ -73,6 +73,15 @@ export function mountDashboard(root, deps) {
   root.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-open]');
     if (tile) { deps.open(tile.dataset.open); return; }
+    const go = e.target.closest('.update-go');
+    if (go && deps.downloadUpdate) {
+      e.preventDefault();
+      const label = root.querySelector('.update span');
+      Promise.resolve(deps.downloadUpdate(go.getAttribute('href')))
+        .then(() => { if (label) label.textContent = tr('بدأ التنزيل. عند انتهائه اضغط الإشعار في أعلى الهاتف ثم «تثبيت».'); })
+        .catch(() => { if (label) label.textContent = tr('تعذر بدء التنزيل. افتح الرابط من متصفح الهاتف.'); });
+      return;
+    }
     if (e.target.closest('[data-act=update-later]')) {
       deps.dismissUpdate?.(deps.getUpdate?.()?.version);
       root.querySelector('.update')?.remove();
