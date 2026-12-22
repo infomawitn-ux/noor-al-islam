@@ -96,7 +96,7 @@ describe('fallback failure', () => {
     const p = fetchDay(46.14, 11.11, new Date(2026, 11, 22), { method: 'auto' });
     await vi.advanceTimersByTimeAsync(5000);
     expect((await p).times.Fajr).toBe('06:42');
-    const entry = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.includes('day3'))));
+    const entry = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.includes('day4'))));
     expect(entry.exp - Date.now()).toBeLessThan(10 * 60 * 1000);
     fail = false;
     await vi.advanceTimersByTimeAsync(6 * 60 * 1000);

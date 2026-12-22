@@ -22,7 +22,7 @@ async function fetchRaw(lat, lon, date, opts) {
   const school = opts.school ? 1 : 0;
   const adj = Number(opts.hijriAdjust) || 0;
   const angles = opts.customAngles ? `${Number(opts.fajrAngle) || 18},${Number(opts.ishaAngle) || 17}` : '';
-  const key = `day3:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}:${angles}`;
+  const key = `day4:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}:${angles}`;
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
