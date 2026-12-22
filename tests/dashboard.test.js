@@ -35,7 +35,7 @@ describe('dashboard', () => {
   it('shows dates, place and the next prayer', () => {
     const { root, d } = mk();
     expect(root.querySelector('#d-date').textContent).toContain('1448');
-    expect(root.querySelector('#d-loc').textContent).toBe('الرباط');
+    expect(root.querySelector('#d-loc').textContent).toBe('📍 الرباط');
     expect(root.querySelector('#d-next').textContent).toMatch(/\d\d:\d\d/);
     d.stop();
   });

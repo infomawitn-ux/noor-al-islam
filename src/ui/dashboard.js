@@ -27,6 +27,7 @@ export const TILES = [
 // deps: { open(tab), getData() -> { today, tomorrow, location } | null, getUpdate() -> { version, url } | null, dismissUpdate(version) }
 export function mountDashboard(root, deps) {
   let timer = null;
+  let locMsg = '';
 
   function renderTiles() {
     return TILES.map(([id, ar]) => `<button class="tile" data-open="${id}"><span class="tile-ic">${ICONS[id]}</span><span class="tile-name">${esc(tr(ar))}</span></button>`).join('');
@@ -41,7 +42,7 @@ export function mountDashboard(root, deps) {
         <div class="hero-clock" dir="ltr"><span id="d-time"></span><small id="d-sec"></small></div>
         <div class="hero-date" id="d-date"></div>
         <div class="hero-next" id="d-next"></div>
-        <div class="hero-loc" id="d-loc"></div>
+        <button class="hero-loc" id="d-loc" data-act="locate" aria-label="${esc(tr('تحديد موقعي'))}"></button>
       </div>
       <nav class="cals" aria-label="${esc(tr('التقويم'))}">${CALENDARS.map(([id, ar]) => `<button class="cal-tile" data-open="${id}"><span class="tile-ic">${ICONS[id]}</span><span class="tile-name">${esc(tr(ar))}</span></button>`).join('')}</nav>
       <nav class="tiles" aria-label="${esc(tr('الميزات'))}">${renderTiles()}</nav>
@@ -60,7 +61,7 @@ export function mountDashboard(root, deps) {
     const data = deps.getData?.();
     const mode = getSettings().dateMode;
     el('d-date').innerHTML = [mode === 'hijri' ? '' : formatGregorian(now), mode === 'greg' || !data ? '' : formatHijri(data.today.hijri)].filter(Boolean).map((x) => `<div>${esc(x)}</div>`).join('');
-    el('d-loc').textContent = data?.location?.label ? data.location.label.split(',')[0] : '';
+    el('d-loc').textContent = locMsg || (data?.location?.label ? '📍 ' + data.location.label.split(',')[0] : '📍 ' + tr('تحديد موقعي'));
     const next = data ? nextPrayer(data.today.times, data.tomorrow?.times, now, data.today.tz || null) : null;
     if (next) {
       const s = Math.max(0, Math.floor((next.at - now) / 1000));
@@ -75,6 +76,13 @@ export function mountDashboard(root, deps) {
     if (e.target.closest('[data-act=update-later]')) {
       deps.dismissUpdate?.(deps.getUpdate?.()?.version);
       root.querySelector('.update')?.remove();
+      return;
+    }
+    if (e.target.closest('[data-act=locate]')) {
+      if (locMsg || !deps.locate) return;
+      locMsg = tr('جارٍ تحديد موقعك…'); tick();
+      deps.locate().then((name) => { locMsg = ''; if (name) { locMsg = '📍 ' + name; setTimeout(() => { locMsg = ''; tick(); }, 4000); } tick(); })
+        .catch(() => { locMsg = tr('تعذر تحديد موقعك. فعّل الموقع وامنح التطبيق الإذن.'); tick(); setTimeout(() => { locMsg = ''; tick(); }, 5000); });
       return;
     }
     if (e.target.closest('[data-act=live]')) {

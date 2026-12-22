@@ -1,6 +1,6 @@
 import './styles.css';
 import { renderHome, startCountdown } from './ui/home.js';
-import { getLocation, saveLocation, searchCity, LocationUnavailable } from './lib/location.js';
+import { getLocation, saveLocation, searchCity, placeName, rememberPlace, LocationUnavailable } from './lib/location.js';
 import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
@@ -271,6 +271,15 @@ const dash = mountDashboard(document.getElementById('dashboard'), {
   getData: () => dashData,
   getUpdate: () => (pendingUpdate && pendingUpdate.version !== getSettings().dismissedUpdate ? pendingUpdate : null),
   dismissUpdate: (v) => setSetting('dismissedUpdate', v || ''),
+  // the user tapped their location: find them again, name the place, and recompute everything for it
+  locate: async () => {
+    setSetting('locationMode', 'gps');
+    const loc = await getLocation(true);
+    const name = await placeName(loc.lat, loc.lon);
+    if (name) { rememberPlace(loc, name); loc.label = name; saveLocation(loc); }
+    await load(loc, true);
+    return loc.label;
+  },
 });
 async function lookForUpdate() {
   if (!getSettings().updateCheck) { pendingUpdate = null; dash.render(); return; }

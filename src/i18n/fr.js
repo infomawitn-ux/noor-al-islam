@@ -216,4 +216,5 @@ export default {
   'يوجد إصدار جديد {v}. ستجد زر «تحديث» أعلى الشاشة الرئيسية.': 'Une nouvelle version {v} est disponible. Le bouton « Mettre à jour » est en haut de l\'écran d\'accueil.',
   'أنت تستخدم أحدث إصدار.': 'Vous utilisez la dernière version.',
   'تعذر التحقق. تأكد من الاتصال بالإنترنت.': 'Vérification impossible. Vérifiez votre connexion.',
+  'تحديد موقعي': 'Trouver ma position',
 };

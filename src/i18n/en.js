@@ -233,4 +233,5 @@ export default {
   'يوجد إصدار جديد {v}. ستجد زر «تحديث» أعلى الشاشة الرئيسية.': 'A new version {v} is available. You will find the "Update" button at the top of the home screen.',
   'أنت تستخدم أحدث إصدار.': 'You are on the latest version.',
   'تعذر التحقق. تأكد من الاتصال بالإنترنت.': 'Could not check. Make sure you are online.',
+  'تحديد موقعي': 'Find my location',
 };
