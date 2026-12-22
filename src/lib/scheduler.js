@@ -44,17 +44,24 @@ const CHANNELS = {
 // A reminder before the prayer never plays the full adhan.
 const channelFor = (it) => (it.pre && it.mode === 'adhan' ? CHANNELS.soft : CHANNELS[it.mode] || CHANNELS.adhan);
 
+// How many days ahead alarms are set. The phone fires them even if the app is never opened again.
+export const SCHEDULE_DAYS = 14;
+// Fewer fetched days than this must never replace a longer schedule that is already set.
+export const MIN_DAYS_TO_REPLACE = 3;
+
 export async function scheduleAdhan(lat, lon, now = appNow()) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
   if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
   const days = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < SCHEDULE_DAYS; i++) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
     try { const r = await fetchDay(lat, lon, date); days.push({ date, times: r.times, tz: r.tz }); } catch { break; }
   }
   const st = getSettings();
   const items = buildSchedule(days, now, st.adhan, { alerts: st.alert, pre: st.preMinutes });
   const pending = await LocalNotifications.getPending();
+  // Offline (or the service failing) must not shrink a good schedule down to one day or none.
+  if (days.length < MIN_DAYS_TO_REPLACE && pending.notifications.length) return 0;
   if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
   if (!items.length) return 0;
   for (const id of OLD_CHANNELS) await LocalNotifications.deleteChannel({ id }).catch(() => {});

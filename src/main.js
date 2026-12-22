@@ -103,7 +103,8 @@ async function nativeNotif() {
       const { display } = await LocalNotifications.checkPermissions();
       let exact = 'granted';
       try { exact = (await LocalNotifications.checkExactNotificationSetting()).exact_alarm; } catch { /* old Android */ }
-      return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')}`;
+      const { notifications } = await LocalNotifications.getPending().catch(() => ({ notifications: [] }));
+      return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')} · ${t('تنبيهات مجدولة: {n}', { n: notifications.length })}`;
     },
     request: () => ensureAdhanPermissions(LocalNotifications),
     async test() {

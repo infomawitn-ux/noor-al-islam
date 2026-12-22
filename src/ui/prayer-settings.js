@@ -29,6 +29,7 @@ export function mountPrayerSettings(root, deps) {
         ${ADHAN_PRAYERS.map((p) => `<label class="adj"><span>${prayerName(p)}</span><select data-alert="${p}">${opts([['adhan', tr('أذان كامل')], ['soft', tr('صوت قصير')], ['vibrate', tr('اهتزاز فقط')], ['off', tr('إيقاف')]], alertFor(s, p))}</select></label>`).join('')}
         <label>${tr('تنبيه قبل الصلاة')} <select data-set="preMinutes">${opts([[0, tr('بدون')], [5, tr('{n} دقيقة', { n: 5 })], [10, tr('{n} دقيقة', { n: 10 })], [15, tr('{n} دقيقة', { n: 15 })], [30, tr('{n} دقيقة', { n: 30 })]], s.preMinutes)}</select></label>
         ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بعد 5 ثوانٍ')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
+        ${notif ? `<p class="hint"><small>${tr('إن لم يرنّ الأذان في وقته: افتح إعدادات الهاتف ← البطارية ← حدود استخدام الخلفية، وأخرج التطبيق من «التطبيقات النائمة» واجعله «غير مقيّد». التنبيهات تُجدول لأسبوعين قادمين، فافتح التطبيق مرة كل أسبوع على الأقل.')}</small></p>` : ''}
         <div class="status" id="adhan-status" role="status"></div>
       </div>
       <div class="card"><h2>${tr('العدّ التنازلي والتاريخ')}</h2>

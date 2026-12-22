@@ -143,4 +143,7 @@ export default {
   'التقويم الميلادي': 'Calendrier grégorien', 'التقويم الهجري': 'Calendrier hégirien', 'التقويم': 'Calendrier', 'السنة السابقة': 'Année précédente', 'الشهر السابق': 'Mois précédent',
   'الشهر التالي': 'Mois suivant', 'السنة التالية': 'Année suivante', 'اليوم': 'Aujourd\'hui', 'عرض السنة كاملة': 'Afficher toute l\'année', 'عرض الشهر': 'Afficher le mois', 'بداية الأسبوع': 'Début de la semaine',
   'السبت': 'Samedi', 'الأحد': 'Dimanche', 'الاثنين': 'Lundi', 'فتح البث في يوتيوب': 'Ouvrir le direct dans YouTube',
+  // Fiabilité de l'adhan
+  'تنبيهات مجدولة: {n}': 'Alertes programmées : {n}',
+  'إن لم يرنّ الأذان في وقته: افتح إعدادات الهاتف ← البطارية ← حدود استخدام الخلفية، وأخرج التطبيق من «التطبيقات النائمة» واجعله «غير مقيّد». التنبيهات تُجدول لأسبوعين قادمين، فافتح التطبيق مرة كل أسبوع على الأقل.': 'Si l\'adhan ne sonne pas à l\'heure : Réglages du téléphone > Batterie > Limites d\'utilisation en arrière-plan, retirez l\'appli des « applis en veille » et choisissez « Sans restriction ». Les alertes sont programmées deux semaines à l\'avance : ouvrez l\'appli au moins une fois par semaine.',
 };

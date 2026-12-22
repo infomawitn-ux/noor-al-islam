@@ -160,4 +160,7 @@ export default {
   'التقويم الميلادي': 'Gregorian calendar', 'التقويم الهجري': 'Hijri calendar', 'التقويم': 'Calendar', 'السنة السابقة': 'Previous year', 'الشهر السابق': 'Previous month',
   'الشهر التالي': 'Next month', 'السنة التالية': 'Next year', 'اليوم': 'Today', 'عرض السنة كاملة': 'Show the whole year', 'عرض الشهر': 'Show the month', 'بداية الأسبوع': 'Week starts on',
   'السبت': 'Saturday', 'الأحد': 'Sunday', 'الاثنين': 'Monday', 'فتح البث في يوتيوب': 'Open the stream in YouTube',
+  // Adhan reliability
+  'تنبيهات مجدولة: {n}': 'Scheduled alerts: {n}',
+  'إن لم يرنّ الأذان في وقته: افتح إعدادات الهاتف ← البطارية ← حدود استخدام الخلفية، وأخرج التطبيق من «التطبيقات النائمة» واجعله «غير مقيّد». التنبيهات تُجدول لأسبوعين قادمين، فافتح التطبيق مرة كل أسبوع على الأقل.': 'If the adhan does not ring on time: open the phone Settings > Battery > Background usage limits, take the app out of "Sleeping apps" and set it to "Unrestricted". Alerts are scheduled two weeks ahead, so open the app at least once a week.',
 };
