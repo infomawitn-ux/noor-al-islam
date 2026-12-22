@@ -220,4 +220,5 @@ export default {
   'تعذر تشغيل الصوت: {e}': 'Impossible de jouer le son : {e}',
   'جارٍ تشغيل المعاينة…': 'Lancement de l\'aperçu…',
   'تعذر عرض المعاينة: {e}': 'Impossible d\'afficher l\'aperçu : {e}',
+  'فحص حساب الأوقات': 'Vérifier le calcul des horaires',
 };

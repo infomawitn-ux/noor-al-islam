@@ -172,11 +172,32 @@ mounters.settings = async (el) => {
   });
 };
 
+// What the phone really computes, in one block the user can screenshot.
+async function diagnose() {
+  const s = getSettings();
+  const loc = currentLoc || cacheGetStale('lastLocation');
+  const lines = [`app ${appVersion()}`, `location ${loc ? loc.lat.toFixed(3) + ',' + loc.lon.toFixed(3) + ' ' + (loc.label || '') : 'none'}`,
+    `method=${JSON.stringify(s.method)} school=${s.school} highLat=${s.highLat} customAngles=${s.customAngles}`,
+    `offsets=${JSON.stringify(s.offsets)} fixed=${JSON.stringify(s.fixedTimes)}`, `clockOffsetSec=${s.clockOffsetSec || 0}`, `phone now ${new Date().toString().slice(0, 33)}`];
+  if (loc) {
+    try {
+      const d = appNow(); const p = (n) => String(n).padStart(2, '0');
+      const day = await fetchDay(loc.lat, loc.lon, d);
+      lines.push(`app Fajr=${day.times.Fajr} Isha=${day.times.Isha} tz=${day.tz} method=${day.method}`);
+      const m = s.method !== 'auto' && !s.customAngles ? `&method=${s.method}` : '';
+      const r = await fetch(`https://api.aladhan.com/v1/timings/${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}?latitude=${loc.lat}&longitude=${loc.lon}${m}`);
+      const j = (await r.json()).data;
+      lines.push(`direct Fajr=${j.timings.Fajr} Isha=${j.timings.Isha} method=${j.meta.method.id} ${j.meta.method.name} tz=${j.meta.timezone}`);
+    } catch (e) { lines.push('error ' + (e?.message || e)); }
+  }
+  return lines.join('\n');
+}
+
 mounters['prayer-settings'] = async (el) => {
   const { mountPrayerSettings } = await import('./ui/prayer-settings.js');
   const notif = await nativeNotif();
   mountPrayerSettings(el, {
-    getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange: onSettingChange, notif,
+    getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange: onSettingChange, notif, diagnose,
     onBack: () => showTab('home', app.querySelector('.tabs button[data-tab="home"]')),
   });
 };

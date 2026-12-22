@@ -76,6 +76,8 @@ export function mountPrayerSettings(root, deps) {
       <div class="card"><h2>${tr('الجدولة')}</h2>
         <label>${tr('جدولة التنبيهات مسبقاً لمدة')} <select data-set="scheduleDays">${opts([7, 14, 21].map((n) => [n, tr('{n} يوماً', { n })]), s.scheduleDays)}</select></label>
         <small>${tr('كلما زادت المدة قلّت الحاجة لفتح التطبيق، لكن يزيد عدد التنبيهات المحفوظة في الهاتف.')}</small>
+        <button data-act="diagnose">${tr('فحص حساب الأوقات')}</button>
+        <pre id="diag" class="diag" dir="ltr"></pre>
         <button data-act="reset-prayer">${tr('إعادة ضبط كل إعدادات الصلاة')}</button>
       </div>
       <div class="card"><h2>${tr('عرض الأوقات')}</h2>
@@ -138,6 +140,10 @@ export function mountPrayerSettings(root, deps) {
       setSetting('fixedTimes', {}); setSetting('jumuahTime', '');
       render();
       onChange('fixedTimes');
+    } else if (act === 'diagnose') {
+      const out = root.querySelector('#diag');
+      out.textContent = '...';
+      try { out.textContent = await (deps.diagnose ? deps.diagnose() : 'not available'); } catch (err) { out.textContent = 'error: ' + (err?.message || err); }
     } else if (act === 'reset-prayer') {
       resetPrayerSettings();
       render();

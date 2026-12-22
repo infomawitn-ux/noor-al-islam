@@ -151,3 +151,17 @@ describe('prayer settings screen: new sections', () => {
     expect(onChange).toHaveBeenCalledWith('resetPrayer');
   });
 });
+
+describe('calculation check button', () => {
+  it('prints what the phone computes, and reports errors instead of staying blank', async () => {
+    const { mountPrayerSettings } = await import('../src/ui/prayer-settings.js');
+    const { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings } = await import('../src/lib/settings.js');
+    for (const [diagnose, want] of [[async () => 'app Fajr=06:06', 'Fajr=06:06'], [async () => { throw new Error('offline'); }, 'offline']]) {
+      document.body.innerHTML = '';
+      const root = document.createElement('div'); document.body.appendChild(root);
+      mountPrayerSettings(root, { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange() {}, onBack() {}, notif: null, diagnose });
+      root.querySelector('[data-act=diagnose]').click();
+      await vi.waitFor(() => expect(root.querySelector('#diag').textContent).toContain(want));
+    }
+  });
+});

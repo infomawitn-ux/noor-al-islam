@@ -237,4 +237,5 @@ export default {
   'تعذر تشغيل الصوت: {e}': 'Could not play the sound: {e}',
   'جارٍ تشغيل المعاينة…': 'Starting the preview…',
   'تعذر عرض المعاينة: {e}': 'Could not show the preview: {e}',
+  'فحص حساب الأوقات': 'Check prayer-time calculation',
 };
