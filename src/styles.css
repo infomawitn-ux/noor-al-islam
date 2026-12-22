@@ -86,6 +86,7 @@ main { padding-bottom: 24px; }
 .pr-alert { border-top:1px solid #ffffff22; padding:8px 0; display:grid; gap:6px; }
 .pr-alert > b { color:var(--accent); }
 .card .pr-alert label { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.method { display:block; opacity:.7; margin-top:8px; direction:ltr; text-align:center; }
 .credits summary { cursor:pointer; color:var(--accent); margin:6px 0; }
 .credits ul { padding-inline-start:18px; }
 #adhan-overlay { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(circle at 50% 30%,#1f60b0,#0a2a52 70%); text-align:center; }

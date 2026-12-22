@@ -35,17 +35,25 @@ async function fetchRaw(lat, lon, date, opts) {
     let { data } = await res.json();
     // 'auto' lets Aladhan choose; outside France it picks the French UOIF method (12 degrees), which puts Fajr/Isha
     // about 35 minutes off elsewhere in Europe. Use the Muslim World League (18 / 17 degrees) there instead.
+    let fallbackFailed = false;
     if (!angles && method === 'auto' && data.meta?.method?.id === 12 && data.meta?.timezone && data.meta.timezone !== 'Europe/Paris') {
-      const r2 = await fetch(url + '&method=3');
-      if (r2.ok) data = (await r2.json()).data;
+      fallbackFailed = true;
+      for (let i = 0; i < 3 && fallbackFailed; i++) {
+        try {
+          const r2 = await fetch(url + '&method=3');
+          if (r2.ok) { data = (await r2.json()).data; fallbackFailed = false; }
+        } catch { /* try again */ }
+        if (fallbackFailed) await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+      }
     }
     const times = {};
     for (const p of PRAYER_ORDER) times[p] = clean(data.timings[p]);
     const h = data.date.hijri;
     let hijri = { day: Number(h.day), monthAr: h.month.ar, monthEn: h.month.en, year: Number(h.year) };
     if (adj) hijri = await hijriShifted(date, adj).catch(() => hijri);
-    const out = { times, hijri, tz: data.meta?.timezone || null };
-    cacheSet(key, out, 7 * DAY_MS);
+    const out = { times, hijri, tz: data.meta?.timezone || null, method: data.meta?.method?.name || '' };
+    // a result that missed the correction is kept only briefly so the next load tries again
+    cacheSet(key, out, fallbackFailed ? 5 * 60 * 1000 : 7 * DAY_MS);
     return out;
   } catch (e) {
     const stale = cacheGetStale(key);

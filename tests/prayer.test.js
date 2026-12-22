@@ -84,3 +84,26 @@ describe('automatic calculation method outside France', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('fallback failure', () => {
+  beforeEach(() => { localStorage.clear(); });
+  it('if the Muslim World League request keeps failing, the French answer is shown but not kept for a week; the method name is reported', async () => {
+    const mk = (id, tz, fajr) => ({ ok: true, json: async () => ({ data: { timings: { Fajr: fajr, Sunrise: '07:55', Dhuhr: '12:14', Asr: '14:20', Maghrib: '16:40', Isha: '18:16' }, date: { hijri: { day: '1', month: { ar: 'رجب', en: 'Rajab' }, year: '1448' } }, meta: { method: { id, name: 'M' + id }, timezone: tz } } }) });
+    let fail = true;
+    const f = vi.fn(async (u) => (u.includes('method=3') ? (fail ? { ok: false } : mk(3, 'Europe/Rome', '06:06')) : mk(12, 'Europe/Rome', '06:42')));
+    vi.stubGlobal('fetch', f);
+    vi.useFakeTimers();
+    const p = fetchDay(46.14, 11.11, new Date(2026, 11, 22), { method: 'auto' });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect((await p).times.Fajr).toBe('06:42');
+    const entry = JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.includes('day3'))));
+    expect(entry.exp - Date.now()).toBeLessThan(10 * 60 * 1000);
+    fail = false;
+    await vi.advanceTimersByTimeAsync(6 * 60 * 1000);
+    const again = fetchDay(46.14, 11.11, new Date(2026, 11, 22), { method: 'auto' });
+    await vi.advanceTimersByTimeAsync(5000);
+    const r = await again;
+    expect(r.times.Fajr).toBe('06:06'); expect(r.method).toBe('M3');
+    vi.useRealTimers(); vi.unstubAllGlobals();
+  });
+});
