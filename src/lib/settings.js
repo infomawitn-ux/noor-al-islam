@@ -54,6 +54,7 @@ export const DEFAULTS = {
   qiyamAlert: false,
   quiet: { on: false, from: '23:00', to: '03:30', keepFajr: true },
   scheduleDays: 14,
+  adhanScreen: false,
   showSunrise: true,
   ayahRepeat: 1,
   playSpeed: 1,
@@ -150,7 +151,7 @@ export function setQuiet(patch) {
   return setSetting('quiet', { ...getSettings().quiet, ...patch });
 }
 
-export const PRAYER_SETTING_KEYS = ['method', 'school', 'highLat', 'hijriAdjust', 'offsets', 'alert', 'adhan', 'preMinutes', 'customAngles', 'fajrAngle', 'ishaAngle', 'fixedTimes', 'jumuahTime', 'preBy', 'iqamaBy', 'suhoorAlert', 'qiyamAlert', 'quiet', 'scheduleDays', 'imsakMinutes', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'timeFormat'];
+export const PRAYER_SETTING_KEYS = ['method', 'school', 'highLat', 'hijriAdjust', 'offsets', 'alert', 'adhan', 'preMinutes', 'customAngles', 'fajrAngle', 'ishaAngle', 'fixedTimes', 'jumuahTime', 'preBy', 'iqamaBy', 'suhoorAlert', 'qiyamAlert', 'quiet', 'scheduleDays', 'adhanScreen', 'imsakMinutes', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'timeFormat'];
 
 export function resetPrayerSettings() {
   const s = read();

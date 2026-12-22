@@ -42,7 +42,7 @@ export function buildSchedule(days, now, enabled = null, opts = {}) {
       const quiet = inQuiet(when, opts.quiet) && !(opts.quiet.keepFajr && name === 'Fajr');
       if (quiet) mode = 'vibrate';
       const id = ymd * 10 + PRAYER_ORDER.indexOf(name);
-      out.push({ id, name, at: when, mode, pre: false });
+      out.push({ id, name, at: when, mode, pre: false, screen: !!opts.screen && mode === 'adhan' && name !== 'Sunrise' });
       const preMin = preBy[name] === undefined || preBy[name] === '' ? pre : Number(preBy[name]) || 0;
       if (preMin > 0) {
         const preAt = new Date(when.getTime() - preMin * 60000);
@@ -111,7 +111,7 @@ export async function scheduleAdhan(lat, lon, now = appNow()) {
   }
   const items = buildSchedule(days, now, st.adhan, {
     alerts: st.alert, pre: st.preMinutes, preBy: st.preBy, iqamaBy: st.iqamaBy, quiet: st.quiet,
-    suhoor: st.suhoorAlert, qiyam: st.qiyamAlert, imsak: st.imsakMinutes,
+    suhoor: st.suhoorAlert, qiyam: st.qiyamAlert, imsak: st.imsakMinutes, screen: st.adhanScreen,
   }).sort((x, y) => x.at - y.at).slice(0, MAX_ALARMS);
   const pending = await LocalNotifications.getPending();
   // Offline (or the service failing) must not shrink a good schedule down to one day or none.
@@ -126,6 +126,7 @@ export async function scheduleAdhan(lat, lon, now = appNow()) {
     notifications: items.map((it) => ({
       id: it.id,
       ...textFor(it),
+      ...(it.screen ? { extra: { fullScreen: true, prayer: it.name } } : {}),
       channelId: channelFor(it).id,
       // the phone fires by its own clock, which is the app's clock minus the correction
       schedule: { at: new Date(it.at.getTime() - clockOffsetMs()), allowWhileIdle: true },

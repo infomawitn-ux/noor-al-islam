@@ -97,6 +97,8 @@ function remount(tab) {
 async function nativeNotif() {
   if (!isNative()) return null;
   const { LocalNotifications } = await import('@capacitor/local-notifications');
+  const { registerPlugin } = await import('@capacitor/core');
+  const AdhanScreen = registerPlugin('AdhanScreen');
   const { ensureAdhanPermissions } = await import('./lib/permissions.js');
   return {
     async check() {
@@ -107,12 +109,16 @@ async function nativeNotif() {
       return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')} · ${t('تنبيهات مجدولة: {n}', { n: notifications.length })}`;
     },
     request: () => ensureAdhanPermissions(LocalNotifications),
+    screen: {
+      status: async () => (await AdhanScreen.status().catch(() => ({ allowed: true }))).allowed,
+      open: () => AdhanScreen.openSettings().catch(() => {}),
+    },
     async test() {
       if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
       const { ADHAN_CHANNEL } = await import('./lib/scheduler.js');
       for (const id of ['adhan', 'adhan-v2']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
       await LocalNotifications.createChannel({ ...ADHAN_CHANNEL, name: t(ADHAN_CHANNEL.name), visibility: 1, vibration: true }).catch(() => {});
-      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true } }] });
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'Fajr' } } : {}) }] });
       return true;
     },
   };
@@ -292,6 +298,22 @@ let timer;
 applyDisplay();
 
 function isNative() { return window.Capacitor?.isNativePlatform?.(); }
+
+// The prayer screen: opens when an adhan alert is tapped or arrives while the app is on screen,
+// and when the phone launched the app from the lock screen for it.
+async function wireAdhanScreen() {
+  if (!isNative()) return;
+  const { LocalNotifications } = await import('@capacitor/local-notifications');
+  const { showAdhanScreen } = await import('./ui/adhan-screen.js');
+  const open = (n) => {
+    const prayer = n?.extra?.prayer;
+    if (!prayer || !n.extra.fullScreen) return;
+    showAdhanScreen(prayer, { onClose: () => LocalNotifications.removeAllDeliveredNotifications().catch(() => {}) });
+  };
+  LocalNotifications.addListener('localNotificationActionPerformed', (e) => open(e.notification));
+  LocalNotifications.addListener('localNotificationReceived', open);
+}
+wireAdhanScreen();
 
 async function load(loc, force = false) {
   const now = appNow();

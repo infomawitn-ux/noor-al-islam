@@ -1,0 +1,28 @@
+import { prayerName } from '../config.js';
+import { t as tr } from '../lib/i18n.js';
+import { appNow } from '../lib/clock.js';
+import { formatTime } from '../lib/settings.js';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+
+// Full-screen "it is time for prayer" page. `onClose` should stop the adhan sound.
+export function showAdhanScreen(prayer, { onClose } = {}) {
+  document.getElementById('adhan-overlay')?.remove();
+  const el = document.createElement('div');
+  el.id = 'adhan-overlay';
+  el.setAttribute('role', 'alertdialog');
+  const clock = () => { const n = appNow(); return formatTime(`${pad(n.getHours())}:${pad(n.getMinutes())}`); };
+  el.innerHTML = `
+    <div class="adhan-box">
+      <div class="adhan-now">${esc(tr('حان وقت صلاة {p}', { p: prayerName(prayer) }))}</div>
+      <div class="adhan-time" id="adhan-clock">${esc(clock())}</div>
+      <div class="adhan-call">${esc(tr('حيّ على الصلاة'))}</div>
+      <button class="adhan-stop" data-act="adhan-stop">${esc(tr('إيقاف الأذان وإغلاق'))}</button>
+    </div>`;
+  document.body.appendChild(el);
+  const tick = setInterval(() => { const c = el.querySelector('#adhan-clock'); if (c) c.textContent = clock(); }, 15000);
+  const close = () => { clearInterval(tick); el.remove(); onClose?.(); };
+  el.querySelector('[data-act=adhan-stop]').addEventListener('click', close);
+  return { close, el };
+}

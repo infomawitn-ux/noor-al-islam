@@ -47,6 +47,9 @@ export function mountPrayerSettings(root, deps) {
           <label>${tr('التنبيه')} <select data-alert="Sunrise">${opts([['soft', tr('صوت قصير')], ['vibrate', tr('اهتزاز فقط')], ['off', tr('إيقاف')]], s.alert.Sunrise === 'adhan' ? 'soft' : s.alert.Sunrise)}</select></label>
         </div>
         <label>${tr('تذكير قبل الصلاة (الافتراضي لكل الصلوات)')} <select data-set="preMinutes">${opts([[0, tr('بدون')], [5, tr('{n} دقيقة', { n: 5 })], [10, tr('{n} دقيقة', { n: 10 })], [15, tr('{n} دقيقة', { n: 15 })], [30, tr('{n} دقيقة', { n: 30 })]], s.preMinutes)}</select></label>
+        <label class="chk"><input type="checkbox" data-bool="adhanScreen"${s.adhanScreen ? ' checked' : ''} /> ${tr('عرض الأذان بملء الشاشة وفتح التطبيق')}</label>
+        <small>${tr('عند وقت الأذان تضيء الشاشة وتظهر صفحة الصلاة فوق شاشة القفل. يلزم السماح للتطبيق بذلك.')}</small>
+        ${notif?.screen ? `<button data-act="screen-perm">${tr('السماح بالعرض بملء الشاشة')}</button>` : ''}
         ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بعد 5 ثوانٍ')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
         ${notif ? `<p class="hint"><small>${tr('إن لم يرنّ الأذان في وقته: افتح إعدادات الهاتف ← البطارية ← حدود استخدام الخلفية، وأخرج التطبيق من «التطبيقات النائمة» واجعله «غير مقيّد». التنبيهات تُجدول لأسبوعين قادمين، فافتح التطبيق مرة كل أسبوع على الأقل.')}</small></p>` : ''}
         <div class="status" id="adhan-status" role="status"></div>
@@ -136,6 +139,10 @@ export function mountPrayerSettings(root, deps) {
       resetPrayerSettings();
       render();
       onChange('resetPrayer');
+    } else if (act === 'screen-perm') {
+      const ok = await notif.screen.status();
+      if (ok) say(tr('العرض بملء الشاشة مسموح. اقفل الشاشة ثم اضغط «تجربة الأذان» لترى النتيجة.'));
+      else { say(tr('افتح الصفحة التالية وفعّل «إظهار بملء الشاشة» للتطبيق، ثم ارجع.')); notif.screen.open(); }
     } else if (act === 'perm') {
       say(await notif.check());
       if (await notif.request()) say(tr('الأذونات ممنوحة. سيعمل الأذان في وقته.'));

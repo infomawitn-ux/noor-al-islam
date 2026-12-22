@@ -1,13 +1,14 @@
 {
   "name": "noor-al-islam",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:data": "node scripts/build-quran.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "node scripts/patch-local-notifications.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^9.2.0",

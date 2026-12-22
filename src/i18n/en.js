@@ -211,4 +211,11 @@ export default {
   'الخط': 'Font',
   'المكتبات': 'Libraries',
   'نشكر كل هؤلاء على إتاحة بياناتهم مجاناً. حقوق كل مصدر محفوظة لأصحابه.': 'We thank all of them for sharing their data freely. Rights to each source belong to its owners.',
+  // Full-screen adhan
+  'عرض الأذان بملء الشاشة وفتح التطبيق': 'Show the adhan full-screen and open the app',
+  'عند وقت الأذان تضيء الشاشة وتظهر صفحة الصلاة فوق شاشة القفل. يلزم السماح للتطبيق بذلك.': 'At prayer time the screen lights up and the prayer page appears over the lock screen. The app must be allowed to do this.',
+  'السماح بالعرض بملء الشاشة': 'Allow full-screen display',
+  'العرض بملء الشاشة مسموح. اقفل الشاشة ثم اضغط «تجربة الأذان» لترى النتيجة.': 'Full-screen display is allowed. Lock the screen, then press "Test the adhan" to see the result.',
+  'افتح الصفحة التالية وفعّل «إظهار بملء الشاشة» للتطبيق، ثم ارجع.': 'Open the next page, allow "full-screen notifications" for the app, then come back.',
+  'إيقاف الأذان وإغلاق': 'Stop the adhan and close',
 };

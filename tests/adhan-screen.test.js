@@ -1,0 +1,69 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { showAdhanScreen } from '../src/ui/adhan-screen.js';
+import { buildSchedule } from '../src/lib/scheduler.js';
+import { mountPrayerSettings } from '../src/ui/prayer-settings.js';
+import { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings } from '../src/lib/settings.js';
+import { readFileSync } from 'node:fs';
+
+const times = { Fajr: '05:30', Sunrise: '07:00', Dhuhr: '12:30', Asr: '15:30', Maghrib: '18:00', Isha: '19:30' };
+const days = [{ date: new Date(2026, 11, 20), times }];
+const early = new Date(2026, 11, 20, 0, 1);
+
+describe('full-screen adhan', () => {
+  beforeEach(() => { localStorage.clear(); document.body.innerHTML = ''; });
+
+  it('only full adhan alerts ask for the full screen, never reminders, sunrise or quiet-hours vibration', () => {
+    const on = buildSchedule(days, early, null, { screen: true, pre: 10, iqamaBy: { Fajr: 10 }, alerts: { Fajr: 'adhan', Dhuhr: 'soft', Asr: 'vibrate', Maghrib: 'adhan', Isha: 'adhan', Sunrise: 'soft' }, quiet: { on: true, from: '19:00', to: '20:00', keepFajr: false } });
+    const adhan = on.filter((x) => !x.pre && !x.iqama);
+    expect(adhan.filter((x) => x.screen).map((x) => x.name)).toEqual(['Fajr', 'Maghrib']);
+    expect(on.filter((x) => x.pre || x.iqama).some((x) => x.screen)).toBe(false);
+    expect(buildSchedule(days, early, null, {}).some((x) => x.screen)).toBe(false);
+  });
+
+  it('the overlay names the prayer, has a stop button that calls back, and replaces an older overlay', () => {
+    const onClose = vi.fn();
+    showAdhanScreen('Maghrib', { onClose });
+    showAdhanScreen('Fajr', { onClose });
+    expect(document.querySelectorAll('#adhan-overlay')).toHaveLength(1);
+    expect(document.getElementById('adhan-overlay').textContent).toMatch(/Fajr|الفجر/);
+    document.querySelector('[data-act=adhan-stop]').click();
+    expect(document.getElementById('adhan-overlay')).toBeNull();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('settings: the option is off by default, saved when ticked, and the permission button shows only in the app', () => {
+    const mount = (notif) => { const root = document.createElement('div'); document.body.appendChild(root); const onChange = vi.fn(); mountPrayerSettings(root, { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange, onBack() {}, notif }); return { root, onChange }; };
+    expect(getSettings().adhanScreen).toBe(false);
+    const web = mount(null);
+    expect(web.root.querySelector('[data-act=screen-perm]')).toBeNull();
+    const box = web.root.querySelector('[data-bool=adhanScreen]'); box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(getSettings().adhanScreen).toBe(true);
+    expect(web.onChange).toHaveBeenCalledWith('adhanScreen');
+  });
+
+  it('the permission button opens the Android page only when it is not allowed yet', async () => {
+    const mk = (allowed) => ({ check: async () => '', request: async () => true, test: async () => true, screen: { status: vi.fn(async () => allowed), open: vi.fn() } });
+    for (const allowed of [false, true]) {
+      document.body.innerHTML = '';
+      const notif = mk(allowed);
+      const root = document.createElement('div'); document.body.appendChild(root);
+      mountPrayerSettings(root, { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange() {}, onBack() {}, notif });
+      root.querySelector('[data-act=screen-perm]').click();
+      await vi.waitFor(() => expect(notif.screen.status).toHaveBeenCalled());
+      await new Promise((r) => setTimeout(r, 0));
+      expect(notif.screen.open).toHaveBeenCalledTimes(allowed ? 0 : 1);
+    }
+  });
+
+  it('native side: permission declared, lock-screen handling only for prayer alerts, plugin registered, patch present', () => {
+    const manifest = readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8');
+    expect(manifest).toContain('android.permission.USE_FULL_SCREEN_INTENT');
+    const main = readFileSync('android/app/src/main/java/app/alrafeeq/MainActivity.java', 'utf8');
+    expect(main).toContain('registerPlugin(AdhanScreenPlugin.class)');
+    expect(main).toMatch(/hasExtra\("LocalNotificationId"\)/);
+    expect(main).toContain('setShowWhenLocked(true)');
+    const patch = readFileSync('scripts/patch-local-notifications.mjs', 'utf8');
+    expect(patch).toContain('setFullScreenIntent');
+    expect(JSON.parse(readFileSync('package.json', 'utf8')).scripts.postinstall).toContain('patch-local-notifications');
+  });
+});

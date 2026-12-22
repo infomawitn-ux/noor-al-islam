@@ -194,4 +194,11 @@ export default {
   'الخط': 'Police',
   'المكتبات': 'Bibliothèques',
   'نشكر كل هؤلاء على إتاحة بياناتهم مجاناً. حقوق كل مصدر محفوظة لأصحابه.': 'Merci à tous d\'avoir partagé gratuitement leurs données. Les droits de chaque source appartiennent à leurs propriétaires.',
+  // Full-screen adhan
+  'عرض الأذان بملء الشاشة وفتح التطبيق': 'Afficher l\'adhan en plein écran et ouvrir l\'appli',
+  'عند وقت الأذان تضيء الشاشة وتظهر صفحة الصلاة فوق شاشة القفل. يلزم السماح للتطبيق بذلك.': 'À l\'heure de la prière, l\'écran s\'allume et la page de prière s\'affiche sur l\'écran de verrouillage. L\'appli doit y être autorisée.',
+  'السماح بالعرض بملء الشاشة': 'Autoriser l\'affichage plein écran',
+  'العرض بملء الشاشة مسموح. اقفل الشاشة ثم اضغط «تجربة الأذان» لترى النتيجة.': 'L\'affichage plein écran est autorisé. Verrouillez l\'écran puis appuyez sur « Tester l\'adhan ».',
+  'افتح الصفحة التالية وفعّل «إظهار بملء الشاشة» للتطبيق، ثم ارجع.': 'Ouvrez la page suivante, autorisez les « notifications plein écran » pour l\'appli, puis revenez.',
+  'إيقاف الأذان وإغلاق': 'Arrêter l\'adhan et fermer',
 };

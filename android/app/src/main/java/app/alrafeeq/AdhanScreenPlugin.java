@@ -1,0 +1,47 @@
+package app.alrafeeq;
+
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+
+// Tells the web code whether Android lets this app show a full-screen alert, and opens the page where the user allows it.
+@CapacitorPlugin(name = "AdhanScreen")
+public class AdhanScreenPlugin extends Plugin {
+
+    @PluginMethod
+    public void status(PluginCall call) {
+        boolean allowed = true;
+        if (Build.VERSION.SDK_INT >= 34) {
+            NotificationManager nm = getContext().getSystemService(NotificationManager.class);
+            allowed = nm != null && nm.canUseFullScreenIntent();
+        }
+        JSObject res = new JSObject();
+        res.put("allowed", allowed);
+        call.resolve(res);
+    }
+
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        String pkg = getContext().getPackageName();
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= 34) {
+            intent = new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + pkg));
+        } else {
+            intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, pkg);
+        }
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            getContext().startActivity(intent);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("settings page unavailable");
+        }
+    }
+}
