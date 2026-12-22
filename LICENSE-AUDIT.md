@@ -4,7 +4,7 @@ Status: OK = fine for free, non-commercial sharing with attribution. WATCH = fin
 
 | Item | Licence / terms | Status | What to do |
 |---|---|---|---|
-| Adhan sound (`adhan.ogg`) | CC0, own work of a Commons user (verified on Wikimedia Commons API) | OK | Nothing. |
+| Adhan sound (`adhan.ogg`) | CC0, "Beautiful adhan.ogg" by Adam-synagda, 154 s, full adhan (verified on Wikimedia Commons API; the earlier Adhan.ogg was the iqama) | OK | Nothing. |
 | Cairo font | SIL OFL 1.1 | OK | Keep credit. |
 | Leaflet, ZXing, Capacitor, emergency-numbers | BSD-2 / Apache-2.0 / MIT | OK | Keep credit. |
 | Quran text (Tanzil via AlQuran.cloud) | CC BY 3.0; text must not be altered; credit + link to tanzil.net required | ACTION | Show credit and link inside the app (currently only on GitHub CREDITS.md). |

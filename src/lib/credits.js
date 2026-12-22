@@ -11,7 +11,7 @@ export const CREDITS = [
   { label: 'الخرائط البحرية', name: 'OpenSeaMap', licence: '', url: 'https://www.openseamap.org' },
   { label: 'رادار المطر', name: 'RainViewer', licence: '', url: 'https://www.rainviewer.com' },
   { label: 'بيانات المنتجات', name: 'Open Food Facts', licence: 'ODbL / CC BY-SA', url: 'https://world.openfoodfacts.org' },
-  { label: 'صوت الأذان', name: 'Aishatu98 (Wikimedia Commons)', licence: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Adhan.ogg' },
+  { label: 'صوت الأذان', name: 'Adam-synagda (Wikimedia Commons)', licence: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg' },
   { label: 'الخط', name: 'Cairo', licence: 'SIL OFL', url: 'https://fonts.google.com/specimen/Cairo' },
   { label: 'المكتبات', name: 'Leaflet, ZXing, Capacitor', licence: 'BSD-2 / Apache-2.0 / MIT', url: 'https://github.com/infomawitn-ux/noor-al-islam/blob/main/CREDITS.md' },
 ];

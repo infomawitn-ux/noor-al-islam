@@ -72,8 +72,8 @@ export function buildSchedule(days, now, enabled = null, opts = {}) {
 }
 
 // Android keeps a channel's sound and mute choices forever, so a new id starts clean.
-export const ADHAN_CHANNEL = { id: 'adhan-v3', name: 'الأذان', importance: 5, sound: 'adhan.ogg' };
-const OLD_CHANNELS = ['adhan', 'adhan-v2'];
+export const ADHAN_CHANNEL = { id: 'adhan-v4', name: 'الأذان', importance: 5, sound: 'adhan.ogg' };
+const OLD_CHANNELS = ['adhan', 'adhan-v2', 'adhan-v3'];
 
 const CHANNELS = {
   adhan: ADHAN_CHANNEL,

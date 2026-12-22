@@ -117,7 +117,7 @@ async function nativeNotif() {
     async test(sec = 5) {
       if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
       const { ADHAN_CHANNEL } = await import('./lib/scheduler.js');
-      for (const id of ['adhan', 'adhan-v2']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
+      for (const id of ['adhan', 'adhan-v2', 'adhan-v3']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
       await LocalNotifications.createChannel({ ...ADHAN_CHANNEL, name: t(ADHAN_CHANNEL.name), visibility: 1, vibration: true }).catch(() => {});
       await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + sec * 1000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'Fajr' } } : {}) }] });
       return true;
