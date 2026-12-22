@@ -59,3 +59,28 @@ describe('fetchDay', () => {
     await expect(fetchDay(1, 2, new Date(2026, 11, 20))).rejects.toThrow('لا اتصال ولا بيانات محفوظة');
   });
 });
+
+describe('automatic calculation method outside France', () => {
+  const body = (id, tz, fajr) => ({ ok: true, json: async () => ({ data: { timings: { Fajr: fajr, Sunrise: '07:55', Dhuhr: '12:14', Asr: '14:20', Maghrib: '16:40', Isha: '18:16' }, date: { hijri: { day: '1', month: { ar: 'رجب', en: 'Rajab' }, year: '1448' } }, meta: { method: { id }, timezone: tz } } }) });
+  beforeEach(() => { localStorage.clear(); });
+  it('Italy: auto gets the UOIF 12-degree answer, so Muslim World League is asked instead', async () => {
+    const f = vi.fn(async (u) => (u.includes('method=3') ? body(3, 'Europe/Rome', '06:06') : body(12, 'Europe/Rome', '06:42')));
+    vi.stubGlobal('fetch', f);
+    const r = await fetchDay(46.14, 11.11, new Date(2026, 11, 22), { method: 'auto' });
+    expect(r.times.Fajr).toBe('06:06');
+    expect(f).toHaveBeenCalledTimes(2);
+    vi.unstubAllGlobals();
+  });
+  it('France keeps the French method, and a chosen method is never overridden', async () => {
+    const f = vi.fn(async () => body(12, 'Europe/Paris', '06:42'));
+    vi.stubGlobal('fetch', f);
+    expect((await fetchDay(48.85, 2.35, new Date(2026, 11, 22), { method: 'auto' })).times.Fajr).toBe('06:42');
+    expect(f).toHaveBeenCalledTimes(1);
+    localStorage.clear();
+    const g = vi.fn(async () => body(12, 'Europe/Rome', '06:42'));
+    vi.stubGlobal('fetch', g);
+    expect((await fetchDay(46.14, 11.11, new Date(2026, 11, 22), { method: 12 })).times.Fajr).toBe('06:42');
+    expect(g).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+});

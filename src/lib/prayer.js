@@ -22,7 +22,7 @@ async function fetchRaw(lat, lon, date, opts) {
   const school = opts.school ? 1 : 0;
   const adj = Number(opts.hijriAdjust) || 0;
   const angles = opts.customAngles ? `${Number(opts.fajrAngle) || 18},${Number(opts.ishaAngle) || 17}` : '';
-  const key = `day2:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}:${angles}`;
+  const key = `day3:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}:${angles}`;
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
@@ -30,9 +30,15 @@ async function fetchRaw(lat, lon, date, opts) {
     if (angles) url += `&method=99&methodSettings=${angles.split(',')[0]},null,${angles.split(',')[1]}`;
     else if (method !== 'auto') url += `&method=${method}`;
     if (hl !== 'auto') url += `&latitudeAdjustmentMethod=${hl}`;
-    const res = await fetch(url);
+    let res = await fetch(url);
     if (!res.ok) throw new Error('http ' + res.status);
-    const { data } = await res.json();
+    let { data } = await res.json();
+    // 'auto' lets Aladhan choose; outside France it picks the French UOIF method (12 degrees), which puts Fajr/Isha
+    // about 35 minutes off elsewhere in Europe. Use the Muslim World League (18 / 17 degrees) there instead.
+    if (!angles && method === 'auto' && data.meta?.method?.id === 12 && data.meta?.timezone && data.meta.timezone !== 'Europe/Paris') {
+      const r2 = await fetch(url + '&method=3');
+      if (r2.ok) data = (await r2.json()).data;
+    }
     const times = {};
     for (const p of PRAYER_ORDER) times[p] = clean(data.timings[p]);
     const h = data.date.hijri;
