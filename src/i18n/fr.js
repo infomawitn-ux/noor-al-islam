@@ -210,4 +210,10 @@ export default {
   'تجربة الأذان بالإشعار': 'Tester l\'adhan par notification',
   'سيصلك إشعار الأذان خلال المهلة التي اخترتها. اقفل الهاتف الآن. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.': 'L\'alerte d\'adhan arrivera dans le délai choisi. Verrouillez le téléphone maintenant. Si vous n\'entendez pas l\'adhan : augmentez le volume des notifications, désactivez Ne pas déranger et vérifiez que le canal « Adhan » n\'est pas coupé dans les réglages de notification de l\'application.',
   'العرض بملء الشاشة': 'Affichage plein écran',
+  // Check updates now
+  'تحقق من التحديثات الآن': 'Vérifier les mises à jour maintenant',
+  'جارٍ التحقق…': 'Vérification…',
+  'يوجد إصدار جديد {v}. ستجد زر «تحديث» أعلى الشاشة الرئيسية.': 'Une nouvelle version {v} est disponible. Le bouton « Mettre à jour » est en haut de l\'écran d\'accueil.',
+  'أنت تستخدم أحدث إصدار.': 'Vous utilisez la dernière version.',
+  'تعذر التحقق. تأكد من الاتصال بالإنترنت.': 'Vérification impossible. Vérifiez votre connexion.',
 };

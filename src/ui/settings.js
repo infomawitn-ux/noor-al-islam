@@ -10,7 +10,7 @@ const REPO = 'https://github.com/infomawitn-ux/noor-al-islam';
 const opts = (list, cur) => list.map(([v, label]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`).join('');
 
 export function mountSettings(root, deps) {
-  const { getSettings, setSetting, setAdhan, onChange, notif, searchCity, saveLocation, useGps, getLabel, version } = deps;
+  const { getSettings, setSetting, setAdhan, onChange, notif, searchCity, saveLocation, useGps, getLabel, version, checkNow } = deps;
 
   function render() {
     const s = getSettings();
@@ -41,6 +41,8 @@ export function mountSettings(root, deps) {
       <div class="card"><h2>${tr('الشاشة الرئيسية')}</h2>
         <label class="chk"><input type="checkbox" data-bool="showLive"${s.showLive ? ' checked' : ''} /> ${tr('إظهار البث المباشر من مكة أسفل الشاشة الرئيسية')}</label>
         <label class="chk"><input type="checkbox" data-bool="updateCheck"${s.updateCheck ? ' checked' : ''} /> ${tr('تنبيهي عند صدور إصدار جديد')}</label>
+        <button data-act="check-update">${tr('تحقق من التحديثات الآن')}</button>
+        <div id="update-status" class="status"></div>
       </div>
       <div class="card"><h2>${tr('حول التطبيق')}</h2>
         <img class="about-logo" src="./icon-192.png" alt="" />
@@ -104,6 +106,12 @@ export function mountSettings(root, deps) {
       nudgeClock(Number(b.dataset.s)); onChange('clockOffsetSec'); render();
     } else if (act === 'clock-reset') {
       resetClock(); onChange('clockOffsetSec'); render();
+    }
+    if (act === 'check-update') {
+      say('update-status', tr('جارٍ التحقق…'));
+      const r = checkNow ? await checkNow() : { state: 'error' };
+      say('update-status', r.state === 'new' ? tr('يوجد إصدار جديد {v}. ستجد زر «تحديث» أعلى الشاشة الرئيسية.', { v: r.update.version })
+        : r.state === 'current' ? tr('أنت تستخدم أحدث إصدار.') : tr('تعذر التحقق. تأكد من الاتصال بالإنترنت.'));
     }
     if (b.dataset.act === 'gps') {
       say('loc-status', tr('جارٍ تحديد موقعك…'));

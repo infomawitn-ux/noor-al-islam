@@ -56,3 +56,31 @@ describe('update banner', () => {
     d.stop();
   });
 });
+
+import { checkUpdateNow } from '../src/lib/update.js';
+import { mountSettings } from '../src/ui/settings.js';
+import { getSettings, setSetting, setAdhan } from '../src/lib/settings.js';
+
+describe('check for updates now', () => {
+  const rel = (tag, ok = true) => vi.fn(async () => ({ ok, json: async () => ({ tag_name: tag }) }));
+  it('ignores the cache and says new / current / error', async () => {
+    localStorage.clear();
+    const f1 = rel('v1.0.30');
+    expect((await checkUpdateNow('1.0.26', f1)).state).toBe('new');
+    const f2 = rel('v1.0.26');
+    expect((await checkUpdateNow('1.0.26', f2)).state).toBe('current');
+    expect(f2).toHaveBeenCalledTimes(1); // asked again although the first answer was cached
+    expect((await checkUpdateNow('1.0.26', rel('v9', false))).state).toBe('error');
+    expect((await checkUpdateNow('1.0.26', vi.fn(async () => { throw new Error('offline'); }))).state).toBe('error');
+    expect((await checkUpdateNow('1.0.26', rel('banana'))).state).toBe('error');
+  });
+  it('the settings button shows each result', async () => {
+    for (const [r, text] of [[{ state: 'new', update: { version: '1.0.30' } }, '1.0.30'], [{ state: 'current' }, 'أحدث إصدار'], [{ state: 'error' }, 'تعذر التحقق']]) {
+      document.body.innerHTML = '';
+      const root = document.createElement('div'); document.body.appendChild(root);
+      mountSettings(root, { getSettings, setSetting, setAdhan, onChange() {}, notif: null, searchCity: async () => [], saveLocation() {}, useGps: async () => null, getLabel: () => '', version: '1.0.26', checkNow: vi.fn(async () => r) });
+      root.querySelector('[data-act=check-update]').click();
+      await vi.waitFor(() => expect(root.querySelector('#update-status').textContent).toContain(text));
+    }
+  });
+});

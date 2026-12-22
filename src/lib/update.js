@@ -32,3 +32,17 @@ export async function checkUpdate(current, fetchImpl = fetch) {
   }
   return compareVersions(latest, current) > 0 ? { version: latest, url: LATEST_APK } : null;
 }
+
+// The "check now" button: ignores the 6-hour cache and says what happened.
+// Returns { state: 'new', update } | { state: 'current' } | { state: 'error' }.
+export async function checkUpdateNow(current, fetchImpl = fetch) {
+  if (!current) return { state: 'error' };
+  try {
+    const res = await fetchImpl(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) return { state: 'error' };
+    const latest = String((await res.json()).tag_name || '').replace(/^v/, '');
+    if (!/^\d+(\.\d+)*$/.test(latest)) return { state: 'error' };
+    cacheSet('latestRelease', latest, 6 * 3600 * 1000);
+    return compareVersions(latest, current) > 0 ? { state: 'new', update: { version: latest, url: LATEST_APK } } : { state: 'current' };
+  } catch { return { state: 'error' }; }
+}

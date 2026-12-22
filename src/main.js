@@ -8,7 +8,7 @@ import { getSettings, setSetting, setAdhan, setOffset, setAlert, setMapEntry, se
 import { t, applyLang, isRtl } from './lib/i18n.js';
 import { mountDashboard } from './ui/dashboard.js';
 import { appNow } from './lib/clock.js';
-import { checkUpdate } from './lib/update.js';
+import { checkUpdate, checkUpdateNow } from './lib/update.js';
 
 applyLang();
 
@@ -168,7 +168,7 @@ mounters.settings = async (el) => {
     getSettings, setSetting, setAdhan, onChange: onSettingChange, notif, searchCity, saveLocation,
     useGps: async () => { currentLoc = await getLocation(true); return currentLoc; },
     getLabel: () => currentLoc?.label || cacheGetStale('lastLocation')?.label || '',
-    version: appVersion(),
+    version: appVersion(), checkNow,
   });
 };
 
@@ -278,6 +278,12 @@ async function lookForUpdate() {
   dash.render();
 }
 lookForUpdate();
+async function checkNow() {
+  const r = await checkUpdateNow(appVersion());
+  if (r.state === 'new') { setSetting('dismissedUpdate', ''); pendingUpdate = r.update; dash.render(); }
+  else if (r.state === 'current') { pendingUpdate = null; dash.render(); }
+  return r;
+}
 document.getElementById('gear').addEventListener('click', () => showTab('settings', null));
 document.getElementById('map-tab').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="map-settings"]')) showTab('map-settings', app.querySelector('.tabs button[data-tab="map-tab"]'));
