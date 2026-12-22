@@ -1,4 +1,5 @@
 import { t as tr, LANGS } from '../lib/i18n.js';
+import { CREDITS } from '../lib/credits.js';
 import { appNow, setAppTime, nudgeClock, resetClock, toInputValue, fromInputValue } from '../lib/clock.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -45,6 +46,10 @@ export function mountSettings(root, deps) {
         <img class="about-logo" src="./icon-192.png" alt="" />
         <div>${tr('نور الإسلام')}${version ? ' · ' + tr('الإصدار') + ' ' + esc(version) : ''}</div>
         <small>${tr('تطبيق مجاني بلا إعلانات. حكم الحلال في الماسح تقدير آلي وليس فتوى.')}</small>
+        <details class="credits"><summary>${tr('المصادر والشكر')}</summary>
+          <ul>${CREDITS.map((c) => `<li>${tr(c.label)}: <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.licence ? ` <small>(${esc(c.licence)})</small>` : ''}</li>`).join('')}</ul>
+          <small>${tr('نشكر كل هؤلاء على إتاحة بياناتهم مجاناً. حقوق كل مصدر محفوظة لأصحابه.')}</small>
+        </details>
         <ul>
           <li><a href="${REPO}/blob/main/CREDITS.md" target="_blank" rel="noopener">${tr('المصادر والشكر')}</a></li>
           <li><a href="${PRIVACY}" target="_blank" rel="noopener">${tr('سياسة الخصوصية')}</a></li>
