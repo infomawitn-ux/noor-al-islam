@@ -218,4 +218,13 @@ export default {
   'العرض بملء الشاشة مسموح. اقفل الشاشة ثم اضغط «تجربة الأذان» لترى النتيجة.': 'Full-screen display is allowed. Lock the screen, then press "Test the adhan" to see the result.',
   'افتح الصفحة التالية وفعّل «إظهار بملء الشاشة» للتطبيق، ثم ارجع.': 'Open the next page, allow "full-screen notifications" for the app, then come back.',
   'إيقاف الأذان وإغلاق': 'Stop the adhan and close',
+  // Adhan preview
+  'تشغيل الأذان الآن (معاينة)': 'Play the adhan now (preview)',
+  'مهلة التجربة بالإشعار': 'Notification test delay',
+  '{n} ثوانٍ': '{n} seconds',
+  '{n} ثانية': '{n} seconds',
+  'دقيقة واحدة': 'One minute',
+  'تجربة الأذان بالإشعار': 'Test the adhan by notification',
+  'سيصلك إشعار الأذان خلال المهلة التي اخترتها. اقفل الهاتف الآن. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.': 'The adhan alert will arrive within the delay you chose. Lock the phone now. If you do not hear the adhan: raise the notification volume, turn off Do Not Disturb, and make sure the "Adhan" channel is not muted in the app notification settings.',
+  'العرض بملء الشاشة': 'Full-screen display',
 };

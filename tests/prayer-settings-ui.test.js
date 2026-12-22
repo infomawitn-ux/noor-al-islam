@@ -87,7 +87,8 @@ describe('prayer settings screen', () => {
     root.querySelector('[data-act=perm]').click();
     await vi.waitFor(() => expect(root.querySelector('#adhan-status').textContent).toContain('ناقصة'));
     root.querySelector('[data-act=test]').click();
-    await vi.waitFor(() => expect(root.querySelector('#adhan-status').textContent).toContain('5 ثوانٍ'));
+    await vi.waitFor(() => expect(root.querySelector('#adhan-status').textContent).toContain('المهلة'));
+    expect(notif.test).toHaveBeenCalledWith(5);
   });
 });
 

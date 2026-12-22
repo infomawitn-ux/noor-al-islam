@@ -7,7 +7,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const pad = (n) => String(n).padStart(2, '0');
 
 // Full-screen "it is time for prayer" page. `onClose` should stop the adhan sound.
-export function showAdhanScreen(prayer, { onClose } = {}) {
+// `play: true` also plays the adhan from inside the app (the preview button); real alerts get their sound from the phone.
+export function showAdhanScreen(prayer, { onClose, play = false } = {}) {
   document.getElementById('adhan-overlay')?.remove();
   const el = document.createElement('div');
   el.id = 'adhan-overlay';
@@ -22,7 +23,11 @@ export function showAdhanScreen(prayer, { onClose } = {}) {
     </div>`;
   document.body.appendChild(el);
   const tick = setInterval(() => { const c = el.querySelector('#adhan-clock'); if (c) c.textContent = clock(); }, 15000);
-  const close = () => { clearInterval(tick); el.remove(); onClose?.(); };
+  let audio = null;
+  if (play) {
+    try { audio = new Audio('./adhan.ogg'); audio.play?.().catch?.(() => {}); } catch { audio = null; }
+  }
+  const close = () => { clearInterval(tick); if (audio) { audio.pause?.(); audio = null; } el.remove(); onClose?.(); };
   el.querySelector('[data-act=adhan-stop]').addEventListener('click', close);
   return { close, el };
 }

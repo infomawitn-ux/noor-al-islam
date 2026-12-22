@@ -1,6 +1,7 @@
 import { METHODS, alertFor } from '../lib/settings.js';
 import { prayerName, ADHAN_PRAYERS, PRAYER_ORDER } from '../config.js';
 import { t as tr } from '../lib/i18n.js';
+import { showAdhanScreen } from './adhan-screen.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const opts = (list, cur) => list.map(([v, label]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`).join('');
@@ -50,7 +51,9 @@ export function mountPrayerSettings(root, deps) {
         <label class="chk"><input type="checkbox" data-bool="adhanScreen"${s.adhanScreen ? ' checked' : ''} /> ${tr('عرض الأذان بملء الشاشة وفتح التطبيق')}</label>
         <small>${tr('عند وقت الأذان تضيء الشاشة وتظهر صفحة الصلاة فوق شاشة القفل. يلزم السماح للتطبيق بذلك.')}</small>
         ${notif?.screen ? `<button data-act="screen-perm">${tr('السماح بالعرض بملء الشاشة')}</button>` : ''}
-        ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بعد 5 ثوانٍ')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
+        <button data-act="preview">${tr('تشغيل الأذان الآن (معاينة)')}</button>
+        ${notif ? `<label>${tr('مهلة التجربة بالإشعار')} <select id="test-delay">${opts([[5, tr('{n} ثوانٍ', { n: 5 })], [30, tr('{n} ثانية', { n: 30 })], [60, tr('دقيقة واحدة')]], 5)}</select></label>` : ''}
+        ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بالإشعار')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
         ${notif ? `<p class="hint"><small>${tr('إن لم يرنّ الأذان في وقته: افتح إعدادات الهاتف ← البطارية ← حدود استخدام الخلفية، وأخرج التطبيق من «التطبيقات النائمة» واجعله «غير مقيّد». التنبيهات تُجدول لأسبوعين قادمين، فافتح التطبيق مرة كل أسبوع على الأقل.')}</small></p>` : ''}
         <div class="status" id="adhan-status" role="status"></div>
       </div>
@@ -147,8 +150,11 @@ export function mountPrayerSettings(root, deps) {
       say(await notif.check());
       if (await notif.request()) say(tr('الأذونات ممنوحة. سيعمل الأذان في وقته.'));
       else say(tr('الأذونات ناقصة. فعّل الإشعارات والمنبّهات الدقيقة من إعدادات الهاتف ثم أعد المحاولة.'));
+    } else if (act === 'preview') {
+      showAdhanScreen('Fajr', { play: true });
     } else if (act === 'test') {
-      say((await notif.test()) ? tr('ستصلك إشعار الأذان بعد 5 ثوانٍ. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.') : tr('تعذر إرسال التجربة. تحقق من الأذونات.'));
+      const sec = Number(root.querySelector('#test-delay')?.value) || 5;
+      say((await notif.test(sec)) ? tr('سيصلك إشعار الأذان خلال المهلة التي اخترتها. اقفل الهاتف الآن. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.') : tr('تعذر إرسال التجربة. تحقق من الأذونات.'));
     }
   });
 

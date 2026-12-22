@@ -105,20 +105,21 @@ async function nativeNotif() {
       const { display } = await LocalNotifications.checkPermissions();
       let exact = 'granted';
       try { exact = (await LocalNotifications.checkExactNotificationSetting()).exact_alarm; } catch { /* old Android */ }
+      const fs = (await AdhanScreen.status().catch(() => ({ allowed: true }))).allowed;
       const { notifications } = await LocalNotifications.getPending().catch(() => ({ notifications: [] }));
-      return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')} · ${t('تنبيهات مجدولة: {n}', { n: notifications.length })}`;
+      return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')} · ${t('العرض بملء الشاشة')}: ${t(fs ? 'ممنوح' : 'غير ممنوح')} · ${t('تنبيهات مجدولة: {n}', { n: notifications.length })}`;
     },
     request: () => ensureAdhanPermissions(LocalNotifications),
     screen: {
       status: async () => (await AdhanScreen.status().catch(() => ({ allowed: true }))).allowed,
       open: () => AdhanScreen.openSettings().catch(() => {}),
     },
-    async test() {
+    async test(sec = 5) {
       if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
       const { ADHAN_CHANNEL } = await import('./lib/scheduler.js');
       for (const id of ['adhan', 'adhan-v2']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
       await LocalNotifications.createChannel({ ...ADHAN_CHANNEL, name: t(ADHAN_CHANNEL.name), visibility: 1, vibration: true }).catch(() => {});
-      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'Fajr' } } : {}) }] });
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + sec * 1000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'Fajr' } } : {}) }] });
       return true;
     },
   };

@@ -201,4 +201,13 @@ export default {
   'العرض بملء الشاشة مسموح. اقفل الشاشة ثم اضغط «تجربة الأذان» لترى النتيجة.': 'L\'affichage plein écran est autorisé. Verrouillez l\'écran puis appuyez sur « Tester l\'adhan ».',
   'افتح الصفحة التالية وفعّل «إظهار بملء الشاشة» للتطبيق، ثم ارجع.': 'Ouvrez la page suivante, autorisez les « notifications plein écran » pour l\'appli, puis revenez.',
   'إيقاف الأذان وإغلاق': 'Arrêter l\'adhan et fermer',
+  // Adhan preview
+  'تشغيل الأذان الآن (معاينة)': 'Lancer l\'adhan maintenant (aperçu)',
+  'مهلة التجربة بالإشعار': 'Délai du test par notification',
+  '{n} ثوانٍ': '{n} secondes',
+  '{n} ثانية': '{n} secondes',
+  'دقيقة واحدة': 'Une minute',
+  'تجربة الأذان بالإشعار': 'Tester l\'adhan par notification',
+  'سيصلك إشعار الأذان خلال المهلة التي اخترتها. اقفل الهاتف الآن. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.': 'L\'alerte d\'adhan arrivera dans le délai choisi. Verrouillez le téléphone maintenant. Si vous n\'entendez pas l\'adhan : augmentez le volume des notifications, désactivez Ne pas déranger et vérifiez que le canal « Adhan » n\'est pas coupé dans les réglages de notification de l\'application.',
+  'العرض بملء الشاشة': 'Affichage plein écran',
 };

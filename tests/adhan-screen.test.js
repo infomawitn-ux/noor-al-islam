@@ -66,4 +66,30 @@ describe('full-screen adhan', () => {
     expect(patch).toContain('setFullScreenIntent');
     expect(JSON.parse(readFileSync('package.json', 'utf8')).scripts.postinstall).toContain('patch-local-notifications');
   });
+
+  it('preview plays the adhan right away from the app and stopping it silences it', () => {
+    const played = []; const paused = [];
+    vi.stubGlobal('Audio', class { constructor(src) { this.src = src; } play() { played.push(this.src); return Promise.resolve(); } pause() { paused.push(this.src); } });
+    const root = document.createElement('div'); document.body.appendChild(root);
+    mountPrayerSettings(root, { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange() {}, onBack() {}, notif: null });
+    root.querySelector('[data-act=preview]').click();
+    expect(document.getElementById('adhan-overlay')).not.toBeNull();
+    expect(played).toEqual(['./adhan.ogg']);
+    document.querySelector('[data-act=adhan-stop]').click();
+    expect(paused).toEqual(['./adhan.ogg']);
+    expect(document.getElementById('adhan-overlay')).toBeNull();
+    expect(readFileSync('public/adhan.ogg').length).toBe(readFileSync('android/app/src/main/res/raw/adhan.ogg').length);
+    vi.unstubAllGlobals();
+  });
+
+  it('the notification test waits as long as the user chose, so they can lock the phone first', async () => {
+    const notif = { check: async () => '', request: async () => true, test: vi.fn(async () => true) };
+    const root = document.createElement('div'); document.body.appendChild(root);
+    mountPrayerSettings(root, { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange() {}, onBack() {}, notif });
+    const sel = root.querySelector('#test-delay');
+    expect([...sel.options].map((o) => o.value)).toEqual(['5', '30', '60']);
+    sel.value = '60';
+    root.querySelector('[data-act=test]').click();
+    await vi.waitFor(() => expect(notif.test).toHaveBeenCalledWith(60));
+  });
 });
