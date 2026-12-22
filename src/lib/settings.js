@@ -42,7 +42,18 @@ export const DEFAULTS = {
   offsets: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 },
   highLat: 'auto',
   preMinutes: 0,
-  alert: { Fajr: 'adhan', Dhuhr: 'adhan', Asr: 'adhan', Maghrib: 'adhan', Isha: 'adhan' },
+  alert: { Fajr: 'adhan', Dhuhr: 'adhan', Asr: 'adhan', Maghrib: 'adhan', Isha: 'adhan', Sunrise: 'off' },
+  customAngles: false,
+  fajrAngle: 18,
+  ishaAngle: 17,
+  fixedTimes: {},
+  jumuahTime: '',
+  preBy: {},
+  iqamaBy: {},
+  suhoorAlert: false,
+  qiyamAlert: false,
+  quiet: { on: false, from: '23:00', to: '03:30', keepFajr: true },
+  scheduleDays: 14,
   showSunrise: true,
   ayahRepeat: 1,
   playSpeed: 1,
@@ -94,6 +105,10 @@ export function getSettings() {
     adhan: { ...DEFAULTS.adhan, ...(s.adhan || {}) },
     offsets: { ...DEFAULTS.offsets, ...(s.offsets || {}) },
     alert: { ...DEFAULTS.alert, ...(s.alert || {}) },
+    fixedTimes: { ...(s.fixedTimes || {}) },
+    preBy: { ...(s.preBy || {}) },
+    iqamaBy: { ...(s.iqamaBy || {}) },
+    quiet: { ...DEFAULTS.quiet, ...(s.quiet || {}) },
   };
 }
 
@@ -122,6 +137,26 @@ export function setAlert(prayer, mode) {
   const m = ALERT_MODES.includes(mode) ? mode : 'adhan';
   setSetting('adhan', { ...s.adhan, [prayer]: m !== 'off' });
   return setSetting('alert', { ...s.alert, [prayer]: m });
+}
+
+// One prayer's entry in a map-type setting (fixedTimes, preBy, iqamaBy); '' or null clears it.
+export function setMapEntry(key, prayer, value) {
+  const cur = { ...getSettings()[key] };
+  if (value === '' || value == null) delete cur[prayer]; else cur[prayer] = value;
+  return setSetting(key, cur);
+}
+
+export function setQuiet(patch) {
+  return setSetting('quiet', { ...getSettings().quiet, ...patch });
+}
+
+export const PRAYER_SETTING_KEYS = ['method', 'school', 'highLat', 'hijriAdjust', 'offsets', 'alert', 'adhan', 'preMinutes', 'customAngles', 'fajrAngle', 'ishaAngle', 'fixedTimes', 'jumuahTime', 'preBy', 'iqamaBy', 'suhoorAlert', 'qiyamAlert', 'quiet', 'scheduleDays', 'imsakMinutes', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'timeFormat'];
+
+export function resetPrayerSettings() {
+  const s = read();
+  for (const k of PRAYER_SETTING_KEYS) delete s[k];
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
+  return getSettings();
 }
 
 export function setOffset(prayer, minutes) {

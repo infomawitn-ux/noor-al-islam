@@ -4,7 +4,7 @@ import { getLocation, saveLocation, searchCity, LocationUnavailable } from './li
 import { fetchDay } from './lib/prayer.js';
 import { fetchWeather } from './lib/weather.js';
 import { cacheGetStale, cacheSet } from './lib/cache.js';
-import { getSettings, setSetting, setAdhan, setOffset, setAlert, appVersion } from './lib/settings.js';
+import { getSettings, setSetting, setAdhan, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, appVersion } from './lib/settings.js';
 import { t, applyLang, isRtl } from './lib/i18n.js';
 import { mountDashboard } from './ui/dashboard.js';
 import { appNow } from './lib/clock.js';
@@ -138,12 +138,12 @@ async function onSettingChange(key) {
     if (cur && !['home', 'settings', 'dashboard'].includes(cur.id)) showTab(cur.id, null, { push: false });
     return;
   }
-  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'imsakMinutes', 'location', 'timeFormat', 'tempUnit', 'clockOffsetSec'].includes(key) && currentLoc) {
+  if (['method', 'school', 'hijriAdjust', 'highLat', 'offsets', 'customAngles', 'fajrAngle', 'ishaAngle', 'fixedTimes', 'jumuahTime', 'resetPrayer', 'showSunrise', 'showSeconds', 'dateMode', 'showNight', 'imsakMinutes', 'location', 'timeFormat', 'tempUnit', 'clockOffsetSec'].includes(key) && currentLoc) {
     if (key === 'location') currentLoc = null;
     try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
     if (currentLoc) await load(currentLoc, true);
   }
-  if (['adhan', 'alert', 'preMinutes', 'clockOffsetSec'].includes(key) && currentLoc && isNative()) {
+  if (['adhan', 'alert', 'preMinutes', 'preBy', 'iqamaBy', 'quiet', 'suhoorAlert', 'qiyamAlert', 'scheduleDays'].includes(key) && currentLoc && isNative()) {
     cacheSet('scheduledDay', '', 1);
     await load(currentLoc, true);
   }
@@ -169,7 +169,7 @@ mounters['prayer-settings'] = async (el) => {
   const { mountPrayerSettings } = await import('./ui/prayer-settings.js');
   const notif = await nativeNotif();
   mountPrayerSettings(el, {
-    getSettings, setSetting, setOffset, setAlert, onChange: onSettingChange, notif,
+    getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange: onSettingChange, notif,
     onBack: () => showTab('home', app.querySelector('.tabs button[data-tab="home"]')),
   });
 };

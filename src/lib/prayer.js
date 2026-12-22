@@ -21,12 +21,14 @@ async function fetchRaw(lat, lon, date, opts) {
   const hl = opts.highLat ?? 'auto';
   const school = opts.school ? 1 : 0;
   const adj = Number(opts.hijriAdjust) || 0;
-  const key = `day2:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}`;
+  const angles = opts.customAngles ? `${Number(opts.fajrAngle) || 18},${Number(opts.ishaAngle) || 17}` : '';
+  const key = `day2:${lat.toFixed(2)},${lon.toFixed(2)}:${dstr(date)}:${method}:${school}:${adj}:${hl}:${angles}`;
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
     let url = `https://api.aladhan.com/v1/timings/${dstr(date)}?latitude=${lat}&longitude=${lon}&school=${school}`;
-    if (method !== 'auto') url += `&method=${method}`;
+    if (angles) url += `&method=99&methodSettings=${angles.split(',')[0]},null,${angles.split(',')[1]}`;
+    else if (method !== 'auto') url += `&method=${method}`;
     if (hl !== 'auto') url += `&latitudeAdjustmentMethod=${hl}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('http ' + res.status);
@@ -74,9 +76,20 @@ export function applyOffsets(times, offsets) {
   return out;
 }
 
+// Times the user fixes by hand (their own mosque) replace the calculated ones; a Jumu'ah time replaces Friday's Dhuhr.
+export function applyFixed(times, fixed, jumuah, date) {
+  const ok = (v) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(v || '');
+  const out = { ...times };
+  for (const [p, v] of Object.entries(fixed || {})) if (ok(v)) out[p] = v.padStart(5, '0');
+  if (date.getDay() === 5 && ok(jumuah)) out.Dhuhr = jumuah.padStart(5, '0');
+  return out;
+}
+
 export async function fetchDay(lat, lon, date, opts = getSettings()) {
   const r = await fetchRaw(lat, lon, date, opts);
-  return opts.offsets ? { ...r, times: applyOffsets(r.times, opts.offsets) } : r;
+  let times = opts.offsets ? applyOffsets(r.times, opts.offsets) : r.times;
+  times = applyFixed(times, opts.fixedTimes, opts.jumuahTime, date);
+  return { ...r, times };
 }
 
 function tzParts(ms, tz) {

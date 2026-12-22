@@ -5,30 +5,69 @@ import { getSettings } from './settings.js';
 import { ensureAdhanPermissions } from './permissions.js';
 import { appNow, clockOffsetMs } from './clock.js';
 
+const toMin = (hhmm) => { const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || ''); return m ? +m[1] * 60 + +m[2] : null; };
+
+// True when the clock time of `at` falls inside the quiet window (it may wrap past midnight).
+export function inQuiet(at, quiet) {
+  if (!quiet?.on) return false;
+  const from = toMin(quiet.from); const to = toMin(quiet.to);
+  if (from == null || to == null || from === to) return false;
+  const m = at.getHours() * 60 + at.getMinutes();
+  return from < to ? m >= from && m < to : m >= from || m < to;
+}
+
+// opts: { alerts, pre, preBy, iqamaBy, quiet, suhoor, qiyam, imsak }
 export function buildSchedule(days, now, enabled = null, opts = {}) {
   const alerts = opts.alerts || {};
   const pre = Number(opts.pre) || 0;
+  const preBy = opts.preBy || {};
+  const iqamaBy = opts.iqamaBy || {};
   const out = [];
-  for (const { date, times, tz } of days) {
+  const at = (date, tz, hhmm) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
+    if (!m) return null;
+    return tz
+      ? zonedDate(date.getFullYear(), date.getMonth() + 1, date.getDate(), 0, +m[1], +m[2], tz)
+      : new Date(date.getFullYear(), date.getMonth(), date.getDate(), +m[1], +m[2]);
+  };
+  days.forEach(({ date, times, tz }, di) => {
     const ymd = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
-    for (const name of ADHAN_PRAYERS) {
+    for (const name of [...ADHAN_PRAYERS, 'Sunrise']) {
       if (enabled && enabled[name] === false) continue;
-      const mode = alerts[name] || 'adhan';
+      let mode = alerts[name] || (name === 'Sunrise' ? 'off' : 'adhan');
       if (mode === 'off') continue;
-      const m = /^(\d{1,2}):(\d{2})$/.exec(times?.[name] || '');
-      if (!m) continue;
-      const at = tz
-        ? zonedDate(date.getFullYear(), date.getMonth() + 1, date.getDate(), 0, +m[1], +m[2], tz)
-        : new Date(date.getFullYear(), date.getMonth(), date.getDate(), +m[1], +m[2]);
-      if (at <= now) continue;
+      if (name === 'Sunrise' && mode === 'adhan') mode = 'soft'; // sunrise never plays the adhan
+      const when = at(date, tz, times?.[name]);
+      if (!when || when <= now) continue;
+      const quiet = inQuiet(when, opts.quiet) && !(opts.quiet.keepFajr && name === 'Fajr');
+      if (quiet) mode = 'vibrate';
       const id = ymd * 10 + PRAYER_ORDER.indexOf(name);
-      out.push({ id, name, at, mode, pre: false });
-      if (pre > 0) {
-        const preAt = new Date(at.getTime() - pre * 60000);
-        if (preAt > now) out.push({ id: 1000000000 + id, name, at: preAt, mode, pre: true, minutes: pre });
+      out.push({ id, name, at: when, mode, pre: false });
+      const preMin = preBy[name] === undefined || preBy[name] === '' ? pre : Number(preBy[name]) || 0;
+      if (preMin > 0) {
+        const preAt = new Date(when.getTime() - preMin * 60000);
+        if (preAt > now) out.push({ id: 1000000000 + id, name, at: preAt, mode, pre: true, minutes: preMin });
+      }
+      const iq = Number(iqamaBy[name]) || 0;
+      if (iq > 0 && name !== 'Sunrise') {
+        const iqAt = new Date(when.getTime() + iq * 60000);
+        out.push({ id: 2000000000 + id, name, at: iqAt, mode: quiet ? 'vibrate' : 'soft', iqama: true, minutes: iq });
       }
     }
-  }
+    // Suhoor (imsak) before Fajr, and the last third of the night.
+    const fajr = at(date, tz, times?.Fajr);
+    if (opts.suhoor && fajr) {
+      const imsakAt = new Date(fajr.getTime() - (Number(opts.imsak) || 10) * 60000);
+      if (imsakAt > now) out.push({ id: ymd * 10 + 6, name: 'Imsak', at: imsakAt, mode: 'soft', night: true });
+    }
+    const next = days[di + 1];
+    const mag = at(date, tz, times?.Maghrib);
+    const nextFajr = next ? at(next.date, next.tz, next.times?.Fajr) : null;
+    if (opts.qiyam && mag && nextFajr && nextFajr > mag) {
+      const third = new Date(mag.getTime() + ((nextFajr - mag) * 2) / 3);
+      if (third > now) out.push({ id: ymd * 10 + 7, name: 'Qiyam', at: third, mode: 'soft', night: true });
+    }
+  });
   return out;
 }
 
@@ -42,23 +81,38 @@ const CHANNELS = {
   vibrate: { id: 'prayer-vibrate', name: 'اهتزاز فقط', importance: 2 },
 };
 // A reminder before the prayer never plays the full adhan.
-const channelFor = (it) => (it.pre && it.mode === 'adhan' ? CHANNELS.soft : CHANNELS[it.mode] || CHANNELS.adhan);
+const channelFor = (it) => ((it.pre || it.iqama || it.night) && it.mode === 'adhan' ? CHANNELS.soft : CHANNELS[it.mode] || CHANNELS.adhan);
 
 // How many days ahead alarms are set. The phone fires them even if the app is never opened again.
 export const SCHEDULE_DAYS = 14;
+// Samsung phones keep at most ~500 alarms per app.
+export const MAX_ALARMS = 450;
 // Fewer fetched days than this must never replace a longer schedule that is already set.
 export const MIN_DAYS_TO_REPLACE = 3;
+
+function textFor(it) {
+  if (it.name === 'Imsak') return { title: t('حان وقت الإمساك'), body: t('الفجر بعد قليل') };
+  if (it.name === 'Qiyam') return { title: t('الثلث الأخير من الليل'), body: t('وقت القيام والدعاء') };
+  if (it.name === 'Sunrise') return { title: t('حان وقت الشروق'), body: t('انتهى وقت صلاة الفجر') };
+  if (it.iqama) return { title: t('حانت إقامة صلاة {p}', { p: prayerName(it.name) }), body: t('حيّ على الصلاة') };
+  if (it.pre) return { title: t('بعد {m} دقيقة: صلاة {p}', { m: it.minutes, p: prayerName(it.name) }), body: t('استعد للصلاة') };
+  return { title: t('حان وقت صلاة {p}', { p: prayerName(it.name) }), body: t('حيّ على الصلاة') };
+}
 
 export async function scheduleAdhan(lat, lon, now = appNow()) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
   if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
   const days = [];
-  for (let i = 0; i < SCHEDULE_DAYS; i++) {
+  const st = getSettings();
+  const span = [7, 14, 21].includes(Number(st.scheduleDays)) ? Number(st.scheduleDays) : SCHEDULE_DAYS;
+  for (let i = 0; i < span; i++) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
     try { const r = await fetchDay(lat, lon, date); days.push({ date, times: r.times, tz: r.tz }); } catch { break; }
   }
-  const st = getSettings();
-  const items = buildSchedule(days, now, st.adhan, { alerts: st.alert, pre: st.preMinutes });
+  const items = buildSchedule(days, now, st.adhan, {
+    alerts: st.alert, pre: st.preMinutes, preBy: st.preBy, iqamaBy: st.iqamaBy, quiet: st.quiet,
+    suhoor: st.suhoorAlert, qiyam: st.qiyamAlert, imsak: st.imsakMinutes,
+  }).sort((x, y) => x.at - y.at).slice(0, MAX_ALARMS);
   const pending = await LocalNotifications.getPending();
   // Offline (or the service failing) must not shrink a good schedule down to one day or none.
   if (days.length < MIN_DAYS_TO_REPLACE && pending.notifications.length) return 0;
@@ -71,8 +125,7 @@ export async function scheduleAdhan(lat, lon, now = appNow()) {
   await LocalNotifications.schedule({
     notifications: items.map((it) => ({
       id: it.id,
-      title: it.pre ? t('بعد {m} دقيقة: صلاة {p}', { m: it.minutes, p: prayerName(it.name) }) : t('حان وقت صلاة {p}', { p: prayerName(it.name) }),
-      body: it.pre ? t('استعد للصلاة') : t('حيّ على الصلاة'),
+      ...textFor(it),
       channelId: channelFor(it).id,
       // the phone fires by its own clock, which is the app's clock minus the correction
       schedule: { at: new Date(it.at.getTime() - clockOffsetMs()), allowWhileIdle: true },
