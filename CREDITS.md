@@ -9,3 +9,4 @@
 - Places: OpenStreetMap data via Overpass API. Weather and marine: Open-Meteo.
 - Emergency numbers: `emergency-numbers` package (MIT), data from Wikipedia (CC BY-SA); verify before relying on them.
 - Product data: Open Food Facts (ODbL / DbCL); halal and health notes are heuristic and advisory only. Barcode decoding: ZXing (Apache-2.0).
+- Offline prayer times: adhan-js by Batoul Apps (https://github.com/batoulapps/adhan-js), MIT.

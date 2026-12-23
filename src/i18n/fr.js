@@ -223,4 +223,6 @@ export default {
   'فحص حساب الأوقات': 'Vérifier le calcul des horaires',
   'بدأ التنزيل. عند انتهائه اضغط الإشعار في أعلى الهاتف ثم «تثبيت».': 'Téléchargement lancé. Une fois terminé, touchez la notification en haut du téléphone puis « Installer ».',
   'تعذر بدء التنزيل. افتح الرابط من متصفح الهاتف.': 'Impossible de lancer le téléchargement. Ouvrez le lien depuis le navigateur du téléphone.',
+  'حساب داخل الهاتف (بدون إنترنت)': 'Calculé sur le téléphone (hors ligne)',
+  'حساب المواقيت بدون إنترنت': 'Calcul des horaires hors ligne',
 };

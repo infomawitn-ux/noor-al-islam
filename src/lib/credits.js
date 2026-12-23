@@ -5,6 +5,7 @@ export const CREDITS = [
   { label: 'صوت التلاوة', name: 'islamic.network', licence: '', url: 'https://islamic.network' },
   { label: 'التفسير', name: 'AlQuran.cloud', licence: '', url: 'https://alquran.cloud' },
   { label: 'مواقيت الصلاة والتاريخ الهجري', name: 'Aladhan', licence: '', url: 'https://aladhan.com' },
+  { label: 'حساب المواقيت بدون إنترنت', name: 'adhan-js (Batoul Apps)', licence: 'MIT', url: 'https://github.com/batoulapps/adhan-js' },
   { label: 'الطقس والبحر', name: 'Open-Meteo', licence: 'CC BY 4.0', url: 'https://open-meteo.com' },
   { label: 'الخرائط والأماكن', name: '© OpenStreetMap contributors', licence: 'ODbL', url: 'https://www.openstreetmap.org/copyright' },
   { label: 'صور الأقمار الصناعية', name: 'NASA GIBS', licence: '', url: 'https://earthdata.nasa.gov/gibs' },

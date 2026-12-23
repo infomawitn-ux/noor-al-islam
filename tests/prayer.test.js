@@ -54,9 +54,13 @@ describe('fetchDay', () => {
     const r = await fetchDay(30, 31, new Date(2026, 11, 20));
     expect(r.times.Isha).toBe('19:30');
   });
-  it('throws clear error with no cache', async () => {
+  it('computes on the phone when there is no internet and nothing cached', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('net')));
-    await expect(fetchDay(1, 2, new Date(2026, 11, 20))).rejects.toThrow('لا اتصال ولا بيانات محفوظة');
+    const r = await fetchDay(1, 2, new Date(2026, 11, 20));
+    expect(r.offline).toBe(true);
+    expect(r.times.Fajr).toMatch(/^\d\d:\d\d$/);
+    expect(r.hijri.year).toBe(1448);
+    expect(localStorage.length).toBe(0); // computed times are never cached as if they came from the internet
   });
 });
 

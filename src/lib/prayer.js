@@ -2,6 +2,7 @@ import { t } from './i18n.js';
 import { PRAYER_ORDER } from '../config.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 import { getSettings } from './settings.js';
+import { computeDay } from './offline-times.js';
 
 const DAY_MS = 24 * 3600 * 1000;
 const clean = (s) => String(s).replace(/\s*\(.*\)\s*$/, '').trim();
@@ -30,7 +31,8 @@ async function fetchRaw(lat, lon, date, opts) {
     if (angles) url += `&method=99&methodSettings=${angles.split(',')[0]},null,${angles.split(',')[1]}`;
     else if (method !== 'auto') url += `&method=${method}`;
     if (hl !== 'auto') url += `&latitudeAdjustmentMethod=${hl}`;
-    let res = await fetch(url);
+    // a weak connection must not leave the screen empty: give up after 8 s and compute on the phone
+    let res = await fetch(url, { signal: AbortSignal.timeout?.(8000) });
     if (!res.ok) throw new Error('http ' + res.status);
     let { data } = await res.json();
     // 'auto' lets Aladhan choose; outside France it picks the French UOIF method (12 degrees), which puts Fajr/Isha
@@ -46,6 +48,8 @@ async function fetchRaw(lat, lon, date, opts) {
         if (fallbackFailed) await new Promise((r) => setTimeout(r, 400 * (i + 1)));
       }
     }
+    // remembered so the same method can be used later without internet
+    if (!angles && method === 'auto' && !fallbackFailed && data.meta?.method?.id != null) cacheSet('autoMethod', { id: data.meta.method.id, lat, lon }, 3650 * DAY_MS);
     const times = {};
     for (const p of PRAYER_ORDER) times[p] = clean(data.timings[p]);
     const h = data.date.hijri;
@@ -58,7 +62,11 @@ async function fetchRaw(lat, lon, date, opts) {
   } catch (e) {
     const stale = cacheGetStale(key);
     if (stale) return stale;
-    throw new Error(t('لا اتصال ولا بيانات محفوظة'));
+    try {
+      return { ...computeDay(lat, lon, date, opts), method: t('حساب داخل الهاتف (بدون إنترنت)'), offline: true };
+    } catch {
+      throw new Error(t('لا اتصال ولا بيانات محفوظة'));
+    }
   }
 }
 
