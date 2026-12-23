@@ -51,3 +51,14 @@ describe('settings screen', () => {
     await vi.waitFor(() => expect(root.querySelector('#loc-status').textContent).toContain('تعذر تحديد موقعك'));
   });
 });
+
+describe('store build', () => {
+  it('has no update controls', async () => {
+    const { mountSettings } = await import('../src/ui/settings.js');
+    const { getSettings, setSetting } = await import('../src/lib/settings.js');
+    const root = document.createElement('div');
+    mountSettings(root, { getSettings, setSetting, setAdhan: () => {}, onChange: () => {}, store: true, getLabel: () => '' });
+    expect(root.querySelector('[data-act=check-update]')).toBeNull();
+    expect(root.querySelector('[data-bool=updateCheck]')).toBeNull();
+  });
+});

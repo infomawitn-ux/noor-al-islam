@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "app.alrafeeq"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 41
-        versionName "1.0.40"
+        versionCode 42
+        versionName "1.0.41"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -36,6 +36,8 @@ android {
             }
         }
     }
+    // `-Pplay` builds the store version: same app, without the self-update code.
+    sourceSets { main { java.srcDirs += project.hasProperty('play') ? 'src/play/java' : 'src/direct/java' } }
     buildTypes {
         release {
             minifyEnabled false

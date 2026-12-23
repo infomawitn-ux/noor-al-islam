@@ -12,6 +12,8 @@ import { checkUpdate, checkUpdateNow } from './lib/update.js';
 
 applyLang();
 
+// The Play Store build (VITE_STORE=play) must not look for or download its own updates.
+const STORE = import.meta.env.VITE_STORE === 'play';
 const app = document.getElementById('app');
 app.innerHTML = `
   <header class="brand"><button id="back" hidden></button><span id="brand-name"></span><button id="gear">⚙</button></header>
@@ -176,7 +178,7 @@ mounters.settings = async (el) => {
     getSettings, setSetting, setAdhan, onChange: onSettingChange, notif, searchCity, saveLocation,
     useGps: async () => { currentLoc = await getLocation(true); return currentLoc; },
     getLabel: () => currentLoc?.label || cacheGetStale('lastLocation')?.label || '',
-    version: appVersion(), checkNow,
+    version: appVersion(), checkNow, store: STORE,
   });
 };
 
@@ -317,7 +319,7 @@ const dash = mountDashboard(document.getElementById('dashboard'), {
   },
 });
 async function lookForUpdate() {
-  if (!getSettings().updateCheck) { pendingUpdate = null; dash.render(); return; }
+  if (STORE || !getSettings().updateCheck) { pendingUpdate = null; dash.render(); return; }
   pendingUpdate = await checkUpdate(appVersion());
   dash.render();
 }

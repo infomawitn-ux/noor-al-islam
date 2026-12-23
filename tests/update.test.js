@@ -105,6 +105,6 @@ describe('update button downloads inside the app', () => {
   it('native side: plugin registered, only this repository can be downloaded', async () => {
     const { readFileSync } = await import('node:fs');
     expect(readFileSync('android/app/src/main/java/app/alrafeeq/MainActivity.java', 'utf8')).toContain('AppUpdatePlugin.class');
-    expect(readFileSync('android/app/src/main/java/app/alrafeeq/AppUpdatePlugin.java', 'utf8')).toContain('https://github.com/infomawitn-ux/noor-al-islam/');
+    expect(readFileSync('android/app/src/direct/java/app/alrafeeq/AppUpdatePlugin.java', 'utf8')).toContain('https://github.com/infomawitn-ux/noor-al-islam/');
   });
 });

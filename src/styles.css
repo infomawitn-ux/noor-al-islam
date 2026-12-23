@@ -59,6 +59,7 @@ main { padding-bottom: 24px; }
 #city-list { list-style:none; padding:0; } #city-list button { width:100%; text-align:start; }
 .card button { padding:10px 12px; border-radius:10px; border:0; background:var(--accent); color:#0a2a52; margin-inline-end:6px; }
 .card .surah-row, .card .search button { background:none; }
+.card .surah-row { color:var(--text); }
 .card .search button { background:var(--accent); }
 .about-logo { width:72px; height:72px; border-radius:16px; display:block; margin:6px auto; }
 
@@ -124,7 +125,7 @@ button.cal-d { cursor:pointer; }
 #ai small { display:block; margin-top:4px; }
 .tile:last-child:nth-child(3n+1) { grid-column:span 6; flex-direction:row; gap:10px; }
 .dhikr-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-.dhikr-tabs button { margin:0; }
+.dhikr-tabs button { margin:0; padding:10px 12px; border:1px solid #ffffff26; border-radius:10px; background:var(--card); color:var(--text); }
 .dhikr-tabs button[aria-pressed="true"] { background:var(--accent); color:#04203f; }
 .dhikr p { font-size:var(--ayah-size, 1.4rem); line-height:2; margin:0 0 8px; }
 .dhikr small { display:block; opacity:.75; }

@@ -6,3 +6,4 @@ android/app/build
 noor-al-islam-debug.apk
 noor-al-islam.apk
 .enola
+*.aab
