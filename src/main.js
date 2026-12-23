@@ -23,6 +23,7 @@ app.innerHTML = `
     <section id="guide" hidden></section>
     <section id="scan" hidden></section>
     <section id="ai" hidden></section>
+    <section id="adhkar" hidden></section>
     <section id="settings" hidden></section>
     <section id="prayer-settings" hidden></section>
     <section id="quran-settings" hidden></section>
@@ -43,7 +44,7 @@ function labelShell() {
 
 // Where the back arrow leads from each screen.
 const PARENT = {
-  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', ai: 'dashboard', settings: 'dashboard',
+  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', ai: 'dashboard', adhkar: 'dashboard', settings: 'dashboard',
   'cal-greg': 'dashboard', 'cal-hijri': 'dashboard', 'prayer-settings': 'home', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
 };
 let toastTimer;
@@ -68,6 +69,11 @@ async function locationForTabs() {
 }
 
 const mounters = {
+  async adhkar(el) {
+    const [{ mountAdhkar }, { loadQuran }] = await Promise.all([import('./ui/adhkar.js'), import('./lib/quran.js')]);
+    const [data, quran] = await Promise.all([fetch('./data/adhkar.json').then((r) => r.json()), loadQuran()]);
+    mountAdhkar(el, { data, quran, now: appNow, vibrate: (ms) => navigator.vibrate?.(ms) });
+  },
   async ai(el) { (await import('./ui/ai.js')).mountAi(el); },
   async quran(el) {
     const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }] = await Promise.all([

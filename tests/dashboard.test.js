@@ -14,16 +14,16 @@ describe('dashboard', () => {
     return { root, open, d };
   };
 
-  it('shows the current time first, then the six features each with an icon', () => {
+  it('shows the current time first, then the seven features each with an icon', () => {
     const { root, d } = mk();
     expect(root.querySelector('#d-time').textContent).toBe('10:05');
     expect(root.querySelector('#d-sec').textContent).toBe(':07');
     expect(root.firstElementChild.classList.contains('hero')).toBe(true);
     const tiles = [...root.querySelectorAll('.tile')];
     expect(tiles.map((t) => t.dataset.open)).toEqual(TILES.map(([id]) => id));
-    expect(tiles).toHaveLength(6);
+    expect(tiles).toHaveLength(7);
     tiles.forEach((t) => expect(t.querySelector('svg')).not.toBeNull());
-    expect(new Set(tiles.map((t) => t.querySelector('svg').innerHTML)).size).toBe(6);
+    expect(new Set(tiles.map((t) => t.querySelector('svg').innerHTML)).size).toBe(7);
     d.stop();
   });
   it('clock keeps ticking', () => {
