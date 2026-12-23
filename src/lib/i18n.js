@@ -33,5 +33,5 @@ export function applyLang() {
   if (!el) return;
   el.lang = currentLang();
   el.dir = isRtl() ? 'rtl' : 'ltr';
-  globalThis.document.title = t('نور الإسلام');
+  globalThis.document.title = t('مِشكاة');
 }

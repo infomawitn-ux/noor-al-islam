@@ -33,7 +33,7 @@ app.innerHTML = `
     <section id="cal-hijri" hidden></section>
   </main>`;
 function labelShell() {
-  document.getElementById('brand-name').textContent = t('نور الإسلام');
+  document.getElementById('brand-name').textContent = t('مِشكاة');
   document.getElementById('gear').setAttribute('aria-label', t('الإعدادات'));
   const back = document.getElementById('back');
   back.setAttribute('aria-label', t('رجوع'));

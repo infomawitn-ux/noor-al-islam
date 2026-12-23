@@ -47,7 +47,7 @@ export default {
   'التفسير غير متاح بدون اتصال': 'Le tafsir n\'est pas disponible hors ligne',
   'صافٍ': 'Dégagé', 'غالباً صافٍ': 'Plutôt dégagé', 'غائم جزئياً': 'Partiellement nuageux', 'غائم': 'Nuageux', 'ضباب': 'Brouillard', 'رذاذ': 'Bruine', 'مطر': 'Pluie', 'ثلج': 'Neige',
   'زخات مطر': 'Averses', 'عاصفة رعدية': 'Orage', 'غير معروف': 'Inconnu', 'الطقس غير متاح': 'Météo indisponible', 'الرادار غير متاح': 'Radar indisponible',
-  'الصلاة': 'Prière', 'القرآن': 'Coran', 'الخريطة': 'Carte', 'الدليل': 'Guide', 'المنتجات': 'Produits', 'نور الإسلام': 'Noor al-Islam', 'الإعدادات': 'Réglages',
+  'الصلاة': 'Prière', 'القرآن': 'Coran', 'الخريطة': 'Carte', 'الدليل': 'Guide', 'المنتجات': 'Produits', 'مِشكاة': 'Mishkat', 'الإعدادات': 'Réglages',
   'الإشعارات': 'Notifications', 'ممنوحة': 'accordées', 'غير ممنوحة': 'non accordées', 'المنبّه الدقيق': 'Alarme exacte', 'ممنوح': 'accordée', 'غير ممنوح': 'non accordée',
   'تجربة الأذان': 'Test de l\'adhan', 'هكذا سيصلك التنبيه': 'Voici comment l\'alerte arrivera',
   'جارٍ التحميل…': 'Chargement…', 'تعذر التحميل. تحقق من الاتصال وإذن الموقع ثم أعد المحاولة.': 'Chargement impossible. Vérifiez la connexion et l\'autorisation de localisation, puis réessayez.',

@@ -46,7 +46,7 @@ export function mountSettings(root, deps) {
       </div>
       <div class="card"><h2>${tr('حول التطبيق')}</h2>
         <img class="about-logo" src="./icon-192.png" alt="" />
-        <div>${tr('نور الإسلام')}${version ? ' · ' + tr('الإصدار') + ' ' + esc(version) : ''}</div>
+        <div>${tr('مِشكاة')}${version ? ' · ' + tr('الإصدار') + ' ' + esc(version) : ''}</div>
         <small>${tr('تطبيق مجاني بلا إعلانات. حكم الحلال في الماسح تقدير آلي وليس فتوى.')}</small>
         <details class="credits"><summary>${tr('المصادر والشكر')}</summary>
           <ul>${CREDITS.map((c) => `<li>${tr(c.label)}: <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.licence ? ` <small>(${esc(c.licence)})</small>` : ''}</li>`).join('')}</ul>

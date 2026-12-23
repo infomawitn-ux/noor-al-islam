@@ -21,7 +21,7 @@ Status: OK = fine for free, non-commercial sharing with attribution. WATCH = fin
 | Open Food Facts | ODbL (database) + CC BY-SA (images); credit required; send an identifying User-Agent | ACTION | Add in-app credit. Product halal/health notes stay "advisory only". |
 | YouTube Makkah live stream | Embedded through YouTube's official player (allowed by YouTube ToS); the owner can disable embedding | WATCH | Keep the "open in YouTube" fallback. |
 | App logo | Supplied by the owner (AI-generated image) | WATCH | Owner must confirm they may use it commercially; AI images may not be protected by copyright. |
-| Name "نور الإسلام" | Very common name | WATCH | Search the Play Store / App Store for a clash before publishing. |
+| Name "مِشكاة" (Mishkat, renamed from "نور الإسلام") | Availability not checked | WATCH | Search the Play Store / App Store for a clash before publishing. |
 | Store rules | Google Play and App Store accept religious content; need privacy policy (exists) and data-safety form | later | Complete when publishing. |
 
 Summary: nothing blocks sharing a free, ad-free app with friends. Three things to do first: in-app credits (Tanzil, islamic.network, Open-Meteo, Open Food Facts), verify the logo rights, and stop treating OSM tiles / RainViewer / Open-Meteo / islamic.network audio as permanent once the project earns money.

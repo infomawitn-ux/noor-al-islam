@@ -58,7 +58,7 @@ export default {
   'صافٍ': 'Clear', 'غالباً صافٍ': 'Mostly clear', 'غائم جزئياً': 'Partly cloudy', 'غائم': 'Cloudy', 'ضباب': 'Fog', 'رذاذ': 'Drizzle', 'مطر': 'Rain', 'ثلج': 'Snow',
   'زخات مطر': 'Rain showers', 'عاصفة رعدية': 'Thunderstorm', 'غير معروف': 'Unknown', 'الطقس غير متاح': 'Weather unavailable', 'الرادار غير متاح': 'Radar unavailable',
   // Shell
-  'الصلاة': 'Prayer', 'القرآن': 'Quran', 'الخريطة': 'Map', 'الدليل': 'Guide', 'المنتجات': 'Products', 'نور الإسلام': 'Noor al-Islam', 'الإعدادات': 'Settings',
+  'الصلاة': 'Prayer', 'القرآن': 'Quran', 'الخريطة': 'Map', 'الدليل': 'Guide', 'المنتجات': 'Products', 'مِشكاة': 'Mishkat', 'الإعدادات': 'Settings',
   'الإشعارات': 'Notifications', 'ممنوحة': 'granted', 'غير ممنوحة': 'not granted', 'المنبّه الدقيق': 'Exact alarm', 'ممنوح': 'granted', 'غير ممنوح': 'not granted',
   'تجربة الأذان': 'Adhan test', 'هكذا سيصلك التنبيه': 'This is how the alert will arrive',
   'جارٍ التحميل…': 'Loading…', 'تعذر التحميل. تحقق من الاتصال وإذن الموقع ثم أعد المحاولة.': 'Could not load. Check your connection and location permission, then try again.',

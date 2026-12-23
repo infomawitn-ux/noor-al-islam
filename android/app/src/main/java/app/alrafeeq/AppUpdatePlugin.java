@@ -24,7 +24,7 @@ public class AppUpdatePlugin extends Plugin {
         }
         try {
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
-            r.setTitle("Noor al-Islam");
+            r.setTitle("Mishkat");
             r.setDescription("Update");
             r.setMimeType("application/vnd.android.package-archive");
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
