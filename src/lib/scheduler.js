@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { ADHAN_PRAYERS, prayerName, PRAYER_ORDER } from '../config.js';
-import { fetchDay, zonedDate } from './prayer.js';
+import { fetchDay, localDay, zonedDate } from './prayer.js';
 import { getSettings } from './settings.js';
 import { ensureAdhanPermissions } from './permissions.js';
 import { appNow, clockOffsetMs } from './clock.js';
@@ -85,6 +85,8 @@ const channelFor = (it) => ((it.pre || it.iqama || it.night) && it.mode === 'adh
 
 // How many days ahead alarms are set. The phone fires them even if the app is never opened again.
 export const SCHEDULE_DAYS = 14;
+// The list handed to Android, which keeps arming the coming days from it without the app being opened.
+export const QUEUE_DAYS = 365;
 // Samsung phones keep at most ~500 alarms per app.
 export const MAX_ALARMS = 450;
 // Fewer fetched days than this must never replace a longer schedule that is already set.
@@ -99,6 +101,16 @@ function textFor(it) {
   return { title: t('حان وقت صلاة {p}', { p: prayerName(it.name) }), body: t('حيّ على الصلاة') };
 }
 
+async function saveQueue(days, notifications) {
+  try {
+    const { registerPlugin } = await import('@capacitor/core');
+    await registerPlugin('AdhanQueue').set({
+      days,
+      notifications: notifications.map((n) => ({ ...n, schedule: { ...n.schedule, at: n.schedule.at.toISOString() } })),
+    });
+  } catch { /* not on Android: the alarms already set still work */ }
+}
+
 export async function scheduleAdhan(lat, lon, now = appNow()) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
   if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
@@ -109,28 +121,35 @@ export async function scheduleAdhan(lat, lon, now = appNow()) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
     try { const r = await fetchDay(lat, lon, date); days.push({ date, times: r.times, tz: r.tz }); } catch { break; }
   }
-  const items = buildSchedule(days, now, st.adhan, {
+  const build = (list) => buildSchedule(list, now, st.adhan, {
     alerts: st.alert, pre: st.preMinutes, preBy: st.preBy, iqamaBy: st.iqamaBy, quiet: st.quiet,
     suhoor: st.suhoorAlert, qiyam: st.qiyamAlert, imsak: st.imsakMinutes, screen: st.adhanScreen,
-  }).sort((x, y) => x.at - y.at).slice(0, MAX_ALARMS);
+  }).sort((x, y) => x.at - y.at);
+  const items = build(days).slice(0, MAX_ALARMS);
   const pending = await LocalNotifications.getPending();
   // Offline (or the service failing) must not shrink a good schedule down to one day or none.
   if (days.length < MIN_DAYS_TO_REPLACE && pending.notifications.length) return 0;
   if (pending.notifications.length) await LocalNotifications.cancel({ notifications: pending.notifications });
-  if (!items.length) return 0;
+  if (!items.length) { await saveQueue(span, []); return 0; }
   for (const id of OLD_CHANNELS) await LocalNotifications.deleteChannel({ id }).catch(() => {});
   for (const c of Object.values(CHANNELS)) {
     await LocalNotifications.createChannel({ ...c, name: t(c.name), visibility: 1, vibration: true }).catch(() => {});
   }
-  await LocalNotifications.schedule({
-    notifications: items.map((it) => ({
+  const toNotification = (it) => ({
       id: it.id,
       ...textFor(it),
       ...(it.screen ? { extra: { fullScreen: true, prayer: it.name } } : {}),
       channelId: channelFor(it).id,
       // the phone fires by its own clock, which is the app's clock minus the correction
       schedule: { at: new Date(it.at.getTime() - clockOffsetMs()), allowWhileIdle: true },
-    })),
   });
+  await LocalNotifications.schedule({ notifications: items.map(toNotification) });
+  // the rest of the year is worked out on the phone; opening the app refreshes it
+  const later = [];
+  for (let i = days.length; i < QUEUE_DAYS; i++) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    try { const r = localDay(lat, lon, date, st); later.push({ date, times: r.times, tz: null }); } catch { break; }
+  }
+  await saveQueue(span, build([...days, ...later]).map(toNotification));
   return items.length;
 }

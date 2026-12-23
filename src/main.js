@@ -141,7 +141,7 @@ async function onSettingChange(key) {
     applyLang();
     labelShell();
     Object.keys(mounted).filter((k) => k !== 'settings').forEach(remount);
-    cacheSet('scheduledDay', '', 1);
+    cacheSet('scheduledDay2', '', 1);
     if (currentLoc) await load(currentLoc, true);
     const cur = app.querySelector('main > section:not([hidden])');
     if (cur && !['home', 'settings', 'dashboard'].includes(cur.id)) showTab(cur.id, null, { push: false });
@@ -153,7 +153,7 @@ async function onSettingChange(key) {
     if (currentLoc) await load(currentLoc, true);
   }
   if (['adhan', 'alert', 'preMinutes', 'preBy', 'iqamaBy', 'quiet', 'suhoorAlert', 'qiyamAlert', 'scheduleDays'].includes(key) && currentLoc && isNative()) {
-    cacheSet('scheduledDay', '', 1);
+    cacheSet('scheduledDay2', '', 1);
     await load(currentLoc, true);
   }
   if (['quran', 'ayahSize', 'resumeLast'].includes(key)) remount('quran');
@@ -379,12 +379,12 @@ async function load(loc, force = false) {
       const prev = cacheGetStale('scheduledFor');
       const moved = !prev || Math.abs(prev.lat - loc.lat) > 0.2 || Math.abs(prev.lon - loc.lon) > 0.2;
       const day = now.toDateString();
-      if (force || moved || cacheGetStale('scheduledDay') !== day) {
+      if (force || moved || cacheGetStale('scheduledDay2') !== day) {
         const { scheduleAdhan } = await import('./lib/scheduler.js');
         const n = await scheduleAdhan(loc.lat, loc.lon).catch(() => 0);
         if (n > 0) {
           cacheSet('scheduledFor', loc, 3650 * 864e5);
-          cacheSet('scheduledDay', day, 3650 * 864e5);
+          cacheSet('scheduledDay2', day, 3650 * 864e5);
         }
       }
     }

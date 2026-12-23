@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AdhanScreenPlugin.class);
         registerPlugin(AppUpdatePlugin.class);
+        registerPlugin(AdhanQueuePlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         showOverLockScreenIfFromAlert(getIntent());

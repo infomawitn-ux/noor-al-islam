@@ -9,6 +9,8 @@ const LN = {
   deleteChannel: vi.fn(async () => {}),
 };
 vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: LN }));
+const Q = { set: vi.fn(async () => {}) };
+vi.mock('@capacitor/core', () => ({ registerPlugin: () => Q }));
 vi.mock('../src/lib/permissions.js', () => ({ ensureAdhanPermissions: async () => true }));
 let failFrom = Infinity;
 let calls = 0;
@@ -20,7 +22,7 @@ vi.mock('../src/lib/prayer.js', async (orig) => ({
   }),
 }));
 
-const { scheduleAdhan, SCHEDULE_DAYS } = await import('../src/lib/scheduler.js');
+const { scheduleAdhan, SCHEDULE_DAYS, QUEUE_DAYS } = await import('../src/lib/scheduler.js');
 const now = new Date(2026, 11, 20, 0, 1);
 
 describe('scheduling reliability', () => {
@@ -31,6 +33,25 @@ describe('scheduling reliability', () => {
     const n = await scheduleAdhan(33, -7, now);
     expect(n).toBe(14 * 5);
     expect(LN.schedule.mock.calls[0][0].notifications).toHaveLength(70);
+  });
+
+  it('hands Android a year of alerts, sorted, so it can renew them alone', async () => {
+    await scheduleAdhan(33, -7, now);
+    const [{ days, notifications }] = Q.set.mock.calls[0];
+    expect(days).toBe(14);
+    expect(notifications).toHaveLength(QUEUE_DAYS * 5);
+    const at = notifications.map((n) => Date.parse(n.schedule.at));
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(new Set(notifications.map((n) => n.id)).size).toBe(notifications.length);
+    expect(notifications[0].channelId).toBe('adhan-v4');
+  });
+
+  it('turning every alert off empties the list too', async () => {
+    const { setSetting } = await import('../src/lib/settings.js');
+    setSetting('alert', { Fajr: 'off', Dhuhr: 'off', Asr: 'off', Maghrib: 'off', Isha: 'off', Sunrise: 'off' });
+    LN.pending = [{ id: 1 }];
+    expect(await scheduleAdhan(33, -7, now)).toBe(0);
+    expect(Q.set.mock.calls[0][0].notifications).toEqual([]);
   });
 
   it('a failed network does not shrink an existing schedule', async () => {

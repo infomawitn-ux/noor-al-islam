@@ -107,6 +107,13 @@ export function applyFixed(times, fixed, jumuah, date) {
   return out;
 }
 
+// A day worked out on the phone alone, with the user's own corrections: used to fill the year ahead.
+export function localDay(lat, lon, date, opts = getSettings()) {
+  const r = computeDay(lat, lon, date, opts);
+  const times = opts.offsets ? applyOffsets(r.times, opts.offsets) : r.times;
+  return { ...r, times: applyFixed(times, opts.fixedTimes, opts.jumuahTime, date) };
+}
+
 export async function fetchDay(lat, lon, date, opts = getSettings()) {
   const r = await fetchRaw(lat, lon, date, opts);
   let times = opts.offsets ? applyOffsets(r.times, opts.offsets) : r.times;
