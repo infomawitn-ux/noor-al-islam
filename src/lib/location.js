@@ -34,9 +34,9 @@ const PLACE = 'placeName';
 const near = (a, b) => a && b && Math.abs(a.lat - b.lat) < 0.05 && Math.abs(a.lon - b.lon) < 0.05;
 
 // City and country for a position, asked from OpenStreetMap only when the user taps their location. Returns '' on failure.
-export async function placeName(lat, lon, fetchImpl = fetch) {
+export async function placeName(lat, lon, fetchImpl = fetch, lang = currentLang()) {
   try {
-    const res = await fetchImpl(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=${currentLang()}&lat=${lat}&lon=${lon}`);
+    const res = await fetchImpl(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=${lang}&lat=${lat}&lon=${lon}`);
     if (!res.ok) return '';
     const a = (await res.json()).address || {};
     const city = a.city || a.town || a.village || a.municipality || a.county || a.state || '';

@@ -47,3 +47,41 @@ describe('guide ui', () => {
     expect(root.textContent).toContain('تعذر تحديد موقعك');
   });
 });
+
+describe('pharmacies', () => {
+  const ph = (id, name, hours) => ({ id, name, hours, lat: 46.1, lon: 11.1, distanceM: 100, website: null, phone: '+39' });
+  const open = async (over = {}) => {
+    const s = setup({
+      getLocation: vi.fn().mockResolvedValue({ lat: 46.14, lon: new Date(2026, 11, 21).getTimezoneOffset() * -0.25 }),
+      fetchPlaces: vi.fn().mockResolvedValue([ph('1', 'closed one', 'Mo-Fr 14:00-15:00'), ph('2', 'no hours', null), ph('3', 'open one', 'Mo-Fr 08:00-20:00'), ph('4', 'all night', '24/7')]),
+      countryFromLocation: vi.fn().mockResolvedValue({ code: 'IT', name: 'Italia' }),
+      placeName: vi.fn().mockResolvedValue('Lavis\u060C Italia'),
+      now: () => new Date(2026, 11, 21, 10, 0),
+      ...over,
+    });
+    await flush();
+    const sel = s.root.querySelector('#cat'); sel.value = 'pharmacy'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    await flush(); await flush();
+    return s;
+  };
+  const names = (root) => [...root.querySelectorAll('#places .place b')].map((b) => b.textContent);
+  it('labels each pharmacy and filters to the open ones', async () => {
+    const { root, deps } = await open();
+    expect(root.querySelectorAll('.badge.closed')).toHaveLength(1);
+    expect(root.querySelectorAll('.badge.unknown')).toHaveLength(1);
+    root.querySelector('[data-act=open-now]').click();
+    expect(names(root)).toEqual(['all night', 'open one', 'no hours']);
+    root.querySelector('[data-act=open-now]').click();
+    expect(names(root)).toHaveLength(4);
+    expect(deps.fetchPlaces).toHaveBeenCalledTimes(2);
+  });
+  it('links the duty search in the country language', async () => {
+    const { root, deps } = await open();
+    expect(deps.placeName.mock.calls[0][2]).toBe('it');
+    expect(root.querySelector('a.duty').getAttribute('href')).toBe('https://www.google.com/search?q=farmacia%20di%20turno%20Lavis');
+  });
+  it('no pharmacy bar for other categories', async () => {
+    const { root } = setup(); await flush(); await flush();
+    expect(root.querySelector('[data-act=open-now]')).toBeNull();
+  });
+});

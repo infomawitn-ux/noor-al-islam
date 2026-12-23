@@ -17,11 +17,12 @@ export const ICONS = {
   guide: svg('<circle cx="24" cy="24" r="17"/><path d="M30 18l-3.5 8.5L18 30l3.5-8.5z"/><circle cx="24" cy="24" r="1.2" fill="currentColor"/>'),
   'cal-greg': svg('<rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15 26h4M22 26h4M29 26h4M15 33h4M22 33h4M29 33h4"/>'),
   'cal-hijri': svg('<rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M28 24a6.5 6.5 0 1 0 0 11 5 5 0 0 1 0-11z"/>'),
+  ai: svg('<rect x="9" y="13" width="30" height="24" rx="8"/><path d="M24 13V7M5 22v7M43 22v7"/><circle cx="18" cy="24" r="2.5"/><circle cx="30" cy="24" r="2.5"/><path d="M19 31h10"/>'),
   scan: svg('<path d="M8 16v-5a3 3 0 0 1 3-3h5M32 8h5a3 3 0 0 1 3 3v5M40 32v5a3 3 0 0 1-3 3h-5M16 40h-5a3 3 0 0 1-3-3v-5"/><path d="M15 17v14M20 17v14M25 17v14M30 17v14M34 17v14"/>'),
 };
 export const CALENDARS = [['cal-greg', 'التقويم الميلادي'], ['cal-hijri', 'التقويم الهجري']];
 export const TILES = [
-  ['home', 'الصلاة'], ['quran', 'القرآن'], ['map-tab', 'الخريطة'], ['guide', 'الدليل'], ['scan', 'المنتجات'],
+  ['home', 'الصلاة'], ['quran', 'القرآن'], ['map-tab', 'الخريطة'], ['guide', 'الدليل'], ['scan', 'المنتجات'], ['ai', 'الذكاء الاصطناعي'],
 ];
 
 // deps: { open(tab), getData() -> { today, tomorrow, location } | null, getUpdate() -> { version, url } | null, dismissUpdate(version) }

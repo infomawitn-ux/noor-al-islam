@@ -73,7 +73,6 @@ main { padding-bottom: 24px; }
 .tile { grid-column:span 2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:12px 4px; margin:0; border:1px solid #ffffff26; border-radius:20px; color:var(--text); background:linear-gradient(160deg,#1f60b0,#0d3463); box-shadow:0 4px 12px #0005; font:inherit; font-weight:700; font-size:.9rem; cursor:pointer; }
 .tile .tile-ic svg { width:32px; height:32px; }
 .tile:active { transform:scale(.97); }
-.tile:nth-child(n+4) { grid-column:span 3; flex-direction:row; gap:10px; padding:12px; }
 .tile-ic { color:var(--accent); display:flex; }
 .live { padding:12px; }
 .live-title { font-weight:700; color:var(--accent); margin-bottom:6px; }
@@ -117,3 +116,9 @@ button.cal-d { cursor:pointer; }
 .cal-year { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .cal-mini { background:#00000026; border:0; border-radius:12px; padding:6px; margin:0; color:var(--text); font:inherit; cursor:pointer; }
 .cal-mini .cal-d { padding:2px 0; font-size:.65rem; border-radius:4px; } .cal-mini .cal-h { font-size:.55rem; }
+.pharm-btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+.pharm-btns button[aria-pressed="true"] { background:var(--accent); color:#04203f; }
+.duty { color:var(--accent); font-weight:700; }
+.badge { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:10px; background:#ffffff26; }
+.badge.open { background:#1d7a46; color:#fff; } .badge.closed { background:#8c2f2f; color:#fff; }
+#ai small { display:block; margin-top:4px; }

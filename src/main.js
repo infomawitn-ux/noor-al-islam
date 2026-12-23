@@ -22,6 +22,7 @@ app.innerHTML = `
     <section id="map-tab" hidden></section>
     <section id="guide" hidden></section>
     <section id="scan" hidden></section>
+    <section id="ai" hidden></section>
     <section id="settings" hidden></section>
     <section id="prayer-settings" hidden></section>
     <section id="quran-settings" hidden></section>
@@ -42,7 +43,7 @@ function labelShell() {
 
 // Where the back arrow leads from each screen.
 const PARENT = {
-  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', settings: 'dashboard',
+  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', ai: 'dashboard', settings: 'dashboard',
   'cal-greg': 'dashboard', 'cal-hijri': 'dashboard', 'prayer-settings': 'home', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
 };
 let toastTimer;
@@ -67,6 +68,7 @@ async function locationForTabs() {
 }
 
 const mounters = {
+  async ai(el) { (await import('./ui/ai.js')).mountAi(el); },
   async quran(el) {
     const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }] = await Promise.all([
       import('./lib/quran.js'), import('./ui/quran.js'), import('./lib/audio.js'), import('./lib/tafsir.js'),
@@ -84,7 +86,7 @@ const mounters = {
     const [{ mountGuide }, { fetchPlaces }, { countryFromLocation, emergencyFor }] = await Promise.all([
       import('./ui/guide.js'), import('./lib/places.js'), import('./lib/emergency.js'),
     ]);
-    mountGuide(el, { getLocation: locationForTabs, fetchPlaces, countryFromLocation, emergencyFor });
+    mountGuide(el, { getLocation: locationForTabs, fetchPlaces, countryFromLocation, emergencyFor, placeName: (lat, lon, lang) => placeName(lat, lon, fetch, lang), now: appNow });
   },
 };
 
