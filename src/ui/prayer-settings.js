@@ -53,7 +53,7 @@ export function mountPrayerSettings(root, deps) {
         ${notif?.screen ? `<button data-act="screen-perm">${tr('السماح بالعرض بملء الشاشة')}</button>` : ''}
         <button data-act="preview">${tr('تشغيل الأذان الآن (معاينة)')}</button>
         ${notif ? `<label>${tr('مهلة التجربة بالإشعار')} <select id="test-delay">${opts([[5, tr('{n} ثوانٍ', { n: 5 })], [30, tr('{n} ثانية', { n: 30 })], [60, tr('دقيقة واحدة')]], 5)}</select></label>` : ''}
-        ${notif ? `<button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بالإشعار')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
+        ${notif ? `<button data-act="adhan-check">${tr('فحص الأذان')}</button> <button data-act="perm">${tr('فحص الأذونات')}</button> <button data-act="test">${tr('تجربة الأذان بالإشعار')}</button>` : `<small>${tr('الأذان في الوقت يعمل في تطبيق أندرويد فقط.')}</small>`}
         ${notif ? `<p class="hint"><small>${tr('إن لم يرنّ الأذان في وقته: افتح إعدادات الهاتف ← البطارية ← حدود استخدام الخلفية، وأخرج التطبيق من «التطبيقات النائمة» واجعله «غير مقيّد». التنبيهات تُجدول لأسبوعين قادمين، فافتح التطبيق مرة كل أسبوع على الأقل.')}</small></p>` : ''}
         <div class="status" id="adhan-status" role="status"></div>
       </div>
@@ -159,6 +159,8 @@ export function mountPrayerSettings(root, deps) {
     } else if (act === 'preview') {
       say(tr('جارٍ تشغيل المعاينة…'));
       try { showAdhanScreen('Fajr', { play: true }); say(''); } catch (err) { say(tr('تعذر عرض المعاينة: {e}', { e: err?.message || 'error' })); }
+    } else if (act === 'adhan-check') {
+      deps.openCheck?.();
     } else if (act === 'test') {
       const sec = Number(root.querySelector('#test-delay')?.value) || 5;
       say((await notif.test(sec)) ? tr('سيصلك إشعار الأذان خلال المهلة التي اخترتها. اقفل الهاتف الآن. إن لم تسمع الأذان: ارفع صوت الإشعارات، وأوقف وضع عدم الإزعاج، وتأكد أن صوت قناة «الأذان» غير مكتوم في إعدادات إشعارات التطبيق.') : tr('تعذر إرسال التجربة. تحقق من الأذونات.'));

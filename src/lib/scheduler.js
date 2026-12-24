@@ -111,9 +111,22 @@ async function saveQueue(days, notifications) {
   } catch { /* not on Android: the alarms already set still work */ }
 }
 
-export async function scheduleAdhan(lat, lon, now = appNow()) {
+// The phone can drop set alarms (force stop, deep sleep, an update), so every start of the app sets them
+// again. 'change' may ask for permissions; 'launch' stays quiet.
+export function rearmReason({ force, moved, storedDay, day, armed }) {
+  if (force || moved || storedDay !== day) return 'change';
+  return armed ? null : 'launch';
+}
+
+export async function scheduleAdhan(lat, lon, now = appNow(), { prompt = true } = {}) {
   const { LocalNotifications } = await import('@capacitor/local-notifications');
-  if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
+  let exact = true;
+  if (prompt) {
+    if (!(await ensureAdhanPermissions(LocalNotifications))) return 0;
+  } else {
+    if ((await LocalNotifications.checkPermissions()).display !== 'granted') return 0;
+    try { exact = (await LocalNotifications.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch { /* old Android */ }
+  }
   const days = [];
   const st = getSettings();
   const span = [7, 14, 21].includes(Number(st.scheduleDays)) ? Number(st.scheduleDays) : SCHEDULE_DAYS;
@@ -140,6 +153,8 @@ export async function scheduleAdhan(lat, lon, now = appNow()) {
       ...textFor(it),
       ...(it.screen ? { extra: { fullScreen: true, prayer: it.name } } : {}),
       channelId: channelFor(it).id,
+      // asking for an exact alarm without the permission would open the phone's settings
+      ...(exact ? {} : { isExactNotification: false }),
       // the phone fires by its own clock, which is the app's clock minus the correction
       schedule: { at: new Date(it.at.getTime() - clockOffsetMs()), allowWhileIdle: true },
   });

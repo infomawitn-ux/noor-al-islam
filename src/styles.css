@@ -133,3 +133,5 @@ button.cal-d { cursor:pointer; }
 .dhikr.finished { opacity:.5; }
 .tasbih { text-align:center; }
 .tasbih .bead { display:block; width:210px; height:210px; margin:16px auto; border-radius:50%; font-size:4rem; font-weight:700; touch-action:manipulation; user-select:none; }
+.check { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid #ffffff22; }
+.check.bad span { color:#ffd27a; }

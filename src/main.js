@@ -26,6 +26,7 @@ app.innerHTML = `
     <section id="scan" hidden></section>
     <section id="ai" hidden></section>
     <section id="adhkar" hidden></section>
+    <section id="adhan-check" hidden></section>
     <section id="settings" hidden></section>
     <section id="prayer-settings" hidden></section>
     <section id="quran-settings" hidden></section>
@@ -47,7 +48,7 @@ function labelShell() {
 // Where the back arrow leads from each screen.
 const PARENT = {
   home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', ai: 'dashboard', adhkar: 'dashboard', settings: 'dashboard',
-  'cal-greg': 'dashboard', 'cal-hijri': 'dashboard', 'prayer-settings': 'home', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
+  'cal-greg': 'dashboard', 'cal-hijri': 'dashboard', 'prayer-settings': 'home', 'adhan-check': 'dashboard', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
 };
 let toastTimer;
 function toast(msg) {
@@ -207,8 +208,21 @@ mounters['prayer-settings'] = async (el) => {
   const { mountPrayerSettings } = await import('./ui/prayer-settings.js');
   const notif = await nativeNotif();
   mountPrayerSettings(el, {
-    getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange: onSettingChange, notif, diagnose,
+    getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange: onSettingChange, notif, diagnose, openCheck: () => showTab('adhan-check', null),
     onBack: () => showTab('home', app.querySelector('.tabs button[data-tab="home"]')),
+  });
+};
+
+mounters['adhan-check'] = async (el) => {
+  const [{ mountAdhanCheck }, { registerPlugin }] = await Promise.all([import('./ui/adhan-check.js'), import('@capacitor/core')]);
+  const native = registerPlugin('AdhanQueue');
+  const notif = await nativeNotif();
+  await mountAdhanCheck(el, {
+    status: () => native.status(),
+    open: (what) => native.open({ what }),
+    rearm: async () => { armedThisRun = false; cacheSet('scheduledDay2', '', 1); if (currentLoc) await load(currentLoc, true); },
+    test: async () => Boolean(notif && await notif.test(60)),
+    done: () => showTab('dashboard', null),
   });
 };
 
@@ -368,6 +382,7 @@ async function wireAdhanScreen() {
 }
 wireAdhanScreen();
 
+let armedThisRun = false;
 async function load(loc, force = false) {
   const now = appNow();
   const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -387,10 +402,12 @@ async function load(loc, force = false) {
       const prev = cacheGetStale('scheduledFor');
       const moved = !prev || Math.abs(prev.lat - loc.lat) > 0.2 || Math.abs(prev.lon - loc.lon) > 0.2;
       const day = now.toDateString();
-      if (force || moved || cacheGetStale('scheduledDay2') !== day) {
-        const { scheduleAdhan } = await import('./lib/scheduler.js');
-        const n = await scheduleAdhan(loc.lat, loc.lon).catch(() => 0);
+      const { scheduleAdhan, rearmReason } = await import('./lib/scheduler.js');
+      const why = rearmReason({ force, moved, storedDay: cacheGetStale('scheduledDay2'), day, armed: armedThisRun });
+      if (why) {
+        const n = await scheduleAdhan(loc.lat, loc.lon, appNow(), { prompt: why === 'change' }).catch(() => 0);
         if (n > 0) {
+          armedThisRun = true;
           cacheSet('scheduledFor', loc, 3650 * 864e5);
           cacheSet('scheduledDay2', day, 3650 * 864e5);
         }
@@ -431,7 +448,13 @@ async function start() {
     } else throw e;
   }
 }
-start();
+start().then(() => {
+  // once: walk the user through what the adhan needs from the phone
+  if (isNative() && !cacheGetStale('setupSeen')) {
+    cacheSet('setupSeen', 1, 3650 * 864e5);
+    showTab('adhan-check', null);
+  }
+});
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
