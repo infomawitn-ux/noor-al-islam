@@ -5,6 +5,7 @@ import android.app.NotificationManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import androidx.core.content.ContextCompat;
 import android.provider.Settings;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -26,6 +27,22 @@ public class AdhanScreenPlugin extends Plugin {
         JSObject res = new JSObject();
         res.put("allowed", allowed);
         call.resolve(res);
+    }
+
+    // The preview button: the same player and page as a real prayer time.
+    @PluginMethod
+    public void play(PluginCall call) {
+        JSObject extra = new JSObject();
+        extra.put("onSilent", true);
+        extra.put("open", true);
+        extra.put("stop", call.getString("stop", "■"));
+        try {
+            ContextCompat.startForegroundService(getContext(), new Intent(getContext(), AdhanService.class)
+                .putExtra("extra", extra.toString()).putExtra("title", call.getString("title", "")));
+            call.resolve();
+        } catch (Exception e) {
+            call.reject(e.getMessage());
+        }
     }
 
     // After the adhan: give up the lock screen, so the phone can switch its screen off again.

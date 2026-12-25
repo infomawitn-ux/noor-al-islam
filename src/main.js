@@ -121,6 +121,7 @@ async function nativeNotif() {
       return `${t('الإشعارات')}: ${t(display === 'granted' ? 'ممنوحة' : 'غير ممنوحة')} · ${t('المنبّه الدقيق')}: ${t(exact === 'granted' ? 'ممنوح' : 'غير ممنوح')} · ${t('العرض بملء الشاشة')}: ${t(fs ? 'ممنوح' : 'غير ممنوح')} · ${t('تنبيهات مجدولة: {n}', { n: notifications.length })}`;
     },
     request: () => ensureAdhanPermissions(LocalNotifications),
+    preview: () => AdhanScreen.play({ title: t('تجربة الأذان'), stop: t('إيقاف الأذان وإغلاق') }),
     screen: {
       status: async () => (await AdhanScreen.status().catch(() => ({ allowed: true }))).allowed,
       open: () => AdhanScreen.openSettings().catch(() => {}),

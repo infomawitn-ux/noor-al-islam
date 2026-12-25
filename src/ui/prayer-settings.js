@@ -159,7 +159,8 @@ export function mountPrayerSettings(root, deps) {
       else say(tr('الأذونات ناقصة. فعّل الإشعارات والمنبّهات الدقيقة من إعدادات الهاتف ثم أعد المحاولة.'));
     } else if (act === 'preview') {
       say(tr('جارٍ تشغيل المعاينة…'));
-      try { showAdhanScreen('Fajr', { play: true }); say(''); } catch (err) { say(tr('تعذر عرض المعاينة: {e}', { e: err?.message || 'error' })); }
+      // on the phone the preview is the real player and page, so it behaves like a real prayer time
+      try { if (notif?.preview) await notif.preview(); else showAdhanScreen('Fajr', { play: true }); say(''); } catch (err) { say(tr('تعذر عرض المعاينة: {e}', { e: err?.message || 'error' })); }
     } else if (act === 'adhan-check') {
       deps.openCheck?.();
     } else if (act === 'test') {

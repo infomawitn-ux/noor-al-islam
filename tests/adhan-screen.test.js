@@ -124,3 +124,15 @@ describe('a real alert', () => {
     expect(kt).toContain('if (!fullScreen) dismissVisibleNotification(notificationId)');
   });
 });
+
+describe('the preview button on the phone', () => {
+  it('uses the same native player as a real alert, not the web page', async () => {
+    document.body.innerHTML = '<div id="p"></div>';
+    const notif = { preview: vi.fn(async () => {}), test: vi.fn() };
+    mountPrayerSettings(document.querySelector('#p'), { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange() {}, onBack() {}, notif });
+    document.querySelector('[data-act=preview]').click();
+    await Promise.resolve();
+    expect(notif.preview).toHaveBeenCalledOnce();
+    expect(document.getElementById('adhan-overlay')).toBeNull();
+  });
+});

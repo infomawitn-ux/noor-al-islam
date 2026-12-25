@@ -92,6 +92,7 @@ public class AdhanService extends Service {
             Build.VERSION.SDK_INT >= 29 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK : 0);
         active = true;
         play(extra.optBoolean("onSilent", true));
+        if (active && extra.optBoolean("open", false)) startActivity(screen); // the app is on screen
         return START_NOT_STICKY;
     }
 
