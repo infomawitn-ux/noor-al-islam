@@ -263,8 +263,6 @@ export default {
   'المنبّه الدقيق مسموح به': 'Alarmes exactes autorisées',
   'البطارية بلا تقييد (مهم في هواتف Samsung)': 'Batterie sans restriction (important sur Samsung)',
   'الظهور بملء الشاشة مسموح به': 'Affichage plein écran autorisé',
-  'صوت الأذان مفعّل في إشعارات التطبيق': 'Son de l\'adhan activé dans les notifications',
-  'الهاتف ليس صامتاً وصوت الإشعارات مرتفع': 'Téléphone non silencieux, volume des notifications audible',
   'فحص الأذان': 'Vérifier l\'adhan',
   'إصلاح': 'Corriger',
   'منبهات الأربع والعشرين ساعة القادمة: {a} من {b}': 'Alarmes des prochaines 24 h : {a} sur {b}',
@@ -274,4 +272,6 @@ export default {
   'تم ضبط المنبهات.': 'Alarmes programmées.',
   'اقفل الهاتف الآن، وسيصلك الأذان بعد دقيقة.': 'Verrouillez le téléphone ; l\'adhan arrive dans une minute.',
   'تم': 'Terminé',
+  'تشغيل الأذان حتى إذا كان الهاتف صامتاً': 'Jouer l\'adhan même si le téléphone est silencieux',
+  'صوت المنبّه في الهاتف مرتفع': 'Volume de l\'alarme audible',
 };

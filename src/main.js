@@ -127,10 +127,10 @@ async function nativeNotif() {
     },
     async test(sec = 5) {
       if (!(await ensureAdhanPermissions(LocalNotifications))) return false;
-      const { ADHAN_CHANNEL } = await import('./lib/scheduler.js');
+      const { ADHAN_CHANNEL, adhanExtra } = await import('./lib/scheduler.js');
       for (const id of ['adhan', 'adhan-v2', 'adhan-v3']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
       await LocalNotifications.createChannel({ ...ADHAN_CHANNEL, name: t(ADHAN_CHANNEL.name), visibility: 1, vibration: true }).catch(() => {});
-      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + sec * 1000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'test' } } : {}) }] });
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + sec * 1000), allowWhileIdle: true }, extra: adhanExtra('test', getSettings().adhanScreen) }] });
       return true;
     },
   };
@@ -161,7 +161,7 @@ async function onSettingChange(key) {
     try { currentLoc = currentLoc || await getLocation(); } catch { /* keep screen as is */ }
     if (currentLoc) await load(currentLoc, true);
   }
-  if (['adhan', 'alert', 'preMinutes', 'preBy', 'iqamaBy', 'quiet', 'suhoorAlert', 'qiyamAlert', 'scheduleDays'].includes(key) && currentLoc && isNative()) {
+  if (['adhan', 'alert', 'preMinutes', 'preBy', 'iqamaBy', 'quiet', 'suhoorAlert', 'qiyamAlert', 'scheduleDays', 'adhanScreen', 'adhanOnSilent'].includes(key) && currentLoc && isNative()) {
     cacheSet('scheduledDay2', '', 1);
     await load(currentLoc, true);
   }
@@ -387,7 +387,8 @@ async function wireAdhanScreen() {
     });
   };
   LocalNotifications.addListener('localNotificationActionPerformed', (e) => open(e.notification));
-  LocalNotifications.addListener('localNotificationReceived', open);
+  // an adhan that arrives now has its own native page
+  LocalNotifications.addListener('localNotificationReceived', (n) => { if (!n?.extra?.adhan) open(n); });
 }
 wireAdhanScreen();
 

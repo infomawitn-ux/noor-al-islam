@@ -37,6 +37,11 @@
 **Explanation:**
 Mishkat plays the adhan (call to prayer) at the five daily prayer times chosen by the user. These are user-set alarms: the full-screen view lets the user see which prayer it is and stop the sound while the phone is locked.
 
+## Foreground service (mediaPlayback)
+**Explanation:**
+When a prayer time the user chose arrives, the app plays the adhan audio. The foreground service shows a notification with a stop button and ends when the recording ends (about 2.5 minutes).
+قد تطلب Google فيديو قصيراً يُظهر ذلك.
+
 ## التوقيع
 عند أول رفع، في صفحة App signing اختر استعمال **مفتاحك الحالي** (Export and upload a key from Java keystore)، واتبع أوامر أداة PEPK التي تعطيها الصفحة. اكتب كلمة المرور في نافذة الأوامر بنفسك، ولا ترسلها لأحد.
 

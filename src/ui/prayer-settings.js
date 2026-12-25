@@ -48,6 +48,7 @@ export function mountPrayerSettings(root, deps) {
           <label>${tr('التنبيه')} <select data-alert="Sunrise">${opts([['soft', tr('صوت قصير')], ['vibrate', tr('اهتزاز فقط')], ['off', tr('إيقاف')]], s.alert.Sunrise === 'adhan' ? 'soft' : s.alert.Sunrise)}</select></label>
         </div>
         <label>${tr('تذكير قبل الصلاة (الافتراضي لكل الصلوات)')} <select data-set="preMinutes">${opts([[0, tr('بدون')], [5, tr('{n} دقيقة', { n: 5 })], [10, tr('{n} دقيقة', { n: 10 })], [15, tr('{n} دقيقة', { n: 15 })], [30, tr('{n} دقيقة', { n: 30 })]], s.preMinutes)}</select></label>
+        <label class="chk"><input type="checkbox" data-bool="adhanOnSilent"${s.adhanOnSilent ? ' checked' : ''} /> ${tr('تشغيل الأذان حتى إذا كان الهاتف صامتاً')}</label>
         <label class="chk"><input type="checkbox" data-bool="adhanScreen"${s.adhanScreen ? ' checked' : ''} /> ${tr('عرض الأذان بملء الشاشة وفتح التطبيق')}</label>
         <small>${tr('عند وقت الأذان تضيء الشاشة وتظهر صفحة الصلاة فوق شاشة القفل. يلزم السماح للتطبيق بذلك.')}</small>
         ${notif?.screen ? `<button data-act="screen-perm">${tr('السماح بالعرض بملء الشاشة')}</button>` : ''}

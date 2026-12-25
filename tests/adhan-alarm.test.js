@@ -1,0 +1,37 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+const LN = { getPending: vi.fn(async () => ({ notifications: [] })), cancel: vi.fn(), schedule: vi.fn(), createChannel: vi.fn(async () => {}), deleteChannel: vi.fn(async () => {}) };
+vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: LN }));
+vi.mock('@capacitor/core', () => ({ registerPlugin: () => ({ set: vi.fn() }) }));
+vi.mock('../src/lib/permissions.js', () => ({ ensureAdhanPermissions: async () => true }));
+vi.mock('../src/lib/prayer.js', async (orig) => ({
+  ...(await orig()),
+  fetchDay: vi.fn(async () => ({ times: { Fajr: '05:30', Sunrise: '07:00', Dhuhr: '12:30', Asr: '15:30', Maghrib: '18:00', Isha: '19:30' }, tz: null })),
+}));
+const { scheduleAdhan } = await import('../src/lib/scheduler.js');
+const { setSetting } = await import('../src/lib/settings.js');
+const run = async () => { await scheduleAdhan(33, -7, new Date(2026, 11, 20, 0, 1)); return LN.schedule.mock.calls[0][0].notifications; };
+
+describe('the adhan is played by the app, not by the notification', () => {
+  beforeEach(() => { localStorage.clear(); vi.clearAllMocks(); });
+  it('marks only the real adhan alerts for the player', async () => {
+    setSetting('preMinutes', 10);
+    setSetting('alert', { Fajr: 'adhan', Dhuhr: 'soft', Sunrise: 'adhan' });
+    const list = await run();
+    const marked = list.filter((n) => n.extra?.adhan);
+    expect(new Set(marked.map((n) => n.extra.prayer))).toEqual(new Set(['Fajr', 'Asr', 'Maghrib', 'Isha']));
+    expect(marked.every((n) => n.id < 1000000000 && n.extra.onSilent && n.extra.stop)).toBe(true);
+  });
+  it('can be told to stay silent when the phone is silent', async () => {
+    setSetting('adhanOnSilent', false);
+    expect((await run()).find((n) => n.extra?.adhan).extra.onSilent).toBe(false);
+  });
+  it('has a time slot for every phrase it shows', () => {
+    const java = readFileSync('android/app/src/main/java/app/alrafeeq/AdhanActivity.java', 'utf8');
+    const phrases = java.match(/PHRASES = \{([\s\S]*?)\};/)[1].split(',').filter((x) => x.trim());
+    const times = [...java.match(/TIMES = \{([\s\S]*?)\n    \};/)[1].matchAll(/\{(\d+), (\d+)\}/g)].map((m) => [+m[1], +m[2]]);
+    expect(times).toHaveLength(phrases.length);
+    times.forEach(([from, to], i) => { expect(to).toBeGreaterThan(from); if (i) expect(from).toBeGreaterThan(times[i - 1][1]); });
+  });
+});

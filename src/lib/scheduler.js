@@ -101,6 +101,10 @@ function textFor(it) {
   return { title: t('حان وقت صلاة {p}', { p: prayerName(it.name) }), body: t('حيّ على الصلاة') };
 }
 
+export function adhanExtra(prayer, screen) {
+  return { adhan: true, prayer, screen: !!screen, fullScreen: !!screen, onSilent: getSettings().adhanOnSilent !== false, stop: t('إيقاف الأذان وإغلاق') };
+}
+
 async function saveQueue(days, notifications) {
   try {
     const { registerPlugin } = await import('@capacitor/core');
@@ -151,7 +155,8 @@ export async function scheduleAdhan(lat, lon, now = appNow(), { prompt = true } 
   const toNotification = (it) => ({
       id: it.id,
       ...textFor(it),
-      ...(it.screen ? { extra: { fullScreen: true, prayer: it.name } } : {}),
+      // the app's own player sounds the adhan (see AdhanService); this notification is its fallback
+      ...(channelFor(it) === CHANNELS.adhan ? { extra: adhanExtra(it.name, it.screen) } : {}),
       channelId: channelFor(it).id,
       // asking for an exact alarm without the permission would open the phone's settings
       ...(exact ? {} : { isExactNotification: false }),

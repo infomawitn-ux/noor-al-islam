@@ -25,10 +25,10 @@ describe('adhan check screen', () => {
   it('shows no fix buttons when everything is right', async () => {
     const { root } = await mk(good);
     expect(root.querySelectorAll('[data-open-setting]')).toHaveLength(0);
-    expect(root.querySelectorAll('.check.ok')).toHaveLength(7);
+    expect(root.querySelectorAll('.check.ok')).toHaveLength(6);
   });
   it('offers a fix for each problem, including lost alarms and a silent phone', async () => {
-    const { root, deps } = await mk({ ...good, exact: false, battery: false, ringer: false, armed: 0 });
+    const { root, deps } = await mk({ ...good, exact: false, battery: false, volume: 0, armed: 0 });
     expect([...root.querySelectorAll('[data-open-setting]')].map((b) => b.dataset.openSetting)).toEqual(['exact', 'battery', 'sound']);
     expect(root.querySelectorAll('.check.bad')).toHaveLength(4);
     root.querySelector('[data-open-setting=battery]').click();

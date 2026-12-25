@@ -1,7 +1,6 @@
 package app.alrafeeq;
 
 import android.app.AlarmManager;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -29,16 +28,12 @@ public class AdhanQueuePlugin extends Plugin {
         Context c = getContext();
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         AudioManager audio = c.getSystemService(AudioManager.class);
-        NotificationChannel channel = nm.getNotificationChannel("adhan-v4");
         JSObject r = new JSObject();
         r.put("notifications", nm.areNotificationsEnabled());
         r.put("exact", Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms());
         r.put("battery", c.getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName()));
         r.put("fullScreen", Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent());
-        r.put("channel", channel != null && channel.getImportance() >= NotificationManager.IMPORTANCE_DEFAULT && channel.getSound() != null);
-        r.put("volume", audio.getStreamVolume(AudioManager.STREAM_NOTIFICATION));
-        r.put("ringer", audio.getRingerMode() == AudioManager.RINGER_MODE_NORMAL);
-        r.put("dnd", nm.getCurrentInterruptionFilter() > NotificationManager.INTERRUPTION_FILTER_ALL);
+        r.put("volume", audio.getStreamVolume(AudioManager.STREAM_ALARM));
 
         // Of the alerts stored for the next day, how many still have an alarm behind them.
         NotificationStorage storage = new NotificationStorage(c);
