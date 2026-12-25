@@ -1,5 +1,6 @@
 package app.alrafeeq;
 
+import android.app.KeyguardManager;
 import android.app.NotificationManager;
 import android.content.Intent;
 import android.net.Uri;
@@ -25,6 +26,18 @@ public class AdhanScreenPlugin extends Plugin {
         JSObject res = new JSObject();
         res.put("allowed", allowed);
         call.resolve(res);
+    }
+
+    // After the adhan: give up the lock screen, so the phone can switch its screen off again.
+    @PluginMethod
+    public void leave(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            getActivity().setShowWhenLocked(false);
+            getActivity().setTurnScreenOn(false);
+            KeyguardManager keyguard = getContext().getSystemService(KeyguardManager.class);
+            if (keyguard != null && keyguard.isKeyguardLocked()) getActivity().moveTaskToBack(true);
+            call.resolve();
+        });
     }
 
     @PluginMethod

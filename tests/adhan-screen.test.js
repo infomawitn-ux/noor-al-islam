@@ -100,3 +100,27 @@ describe('full-screen adhan', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('a real alert', () => {
+  it('closes itself after the adhan is over, so the screen can go off', () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+    showAdhanScreen('Fajr', { onClose, autoCloseMs: 170000 });
+    vi.advanceTimersByTime(154000);
+    expect(onClose).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(20000);
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(document.getElementById('adhan-overlay')).toBeNull();
+    vi.useRealTimers();
+  });
+  it('the test alert does not claim it is Fajr', () => {
+    const { el, close } = showAdhanScreen('test');
+    expect(el.querySelector('.adhan-now').textContent).toBe('تجربة الأذان');
+    close();
+  });
+  it('the plugin does not remove the sounding notification when the app opens for it', async () => {
+    const { readFileSync } = await import('node:fs');
+    const kt = readFileSync('node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.kt', 'utf8');
+    expect(kt).toContain('if (!fullScreen) dismissVisibleNotification(notificationId)');
+  });
+});

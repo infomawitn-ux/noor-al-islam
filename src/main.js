@@ -130,7 +130,7 @@ async function nativeNotif() {
       const { ADHAN_CHANNEL } = await import('./lib/scheduler.js');
       for (const id of ['adhan', 'adhan-v2', 'adhan-v3']) await LocalNotifications.deleteChannel({ id }).catch(() => {});
       await LocalNotifications.createChannel({ ...ADHAN_CHANNEL, name: t(ADHAN_CHANNEL.name), visibility: 1, vibration: true }).catch(() => {});
-      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + sec * 1000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'Fajr' } } : {}) }] });
+      await LocalNotifications.schedule({ notifications: [{ id: 999999, title: t('تجربة الأذان'), body: t('هكذا سيصلك التنبيه'), channelId: ADHAN_CHANNEL.id, schedule: { at: new Date(Date.now() + sec * 1000), allowWhileIdle: true }, ...(getSettings().adhanScreen ? { extra: { fullScreen: true, prayer: 'test' } } : {}) }] });
       return true;
     },
   };
@@ -372,10 +372,19 @@ async function wireAdhanScreen() {
   if (!isNative()) return;
   const { LocalNotifications } = await import('@capacitor/local-notifications');
   const { showAdhanScreen } = await import('./ui/adhan-screen.js');
+  const { registerPlugin } = await import('@capacitor/core');
+  const AdhanScreen = registerPlugin('AdhanScreen');
   const open = (n) => {
     const prayer = n?.extra?.prayer;
     if (!prayer || !n.extra.fullScreen) return;
-    showAdhanScreen(prayer, { onClose: () => LocalNotifications.removeAllDeliveredNotifications().catch(() => {}) });
+    // the adhan lasts 154 s; afterwards the page closes and lets the screen go off
+    showAdhanScreen(prayer, {
+      autoCloseMs: 170000,
+      onClose: () => {
+        LocalNotifications.removeAllDeliveredNotifications().catch(() => {});
+        AdhanScreen.leave().catch(() => {});
+      },
+    });
   };
   LocalNotifications.addListener('localNotificationActionPerformed', (e) => open(e.notification));
   LocalNotifications.addListener('localNotificationReceived', open);
