@@ -24,7 +24,7 @@ import android.widget.TextView;
 public class AdhanActivity extends Activity {
 
     private static final String TAKBIR = "اللهُ أَكْبَرُ اللهُ أَكْبَرُ";
-    private static final String TAWHID = "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ";
+    private static final String TAWHID = "أَشْهَدُ أَلَّا إِلَهَ إِلَّا اللهُ";
     private static final String RISALA = "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ";
     private static final String SALAH = "حَيَّ عَلَى الصَّلَاةِ";
     private static final String FALAH = "حَيَّ عَلَى الْفَلَاحِ";
