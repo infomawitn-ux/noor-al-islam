@@ -33,6 +33,12 @@ public class AdhanQueuePlugin extends Plugin {
         r.put("exact", Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms());
         r.put("battery", c.getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName()));
         r.put("fullScreen", Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent());
+        r.put("log", AdhanLog.read(c));
+        try {
+            r.put("version", c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName);
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            r.put("version", "?");
+        }
         r.put("volume", audio.getStreamVolume(AudioManager.STREAM_ALARM));
 
         // Of the alerts stored for the next day, how many still have an alarm behind them.

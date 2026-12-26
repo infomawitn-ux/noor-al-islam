@@ -37,3 +37,17 @@ describe('adhan check screen', () => {
     expect(deps.rearm).toHaveBeenCalled();
   });
 });
+
+describe('what happened at the last prayer time', () => {
+  it('shows the version and the record the phone kept', async () => {
+    const { root } = await mk({ ...good, version: '1.0.47', log: '12-26 06:08:00 fired id=1 player=true\n12-26 06:08:00 start failed: <x>' });
+    expect(root.querySelector('.adhan-log').textContent).toContain('start failed: <x>');
+    expect(root.textContent).toContain('1.0.47');
+  });
+  it('the notification receiver records that an alarm fired and why the player did not start', async () => {
+    const { readFileSync } = await import('node:fs');
+    const kt = readFileSync('node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/TimedNotificationPublisher.kt', 'utf8');
+    expect(kt).toContain('adhanLog(context, "fired');
+    expect(kt).toContain('adhanLog(context, "start failed');
+  });
+});

@@ -274,4 +274,5 @@ export default {
   'تم': 'Terminé',
   'تشغيل الأذان حتى إذا كان الهاتف صامتاً': 'Jouer l\'adhan même si le téléphone est silencieux',
   'صوت المنبّه في الهاتف مرتفع': 'Volume de l\'alarme audible',
+  'سجل آخر أذان': 'Journal du dernier adhan',
 };

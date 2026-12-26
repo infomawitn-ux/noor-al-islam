@@ -52,6 +52,7 @@ public class AdhanService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null || STOP.equals(intent.getAction())) {
+            AdhanLog.add(this, "stopped by button");
             end();
             return START_NOT_STICKY;
         }
@@ -101,6 +102,7 @@ public class AdhanService extends Service {
         handler.removeCallbacksAndMessages(null);
         AudioManager audio = getSystemService(AudioManager.class);
         if (!onSilent && audio.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) {
+            AdhanLog.add(this, "no sound: phone silent and the user chose silence");
             handler.postDelayed(this::end, 60_000); // the user wants a silent phone to stay silent
             return;
         }
@@ -111,10 +113,15 @@ public class AdhanService extends Service {
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
             player.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
             player.setDataSource(this, Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.adhan));
-            player.setOnCompletionListener(p -> end());
+            player.setOnCompletionListener(p -> {
+                AdhanLog.add(this, "finished");
+                end();
+            });
             player.prepare();
             player.start();
+            AdhanLog.add(this, "playing, alarm volume " + audio.getStreamVolume(AudioManager.STREAM_ALARM) + "/" + audio.getStreamMaxVolume(AudioManager.STREAM_ALARM));
         } catch (Exception e) {
+            AdhanLog.add(this, "player error: " + e);
             end();
         }
     }

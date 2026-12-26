@@ -1,5 +1,7 @@
 import { t } from '../lib/i18n.js';
 
+const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 // deps: { status(), open(setting), rearm(), test(), done() }
 export async function mountAdhanCheck(root, deps) {
   let note = '';
@@ -22,6 +24,8 @@ export async function mountAdhanCheck(root, deps) {
       <button data-act="rearm">${t('أعد ضبط المنبهات الآن')}</button>
       <button data-act="test">${t('جرّب الأذان بعد دقيقة')}</button>
       <div class="status">${note}</div>
+      <h3>${t('سجل آخر أذان')} · ${esc(s.version || '')}</h3>
+      <pre class="adhan-log" dir="ltr">${esc(s.log || '—')}</pre>
       <button data-act="done">${t('تم')}</button></div>`;
   }
   root.onclick = async (e) => {

@@ -60,6 +60,40 @@ const PATCHES = [
         notificationManager.notify(id, notification)
 `,
   },
+  {
+    file: 'TimedNotificationPublisher.kt',
+    mark: 'Mishkat patch: log fired',
+    find: '        if (extra?.optBoolean("adhan", false) == true) {\n',
+    put: `        // Mishkat patch: log fired
+        val viaPlayer = extra?.optBoolean("adhan", false) == true
+        val channel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) notification.channelId else null
+        if (viaPlayer || channel?.startsWith("adhan") == true) adhanLog(context, "fired id=$id player=$viaPlayer")
+        if (extra?.optBoolean("adhan", false) == true) {
+`,
+  },
+  {
+    file: 'TimedNotificationPublisher.kt',
+    mark: 'Mishkat patch: log failure',
+    find: '                Logger.error(Logger.tags("LN"), "Could not start the adhan player", e)\n',
+    put: `                Logger.error(Logger.tags("LN"), "Could not start the adhan player", e)
+                // Mishkat patch: log failure
+                adhanLog(context, "start failed: \${e.javaClass.simpleName} \${e.message?.take(160)}")
+`,
+  },
+  {
+    file: 'TimedNotificationPublisher.kt',
+    mark: 'Mishkat patch: log store',
+    find: '    private fun rescheduleNotificationIfNeeded(',
+    put: `    // Mishkat patch: log store (read by app.alrafeeq.AdhanLog)
+    private fun adhanLog(context: Context, what: String) {
+        val line = SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US).format(Date()) + " " + what
+        val store = context.getSharedPreferences("adhan_log", Context.MODE_PRIVATE)
+        val old = (store.getString("lines", "") ?: "").split("\\n").filter { it.isNotEmpty() }.take(11)
+        store.edit().putString("lines", (listOf(line) + old).joinToString("\\n")).apply()
+    }
+
+    private fun rescheduleNotificationIfNeeded(`,
+  },
 ];
 
 if (!existsSync(DIR)) { console.log('local-notifications not installed, nothing to patch'); process.exit(0); }

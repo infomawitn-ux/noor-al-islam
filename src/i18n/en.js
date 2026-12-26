@@ -291,4 +291,5 @@ export default {
   'تم': 'Done',
   'تشغيل الأذان حتى إذا كان الهاتف صامتاً': 'Play the adhan even when the phone is silent',
   'صوت المنبّه في الهاتف مرتفع': 'Alarm volume is up',
+  'سجل آخر أذان': 'Last adhan record',
 };
