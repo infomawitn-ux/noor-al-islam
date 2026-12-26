@@ -275,4 +275,7 @@ export default {
   'تشغيل الأذان حتى إذا كان الهاتف صامتاً': 'Jouer l\'adhan même si le téléphone est silencieux',
   'صوت المنبّه في الهاتف مرتفع': 'Volume de l\'alarme audible',
   'سجل آخر أذان': 'Journal du dernier adhan',
+  'جارٍ التنزيل… {p}٪': 'Téléchargement… {p} %',
+  'اكتمل التنزيل. اضغط «تثبيت» في النافذة التي تظهر.': 'Téléchargé. Touchez « Installer » dans la fenêtre qui apparaît.',
+  'تثبيت': 'Installer',
 };

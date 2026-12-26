@@ -97,10 +97,22 @@ describe('update button downloads inside the app', () => {
     let root = mount(ok);
     root.querySelector('.update-go').click();
     await vi.waitFor(() => expect(root.querySelector('.update span').textContent).toContain('الإشعار'));
-    expect(ok).toHaveBeenCalledWith(LATEST_APK);
+    expect(ok).toHaveBeenCalledWith(LATEST_APK, '9.9.9');
     root = mount(vi.fn(async () => { throw new Error('x'); }));
     root.querySelector('.update-go').click();
     await vi.waitFor(() => expect(root.querySelector('.update span').textContent).toContain('متصفح'));
+  });
+  it('follows one download with its progress instead of starting another on each press', async () => {
+    document.body.innerHTML = '';
+    const root = document.createElement('div'); document.body.appendChild(root);
+    const states = [{ state: 'started' }, { state: 'running', percent: 40 }, { state: 'ready' }];
+    const download = vi.fn(async () => states.shift());
+    mountDashboard(root, { open() {}, getData: () => null, getUpdate: () => ({ version: '9.9.9', url: LATEST_APK }), downloadUpdate: download, updatePollMs: 1 });
+    root.querySelector('.update-go').click();
+    root.querySelector('.update-go').click();
+    await vi.waitFor(() => expect(root.querySelector('.update-go').textContent).toBe('تثبيت'));
+    expect(download).toHaveBeenCalledTimes(3);
+    expect(download).toHaveBeenCalledWith(LATEST_APK, '9.9.9');
   });
   it('native side: plugin registered, only this repository can be downloaded', async () => {
     const { readFileSync } = await import('node:fs');

@@ -72,16 +72,35 @@ export function mountDashboard(root, deps) {
     } else el('d-next').textContent = '';
   }
 
+  // one download at a time, followed until the installer opens
+  let updating = false;
+  async function follow(url, version) {
+    const say = (text) => { const el = root.querySelector('.update span'); if (el) el.textContent = text; };
+    updating = true;
+    try {
+      let res = await deps.downloadUpdate(url, version);
+      if (!res) { say(tr('بدأ التنزيل. عند انتهائه اضغط الإشعار في أعلى الهاتف ثم «تثبيت».')); return; }
+      while (res.state !== 'ready') {
+        say(tr('جارٍ التنزيل… {p}٪', { p: res.percent || 0 }));
+        await new Promise((done) => setTimeout(done, deps.updatePollMs || 1500));
+        res = await deps.downloadUpdate(url, version);
+      }
+      say(tr('اكتمل التنزيل. اضغط «تثبيت» في النافذة التي تظهر.'));
+      const button = root.querySelector('.update-go'); if (button) button.textContent = tr('تثبيت');
+    } catch {
+      say(tr('تعذر بدء التنزيل. افتح الرابط من متصفح الهاتف.'));
+    } finally {
+      updating = false;
+    }
+  }
+
   root.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-open]');
     if (tile) { deps.open(tile.dataset.open); return; }
     const go = e.target.closest('.update-go');
     if (go && deps.downloadUpdate) {
       e.preventDefault();
-      const label = root.querySelector('.update span');
-      Promise.resolve(deps.downloadUpdate(go.getAttribute('href')))
-        .then(() => { if (label) label.textContent = tr('بدأ التنزيل. عند انتهائه اضغط الإشعار في أعلى الهاتف ثم «تثبيت».'); })
-        .catch(() => { if (label) label.textContent = tr('تعذر بدء التنزيل. افتح الرابط من متصفح الهاتف.'); });
+      if (!updating) follow(go.getAttribute('href'), deps.getUpdate?.()?.version);
       return;
     }
     if (e.target.closest('[data-act=update-later]')) {

@@ -292,4 +292,7 @@ export default {
   'تشغيل الأذان حتى إذا كان الهاتف صامتاً': 'Play the adhan even when the phone is silent',
   'صوت المنبّه في الهاتف مرتفع': 'Alarm volume is up',
   'سجل آخر أذان': 'Last adhan record',
+  'جارٍ التنزيل… {p}٪': 'Downloading… {p}%',
+  'اكتمل التنزيل. اضغط «تثبيت» في النافذة التي تظهر.': 'Downloaded. Tap "Install" in the window that appears.',
+  'تثبيت': 'Install',
 };
