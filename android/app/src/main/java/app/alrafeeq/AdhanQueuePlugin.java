@@ -39,6 +39,7 @@ public class AdhanQueuePlugin extends Plugin {
         } catch (android.content.pm.PackageManager.NameNotFoundException e) {
             r.put("version", "?");
         }
+        r.put("android", Build.VERSION.SDK_INT);
         r.put("volume", audio.getStreamVolume(AudioManager.STREAM_ALARM));
 
         // Of the alerts stored for the next day, how many still have an alarm behind them.

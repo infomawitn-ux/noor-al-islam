@@ -24,7 +24,7 @@ export async function mountAdhanCheck(root, deps) {
       <button data-act="rearm">${t('أعد ضبط المنبهات الآن')}</button>
       <button data-act="test">${t('جرّب الأذان بعد دقيقة')}</button>
       <div class="status">${note}</div>
-      <h3>${t('سجل آخر أذان')} · ${esc(s.version || '')}</h3>
+      <h3>${t('سجل آخر أذان')} · ${esc(s.version || '')}${s.android ? ` · API ${esc(s.android)}` : ''}</h3>
       <pre class="adhan-log" dir="ltr">${esc(s.log || '—')}</pre>
       <button data-act="done">${t('تم')}</button></div>`;
   }

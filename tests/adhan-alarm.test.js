@@ -35,3 +35,10 @@ describe('the adhan is played by the app, not by the notification', () => {
     times.forEach(([from, to], i) => { expect(to).toBeGreaterThan(from); if (i) expect(from).toBeGreaterThan(times[i - 1][1]); });
   });
 });
+
+describe('the adhan is heard with the screen off', () => {
+  it('does not target API 37, where Android 17 mutes sound started by a background alarm', () => {
+    expect(readFileSync('android/variables.gradle', 'utf8')).toMatch(/targetSdkVersion = 36\b/);
+    expect(readFileSync('android/app/build.gradle', 'utf8')).toContain('targetSdkVersion rootProject.ext.targetSdkVersion');
+  });
+});
