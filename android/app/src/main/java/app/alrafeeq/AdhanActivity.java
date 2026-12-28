@@ -12,6 +12,7 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -88,6 +89,16 @@ public class AdhanActivity extends Activity {
         });
         page.addView(stop, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         setContentView(page);
+    }
+
+    @Override
+    public boolean onKeyDown(int code, KeyEvent event) {
+        if (code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_MUTE) {
+            startService(new Intent(this, AdhanService.class).setAction(AdhanService.STOP));
+            finish();
+            return true;
+        }
+        return super.onKeyDown(code, event);
     }
 
     @Override

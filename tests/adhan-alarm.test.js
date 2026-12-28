@@ -21,11 +21,11 @@ describe('the adhan is played by the app, not by the notification', () => {
     const list = await run();
     const marked = list.filter((n) => n.extra?.adhan);
     expect(new Set(marked.map((n) => n.extra.prayer))).toEqual(new Set(['Fajr', 'Asr', 'Maghrib', 'Isha']));
-    expect(marked.every((n) => n.id < 1000000000 && n.extra.onSilent && n.extra.stop)).toBe(true);
+    expect(marked.every((n) => n.id < 1000000000 && n.extra.onSilent === false && n.extra.stop)).toBe(true);
   });
-  it('can be told to stay silent when the phone is silent', async () => {
-    setSetting('adhanOnSilent', false);
-    expect((await run()).find((n) => n.extra?.adhan).extra.onSilent).toBe(false);
+  it('stays silent on a silent phone unless the user asks otherwise', async () => {
+    setSetting('adhanOnSilent', true);
+    expect((await run()).find((n) => n.extra?.adhan).extra.onSilent).toBe(true);
   });
   it('has a time slot for every phrase it shows', () => {
     const java = readFileSync('android/app/src/main/java/app/alrafeeq/AdhanActivity.java', 'utf8');
@@ -40,5 +40,15 @@ describe('the adhan is heard with the screen off', () => {
   it('does not target API 37, where Android 17 mutes sound started by a background alarm', () => {
     expect(readFileSync('android/variables.gradle', 'utf8')).toMatch(/targetSdkVersion = 36\b/);
     expect(readFileSync('android/app/build.gradle', 'utf8')).toContain('targetSdkVersion rootProject.ext.targetSdkVersion');
+  });
+});
+
+describe('the adhan can always be silenced', () => {
+  const java = (name) => readFileSync(`android/app/src/main/java/app/alrafeeq/${name}.java`, 'utf8');
+  it('stops with a volume button, from any screen, and when its notification is swiped away', () => {
+    expect(java('AdhanService')).toContain('onAdjustVolume');
+    expect(java('AdhanService')).toContain('android.media.VOLUME_CHANGED_ACTION');
+    expect(java('AdhanService')).toContain('setDeleteIntent(stop)');
+    expect(java('AdhanActivity')).toContain('KEYCODE_VOLUME_DOWN');
   });
 });

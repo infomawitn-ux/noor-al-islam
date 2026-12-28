@@ -14,6 +14,7 @@ export async function mountAdhanCheck(root, deps) {
       [s.battery, t('البطارية بلا تقييد (مهم في هواتف Samsung)'), 'battery'],
       [s.fullScreen, t('الظهور بملء الشاشة مسموح به'), 'fullScreen'],
       [s.volume > 0, t('صوت المنبّه في الهاتف مرتفع'), 'sound'],
+      [s.ringer !== false, t('الهاتف ليس صامتاً (في الصامت لا يصدر الأذان صوتاً)'), 'sound'],
     ];
     const armed = s.expected > 0 && s.armed >= s.expected;
     const next = s.nextAt ? new Date(s.nextAt).toTimeString().slice(0, 5) : '—';

@@ -40,6 +40,7 @@ public class AdhanQueuePlugin extends Plugin {
             r.put("version", "?");
         }
         r.put("android", Build.VERSION.SDK_INT);
+        r.put("ringer", audio.getRingerMode() == AudioManager.RINGER_MODE_NORMAL);
         r.put("volume", audio.getStreamVolume(AudioManager.STREAM_ALARM));
 
         // Of the alerts stored for the next day, how many still have an alarm behind them.

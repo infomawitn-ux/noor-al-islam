@@ -5,11 +5,17 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.VolumeProvider;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -18,6 +24,7 @@ import android.os.Looper;
 import android.os.PowerManager;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
+import androidx.core.content.ContextCompat;
 import org.json.JSONObject;
 
 // Plays the adhan itself, like an alarm clock, so nothing that happens to a notification can cut it.
@@ -30,6 +37,8 @@ public class AdhanService extends Service {
     private static boolean active;
     private static MediaPlayer player;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private MediaSession keys;
+    private BroadcastReceiver controls;
 
     static boolean isActive() {
         return active;
@@ -85,6 +94,7 @@ public class AdhanService extends Service {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setContentIntent(open)
+            .setDeleteIntent(stop)
             .addAction(0, stopLabel, stop)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE);
         if (extra.optBoolean("screen", false)) b.setFullScreenIntent(open, true);
@@ -92,7 +102,7 @@ public class AdhanService extends Service {
         ServiceCompat.startForeground(this, ID, b.build(),
             Build.VERSION.SDK_INT >= 29 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK : 0);
         active = true;
-        play(extra.optBoolean("onSilent", true));
+        play(extra.optBoolean("onSilent", false));
         if (active && extra.optBoolean("open", false)) startActivity(screen); // the app is on screen
         return START_NOT_STICKY;
     }
@@ -119,10 +129,58 @@ public class AdhanService extends Service {
             });
             player.prepare();
             player.start();
+            listen(onSilent);
             AdhanLog.add(this, "playing, alarm volume " + audio.getStreamVolume(AudioManager.STREAM_ALARM) + "/" + audio.getStreamMaxVolume(AudioManager.STREAM_ALARM));
         } catch (Exception e) {
             AdhanLog.add(this, "player error: " + e);
             end();
+        }
+    }
+
+    // While it sounds, any volume button silences it, wherever the user is.
+    private void listen(boolean onSilent) {
+        deafen();
+        keys = new MediaSession(this, "adhan");
+        keys.setPlaybackState(new PlaybackState.Builder().setState(PlaybackState.STATE_PLAYING, 0, 1f).build());
+        keys.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 2, 1) {
+            @Override
+            public void onAdjustVolume(int direction) {
+                if (direction != 0) silence("silenced with a volume button");
+            }
+        });
+        keys.setActive(true);
+        // for phones that change a volume instead of asking the session, and for a switch to silent
+        controls = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                if (isInitialStickyBroadcast()) return;
+                if (AudioManager.RINGER_MODE_CHANGED_ACTION.equals(intent.getAction())) {
+                    int mode = intent.getIntExtra(AudioManager.EXTRA_RINGER_MODE, AudioManager.RINGER_MODE_NORMAL);
+                    if (mode != AudioManager.RINGER_MODE_NORMAL) silence("silenced: phone switched to silent");
+                } else {
+                    silence("silenced: volume changed");
+                }
+            }
+        };
+        IntentFilter filter = new IntentFilter("android.media.VOLUME_CHANGED_ACTION");
+        filter.addAction(AudioManager.RINGER_MODE_CHANGED_ACTION);
+        ContextCompat.registerReceiver(this, controls, filter, ContextCompat.RECEIVER_EXPORTED);
+    }
+
+    private void silence(String why) {
+        if (!active) return;
+        AdhanLog.add(this, why);
+        end();
+    }
+
+    private void deafen() {
+        if (keys != null) {
+            keys.release();
+            keys = null;
+        }
+        if (controls != null) {
+            unregisterReceiver(controls);
+            controls = null;
         }
     }
 
@@ -136,6 +194,7 @@ public class AdhanService extends Service {
     private void end() {
         active = false;
         handler.removeCallbacksAndMessages(null);
+        deafen();
         release();
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
         stopSelf();
@@ -144,6 +203,7 @@ public class AdhanService extends Service {
     @Override
     public void onDestroy() {
         active = false;
+        deafen();
         release();
         super.onDestroy();
     }

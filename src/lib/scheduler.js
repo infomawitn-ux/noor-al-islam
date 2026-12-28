@@ -102,7 +102,7 @@ function textFor(it) {
 }
 
 export function adhanExtra(prayer, screen) {
-  return { adhan: true, prayer, screen: !!screen, fullScreen: !!screen, onSilent: getSettings().adhanOnSilent !== false, stop: t('إيقاف الأذان وإغلاق') };
+  return { adhan: true, prayer, screen: !!screen, fullScreen: !!screen, onSilent: getSettings().adhanOnSilent === true, stop: t('إيقاف الأذان وإغلاق') };
 }
 
 async function saveQueue(days, notifications) {

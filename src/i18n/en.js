@@ -295,4 +295,5 @@ export default {
   'جارٍ التنزيل… {p}٪': 'Downloading… {p}%',
   'اكتمل التنزيل. اضغط «تثبيت» في النافذة التي تظهر.': 'Downloaded. Tap "Install" in the window that appears.',
   'تثبيت': 'Install',
+  'الهاتف ليس صامتاً (في الصامت لا يصدر الأذان صوتاً)': 'Phone is not on silent (no adhan sound on silent)',
 };
