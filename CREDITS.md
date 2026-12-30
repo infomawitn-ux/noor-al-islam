@@ -1,7 +1,7 @@
 # Credits
 
-- `android/app/src/main/res/raw/adhan.ogg`: "Beautiful adhan.ogg" (Adam-synagda) from Wikimedia Commons
-  (https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg), released under CC0 (public domain dedication).
+- Adhan (`android/app/src/main/res/raw/adhan.ogg` and `adhan_fajr.ogg`): the muezzin Ihab ben Ridha ben Amer
+  Ammamou, used with his permission. The recordings may not be reused without it.
 - Prayer times and Hijri dates: Aladhan API. Weather: Open-Meteo. City search: OpenStreetMap Nominatim.
 - Font: Cairo (SIL Open Font License) via @fontsource/cairo.
 - Quran text: Tanzil (CC BY 3.0) via AlQuran.cloud; audio: islamic.network CDN; tafsir: AlQuran.cloud editions.

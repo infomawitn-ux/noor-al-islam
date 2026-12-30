@@ -49,7 +49,7 @@ export function mountSettings(root, deps) {
         <div>${tr('مِشكاة')}${version ? ' · ' + tr('الإصدار') + ' ' + esc(version) : ''}</div>
         <small>${tr('تطبيق مجاني بلا إعلانات. حكم الحلال في الماسح تقدير آلي وليس فتوى.')}</small>
         <details class="credits"><summary>${tr('المصادر والشكر')}</summary>
-          <ul>${CREDITS.map((c) => `<li>${tr(c.label)}: <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.licence ? ` <small>(${esc(c.licence)})</small>` : ''}</li>`).join('')}</ul>
+          <ul>${CREDITS.map((c) => `<li>${tr(c.label)}: ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(tr(c.name))}${c.licence ? ` <small>(${esc(tr(c.licence))})</small>` : ''}</li>`).join('')}</ul>
           <small>${tr('نشكر كل هؤلاء على إتاحة بياناتهم مجاناً. حقوق كل مصدر محفوظة لأصحابه.')}</small>
         </details>
         <ul>

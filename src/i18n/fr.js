@@ -280,4 +280,6 @@ export default {
   'اكتمل التنزيل. اضغط «تثبيت» في النافذة التي تظهر.': 'Téléchargé. Touchez « Installer » dans la fenêtre qui apparaît.',
   'تثبيت': 'Installer',
   'الهاتف ليس صامتاً (في الصامت لا يصدر الأذان صوتاً)': 'Le téléphone n\'est pas en silencieux (pas d\'adhan en silencieux)',
+  'إيهاب بن رضا بن عامر عمامو': "Ihab ben Ridha ben Amer Ammamou",
+  'بإذن المؤذن': "Avec l'autorisation du muezzin",
 };

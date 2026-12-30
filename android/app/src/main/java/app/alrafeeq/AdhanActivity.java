@@ -29,13 +29,23 @@ public class AdhanActivity extends Activity {
     private static final String RISALA = "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ";
     private static final String SALAH = "حَيَّ عَلَى الصَّلَاةِ";
     private static final String FALAH = "حَيَّ عَلَى الْفَلَاحِ";
+    private static final String KHAYR = "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ";
+    private static final String TAHLIL = "لَا إِلَهَ إِلَّا اللهُ";
     private static final String[] PHRASES = {
-        TAKBIR, TAKBIR, TAWHID, TAWHID, RISALA, RISALA, SALAH, SALAH, FALAH, FALAH, TAKBIR, "لَا إِلَهَ إِلَّا اللهُ",
+        TAKBIR, TAWHID, TAWHID, RISALA, RISALA, SALAH, SALAH, FALAH, FALAH, TAKBIR, TAHLIL,
     };
-    // Where each phrase starts and ends in res/raw/adhan.ogg, measured from the silences (ms).
+    private static final String[] FAJR_PHRASES = {
+        TAKBIR, TAWHID, TAWHID, RISALA, RISALA, SALAH, SALAH, FALAH, FALAH, KHAYR, KHAYR, TAKBIR, TAHLIL,
+    };
+    // Where each phrase starts and ends in res/raw/adhan.ogg and adhan_fajr.ogg, from the silences (ms).
     private static final int[][] TIMES = {
-        {900, 15900}, {18000, 30400}, {32100, 42600}, {43700, 57400}, {58600, 68700}, {70000, 81400},
-        {82800, 90800}, {92000, 101300}, {102400, 111500}, {112600, 122400}, {123400, 137400}, {138400, 151800},
+        {80, 5500}, {8020, 15280}, {17700, 27890}, {30200, 37560}, {40230, 50590}, {54700, 65710},
+        {69410, 82410}, {85540, 99930}, {102660, 119340}, {121980, 128660}, {130000, 136780},
+    };
+    private static final int[][] FAJR_TIMES = {
+        {400, 6270}, {7710, 13840}, {15010, 23650}, {25190, 30940}, {32180, 40320}, {42020, 51670},
+        {53630, 64090}, {65440, 73270}, {75320, 83980}, {85950, 92690}, {94530, 102830}, {104640, 111060},
+        {112130, 118860},
     };
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -94,8 +104,7 @@ public class AdhanActivity extends Activity {
     @Override
     public boolean onKeyDown(int code, KeyEvent event) {
         if (code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_MUTE) {
-            startService(new Intent(this, AdhanService.class).setAction(AdhanService.STOP));
-            finish();
+            AdhanService.adjust(code == KeyEvent.KEYCODE_VOLUME_UP ? 1 : -1);
             return true;
         }
         return super.onKeyDown(code, event);
@@ -123,13 +132,14 @@ public class AdhanActivity extends Activity {
     }
 
     private void show(int at) {
+        int[][] times = AdhanService.isFajr() ? FAJR_TIMES : TIMES;
         int phrase = -1;
-        for (int i = 0; i < TIMES.length; i++) if (at >= TIMES[i][0]) phrase = i;
+        for (int i = 0; i < times.length; i++) if (at >= times[i][0]) phrase = i;
         if (phrase < 0) {
             words.setText("");
             return;
         }
-        String[] parts = PHRASES[phrase].split(" ");
+        String[] parts = (AdhanService.isFajr() ? FAJR_PHRASES : PHRASES)[phrase].split(" ");
         // a longer word takes longer to call, and the last one of a phrase is drawn out
         float[] weight = new float[parts.length];
         float total = 0;
@@ -138,7 +148,7 @@ public class AdhanActivity extends Activity {
             if (i == parts.length - 1) weight[i] *= 1.6f;
             total += weight[i];
         }
-        float done = (float) (at - TIMES[phrase][0]) / (TIMES[phrase][1] - TIMES[phrase][0]) * total;
+        float done = (float) (at - times[phrase][0]) / (times[phrase][1] - times[phrase][0]) * total;
         SpannableStringBuilder text = new SpannableStringBuilder();
         float start = 0;
         for (int i = 0; i < parts.length && start <= done; i++) {

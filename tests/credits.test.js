@@ -13,11 +13,11 @@ describe('in-app credits', () => {
   it('names every source whose licence asks for a credit, with its licence and a link', () => {
     const root = mount();
     const text = root.querySelector('.credits').textContent;
-    for (const n of ['Tanzil', 'islamic.network', 'Open-Meteo', 'OpenStreetMap', 'Open Food Facts', 'CC BY 3.0', 'ODbL', 'CC0']) expect(text).toContain(n);
-    expect(root.querySelectorAll('.credits a')).toHaveLength(CREDITS.length);
+    for (const n of ['Tanzil', 'islamic.network', 'Open-Meteo', 'OpenStreetMap', 'Open Food Facts', 'CC BY 3.0', 'ODbL', 'إيهاب']) expect(text).toContain(n);
+    expect(root.querySelectorAll('.credits a')).toHaveLength(CREDITS.filter((c) => c.url).length);
     root.querySelectorAll('.credits a').forEach((a) => expect(a.href).toMatch(/^https:\/\//));
   });
-  it('every entry has a label, a name and an https link', () => {
-    for (const c of CREDITS) { expect(c.label && c.name).toBeTruthy(); expect(c.url).toMatch(/^https:\/\//); }
+  it('every entry has a label and a name, and its link is https', () => {
+    for (const c of CREDITS) { expect(c.label && c.name).toBeTruthy(); if (c.url) expect(c.url).toMatch(/^https:\/\//); }
   });
 });

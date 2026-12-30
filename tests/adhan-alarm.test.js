@@ -27,12 +27,22 @@ describe('the adhan is played by the app, not by the notification', () => {
     setSetting('adhanOnSilent', true);
     expect((await run()).find((n) => n.extra?.adhan).extra.onSilent).toBe(true);
   });
-  it('has a time slot for every phrase it shows', () => {
+  it('has a time slot for every phrase it shows, in both recordings', () => {
     const java = readFileSync('android/app/src/main/java/app/alrafeeq/AdhanActivity.java', 'utf8');
-    const phrases = java.match(/PHRASES = \{([\s\S]*?)\};/)[1].split(',').filter((x) => x.trim());
-    const times = [...java.match(/TIMES = \{([\s\S]*?)\n    \};/)[1].matchAll(/\{(\d+), (\d+)\}/g)].map((m) => [+m[1], +m[2]]);
-    expect(times).toHaveLength(phrases.length);
-    times.forEach(([from, to], i) => { expect(to).toBeGreaterThan(from); if (i) expect(from).toBeGreaterThan(times[i - 1][1]); });
+    const block = (name) => java.match(new RegExp(`\\b${name} = \\{([\\s\\S]*?)\\n?\\s*\\};`))[1];
+    for (const [words, slots, count] of [['PHRASES', 'TIMES', 11], ['FAJR_PHRASES', 'FAJR_TIMES', 13]]) {
+      const phrases = block(words).split(',').map((x) => x.trim()).filter(Boolean);
+      const times = [...block(slots).matchAll(/\{(\d+), (\d+)\}/g)].map((m) => [+m[1], +m[2]]);
+      expect(phrases).toHaveLength(count);
+      expect(times).toHaveLength(count);
+      times.forEach(([from, to], i) => { expect(to).toBeGreaterThan(from); if (i) expect(from).toBeGreaterThan(times[i - 1][1]); });
+      expect(phrases.filter((x) => x === 'KHAYR')).toHaveLength(words === 'PHRASES' ? 0 : 2);
+    }
+  });
+  it('plays its own recording at Fajr', () => {
+    const service = readFileSync('android/app/src/main/java/app/alrafeeq/AdhanService.java', 'utf8');
+    expect(service).toContain('R.raw.adhan_fajr');
+    expect(service).toContain('"Fajr".equals(extra.optString("prayer"))');
   });
 });
 
@@ -45,12 +55,16 @@ describe('the adhan is heard with the screen off', () => {
 
 describe('the adhan can always be silenced', () => {
   const java = (name) => readFileSync(`android/app/src/main/java/app/alrafeeq/${name}.java`, 'utf8');
-  it('stops with a volume button, from any screen, and when its notification is swiped away', () => {
+  it('is turned down step by step by the volume buttons, and stopped by its buttons or a swipe', () => {
     expect(java('AdhanService')).toContain('onAdjustVolume');
     // without a callback Android drops the presses before they reach onAdjustVolume
     expect(java('AdhanService')).toContain('keys.setCallback(');
     expect(java('AdhanService')).toContain('android.media.VOLUME_CHANGED_ACTION');
     expect(java('AdhanService')).toContain('setDeleteIntent(stop)');
+    // a press changes the loudness of the adhan itself: it must neither stop it nor touch the alarm setting
+    expect(java('AdhanService')).toContain('player.setVolume(');
+    expect(java('AdhanService')).not.toMatch(/silenced with a volume button|setStreamVolume|adjustStreamVolume/);
     expect(java('AdhanActivity')).toContain('KEYCODE_VOLUME_DOWN');
+    expect(java('AdhanActivity')).toContain('AdhanService.adjust(');
   });
 });
