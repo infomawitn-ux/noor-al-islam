@@ -3,7 +3,7 @@ import { prayerName } from '../config.js';
 import { liveVideoId, embedUrl, LIVE_PAGE } from '../lib/live.js';
 import { nextPrayer } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
-import { formatTime, getSettings } from '../lib/settings.js';
+import { formatTime, getSettings, alertFor } from '../lib/settings.js';
 import { appNow } from '../lib/clock.js';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -31,6 +31,21 @@ export function mountDashboard(root, deps) {
   let timer = null;
   let locMsg = '';
 
+  // Android 14+ withholds the full-screen alert from most apps until the user allows it: ask where they will see it.
+  let screenBlocked = false;
+  const wantsScreen = () => { const s = getSettings(); return !!s.adhanScreen && ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].some((p) => alertFor(s, p) === 'adhan'); };
+  const screenAsk = () => `<div class="update screen-ask" role="alert"><span>${esc(tr('لتظهر شاشة الأذان والهاتف مقفل، اسمح للتطبيق بالعرض بملء الشاشة.'))}</span><button data-act="screen-allow">${esc(tr('السماح'))}</button></div>`;
+  function paintScreenAsk() {
+    root.querySelector('.screen-ask')?.remove();
+    if (screenBlocked && wantsScreen()) root.insertAdjacentHTML('afterbegin', screenAsk());
+  }
+  async function checkScreen() {
+    if (!deps.screenAllowed) return;
+    screenBlocked = !(await deps.screenAllowed());
+    paintScreenAsk();
+  }
+  const onVisible = () => { if (!document.hidden) checkScreen(); };
+
   function renderTiles() {
     return TILES.map(([id, ar]) => `<button class="tile" data-open="${id}"><span class="tile-ic">${ICONS[id]}</span><span class="tile-name">${esc(tr(ar))}</span></button>`).join('');
   }
@@ -52,6 +67,7 @@ export function mountDashboard(root, deps) {
         <div class="live-box" id="live-box"><button class="live-play" data-act="live">▶ ${esc(tr('تشغيل البث المباشر'))}</button></div>
         <a class="live-yt" href="${esc(LIVE_PAGE)}" target="_blank" rel="noopener">${esc(tr('فتح البث في يوتيوب'))}</a></div>` : ''}`;
     tick();
+    paintScreenAsk();
   }
 
   function tick() {
@@ -97,6 +113,7 @@ export function mountDashboard(root, deps) {
   root.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-open]');
     if (tile) { deps.open(tile.dataset.open); return; }
+    if (e.target.closest('[data-act=screen-allow]')) { deps.openScreenSettings?.(); return; }
     const go = e.target.closest('.update-go');
     if (go && deps.downloadUpdate) {
       e.preventDefault();
@@ -125,6 +142,8 @@ export function mountDashboard(root, deps) {
   });
 
   render();
+  checkScreen();
+  document.addEventListener('visibilitychange', onVisible);
   timer = setInterval(tick, 1000);
-  return { render, tick, stop: () => clearInterval(timer) };
+  return { render, tick, stop: () => { clearInterval(timer); document.removeEventListener('visibilitychange', onVisible); } };
 }

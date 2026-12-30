@@ -31,9 +31,10 @@ describe('full-screen adhan', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('settings: the option is off by default, saved when ticked, and the permission button shows only in the app', () => {
+  it('settings: the option is on by default, saved when ticked, and the permission button shows only in the app', () => {
     const mount = (notif) => { const root = document.createElement('div'); document.body.appendChild(root); const onChange = vi.fn(); mountPrayerSettings(root, { getSettings, setSetting, setOffset, setAlert, setMapEntry, setQuiet, resetPrayerSettings, onChange, onBack() {}, notif }); return { root, onChange }; };
-    expect(getSettings().adhanScreen).toBe(false);
+    expect(getSettings().adhanScreen).toBe(true);
+    setSetting('adhanScreen', false);
     const web = mount(null);
     expect(web.root.querySelector('[data-act=screen-perm]')).toBeNull();
     const box = web.root.querySelector('[data-bool=adhanScreen]'); box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true }));

@@ -323,6 +323,15 @@ const dash = mountDashboard(document.getElementById('dashboard'), {
     const { registerPlugin } = await import('@capacitor/core');
     return registerPlugin('AppUpdate').download({ url, version });
   },
+  screenAllowed: async () => {
+    if (!isNative()) return true;
+    const { registerPlugin } = await import('@capacitor/core');
+    return (await registerPlugin('AdhanScreen').status().catch(() => ({ allowed: true }))).allowed;
+  },
+  openScreenSettings: async () => {
+    const { registerPlugin } = await import('@capacitor/core');
+    registerPlugin('AdhanScreen').openSettings().catch(() => {});
+  },
   // the user tapped their location: find them again, name the place, and recompute everything for it
   locate: async () => {
     setSetting('locationMode', 'gps');

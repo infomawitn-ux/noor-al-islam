@@ -141,6 +141,7 @@ public class AdhanService extends Service {
     private void listen(boolean onSilent) {
         deafen();
         keys = new MediaSession(this, "adhan");
+        keys.setCallback(new MediaSession.Callback() {}, handler); // without one Android drops the presses
         keys.setPlaybackState(new PlaybackState.Builder().setState(PlaybackState.STATE_PLAYING, 0, 1f).build());
         keys.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 2, 1) {
             @Override

@@ -54,7 +54,7 @@ export const DEFAULTS = {
   qiyamAlert: false,
   quiet: { on: false, from: '23:00', to: '03:30', keepFajr: true },
   scheduleDays: 14,
-  adhanScreen: false,
+  adhanScreen: true,
   adhanOnSilent: false,
   showSunrise: true,
   ayahRepeat: 1,

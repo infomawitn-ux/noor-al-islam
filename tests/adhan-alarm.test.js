@@ -47,6 +47,8 @@ describe('the adhan can always be silenced', () => {
   const java = (name) => readFileSync(`android/app/src/main/java/app/alrafeeq/${name}.java`, 'utf8');
   it('stops with a volume button, from any screen, and when its notification is swiped away', () => {
     expect(java('AdhanService')).toContain('onAdjustVolume');
+    // without a callback Android drops the presses before they reach onAdjustVolume
+    expect(java('AdhanService')).toContain('keys.setCallback(');
     expect(java('AdhanService')).toContain('android.media.VOLUME_CHANGED_ACTION');
     expect(java('AdhanService')).toContain('setDeleteIntent(stop)');
     expect(java('AdhanActivity')).toContain('KEYCODE_VOLUME_DOWN');
