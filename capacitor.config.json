@@ -1,1 +1,1 @@
-{ "appId": "app.alrafeeq", "appName": "مِشكاة", "webDir": "dist" }
+{ "appId": "app.alrafeeq", "appName": "مِشكاة", "webDir": "dist", "appendUserAgent": "Mishkat/1.0 (+https://github.com/infomawitn-ux/noor-al-islam)" }

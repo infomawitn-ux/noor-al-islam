@@ -4,7 +4,7 @@ Status: OK = fine for free, non-commercial sharing with attribution. WATCH = fin
 
 | Item | Licence / terms | Status | What to do |
 |---|---|---|---|
-| Adhan sound (`adhan.ogg`, `adhan_fajr.ogg`) | Recorded by the muezzin Ihab ben Ridha ben Amer Ammamou and used with his permission (the owner holds his recorded permission, kept outside the repository) | OK | Keep the permission file. |
+| Adhan sound (`adhan.ogg`, `adhan_fajr.ogg`) | Recorded by the muezzin Ihab ben Ridha ben Amer Ammamou and used with his permission (his spoken permission is published: `docs/muezzin-permission.ogg`) | OK | Also get a written, signed permission. |
 | Cairo font | SIL OFL 1.1 | OK | Keep credit. |
 | Leaflet, ZXing, Capacitor, emergency-numbers | BSD-2 / Apache-2.0 / MIT | OK | Keep credit. |
 | Quran text (Tanzil via AlQuran.cloud) | CC BY 3.0; text must not be altered; credit + link to tanzil.net required | ACTION | Show credit and link inside the app (currently only on GitHub CREDITS.md). |

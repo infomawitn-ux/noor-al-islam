@@ -299,4 +299,5 @@ export default {
   'الهاتف ليس صامتاً (في الصامت لا يصدر الأذان صوتاً)': 'Phone is not on silent (no adhan sound on silent)',
   'إيهاب بن رضا بن عامر عمامو': "Ihab ben Ridha ben Amer Ammamou",
   'بإذن المؤذن': "With the muezzin's permission",
+  'إذن المؤذن بصوته': "The muezzin's permission, in his own voice",
 };
