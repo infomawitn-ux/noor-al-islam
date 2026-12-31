@@ -1,0 +1,3 @@
+{
+  "_help": "Empty: the app uses its built-in addresses. To swap a server add its name from src/lib/services.js with an https address that answers in the same format."
+}

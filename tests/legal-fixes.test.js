@@ -8,11 +8,11 @@ const read = (p) => readFileSync(p, 'utf8');
 
 describe('services are used as their terms ask', () => {
   it('reads the satellite layer from the NASA product that still answers', () => {
-    expect(read('src/ui/map.js')).toContain('VIIRS_NOAA20_CorrectedReflectance_TrueColor');
-    expect(read('src/ui/map.js')).not.toContain('VIIRS_SNPP');
+    expect(read('src/lib/services.js')).toContain('VIIRS_NOAA20_CorrectedReflectance_TrueColor');
+    expect(read('src/lib/services.js')).not.toContain('VIIRS_SNPP');
   });
   it('does not send positions to the mail.ru server', () => {
-    expect(read('src/lib/places.js')).not.toContain('mail.ru');
+    expect(read('src/lib/services.js')).not.toContain('mail.ru');
   });
   it('tells map servers which app is asking', () => {
     expect(JSON.parse(read('capacitor.config.json')).appendUserAgent).toMatch(/^Mishkat\/\d.*github\.com/);

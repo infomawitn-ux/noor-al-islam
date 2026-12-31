@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { service } from './services.js';
 
 const FIELDS = 'product_name,brands,ingredients_text,ingredients_tags,additives_tags,labels_tags,nutriscore_grade,nova_group,nutrient_levels,nutriments,allergens_tags,image_front_small_url,quantity';
 
@@ -13,7 +14,7 @@ export async function fetchProduct(barcode) {
   const hit = cacheGet(key);
   if (hit !== null) return hit === 'none' ? null : hit;
   try {
-    const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${barcode}.json?fields=${FIELDS}`);
+    const res = await fetch(`${service('products')}/${barcode}.json?fields=${FIELDS}`);
     if (!res.ok && res.status !== 404) throw new Error('http ' + res.status);
     const j = await res.json();
     if (j.status !== 1 || !j.product) { cacheSet(key, 'none', 3600 * 1000); return null; }

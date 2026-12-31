@@ -1,3 +1,4 @@
+import { service } from './services.js';
 export const RECITERS = [
   { id: 'ar.alafasy', name: 'مشاري العفاسي' },
   { id: 'ar.abdurrahmaansudais', name: 'عبد الرحمن السديس', bitrate: 64 },
@@ -19,7 +20,7 @@ export const RECITERS = [
 export const bitrateFor = (edition) => RECITERS.find((r) => r.id === edition)?.bitrate ?? 128;
 
 export function ayahAudioUrl(edition, global, bitrate = bitrateFor(edition)) {
-  return `https://cdn.islamic.network/quran/audio/${bitrate}/${edition}/${global}.mp3`;
+  return `${service('audio')}/${bitrate}/${edition}/${global}.mp3`;
 }
 
 // createPlayer(factory): factory returns an Audio-like object. Plays ayah files one by one.

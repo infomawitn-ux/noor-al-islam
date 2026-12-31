@@ -3,6 +3,7 @@ import { PRAYER_ORDER } from '../config.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 import { getSettings } from './settings.js';
 import { computeDay } from './offline-times.js';
+import { service } from './services.js';
 
 const DAY_MS = 24 * 3600 * 1000;
 const clean = (s) => String(s).replace(/\s*\(.*\)\s*$/, '').trim();
@@ -11,7 +12,7 @@ const dstr = (d) => `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYea
 
 async function hijriShifted(date, adj) {
   const shifted = new Date(date.getFullYear(), date.getMonth(), date.getDate() + adj);
-  const res = await fetch(`https://api.aladhan.com/v1/gToH/${dstr(shifted)}`);
+  const res = await fetch(`${service('aladhan')}/gToH/${dstr(shifted)}`);
   if (!res.ok) throw new Error('http ' + res.status);
   const h = (await res.json()).data.hijri;
   return { day: Number(h.day), monthAr: h.month.ar, monthEn: h.month.en, year: Number(h.year) };
@@ -27,7 +28,7 @@ async function fetchRaw(lat, lon, date, opts) {
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
-    let url = `https://api.aladhan.com/v1/timings/${dstr(date)}?latitude=${lat}&longitude=${lon}&school=${school}`;
+    let url = `${service('aladhan')}/timings/${dstr(date)}?latitude=${lat}&longitude=${lon}&school=${school}`;
     if (angles) url += `&method=99&methodSettings=${angles.split(',')[0]},null,${angles.split(',')[1]}`;
     else if (method !== 'auto') url += `&method=${method}`;
     if (hl !== 'auto') url += `&latitudeAdjustmentMethod=${hl}`;

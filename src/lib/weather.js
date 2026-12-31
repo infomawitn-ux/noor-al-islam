@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { service } from './services.js';
 
 export function weatherText(code) {
   if (code === 0) return t('صافٍ');
@@ -17,7 +18,7 @@ export async function fetchWeather(lat, lon) {
   const fresh = cacheGet(key);
   if (fresh) return fresh;
   try {
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`);
+    const res = await fetch(`${service('weather')}?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`);
     if (!res.ok) throw new Error('http ' + res.status);
     const { current } = await res.json();
     const out = { tempC: Math.round(current.temperature_2m), code: current.weather_code, textAr: weatherText(current.weather_code) };

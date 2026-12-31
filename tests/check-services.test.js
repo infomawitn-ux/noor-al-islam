@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checks, runChecks } from '../scripts/check-services.mjs';
+import { DEFAULTS } from '../src/lib/services.js';
 
 const reply = (status, body = 'x') => ({ ok: status < 400, status, text: async () => body, json: async () => JSON.parse(body) });
 const bodies = (url) => {
@@ -32,7 +33,7 @@ describe('daily service check', () => {
     expect(r.failed.join()).toContain('Overpass');
   });
   it('checks the same place servers the app uses', () => {
-    const app = readFileSync('src/lib/places.js', 'utf8').match(/https:\/\/[^']+\/api\/interpreter/g);
+    const app = DEFAULTS.overpass;
     const mine = checks().filter((c) => c.group === 'Overpass').map((c) => c.url.split('?')[0]);
     expect(mine).toEqual(app);
   });

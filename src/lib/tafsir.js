@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { service } from './services.js';
 
 export const TAFSIRS = [
   { id: 'ar.muyassar', name: 'التفسير الميسر' },
@@ -14,7 +15,7 @@ export async function fetchTafsir(global, edition) {
   const hit = cacheGet(key) ?? cacheGetStale(key);
   if (hit) return hit;
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/ayah/${global}/${edition}`);
+    const res = await fetch(`${service('alquran')}/ayah/${global}/${edition}`);
     if (!res.ok) throw new Error('http ' + res.status);
     const { data } = await res.json();
     cacheSet(key, data.text, 3650 * 86400000);

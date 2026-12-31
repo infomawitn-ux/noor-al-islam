@@ -1,6 +1,7 @@
 import { t, currentLang } from './i18n.js';
 import { haversineM } from './geo.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { service } from './services.js';
 
 // Overpass selectors per category. `halal-butcher` matches butchers tagged halal or named halal.
 export const CATEGORIES = [
@@ -20,12 +21,6 @@ export const CATEGORIES = [
   { id: 'bus', name: 'محطات الحافلات', sel: ['nwr["amenity"="bus_station"]'] },
 ];
 
-const SERVERS = [
-  'https://overpass.openstreetmap.fr/api/interpreter',
-  'https://overpass-api.de/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
-];
 
 export function buildQuery(catId, lat, lon, radius) {
   const cat = CATEGORIES.find((c) => c.id === catId);
@@ -63,7 +58,7 @@ export async function fetchPlaces(catId, lat, lon, radius = 3000) {
   if (hit) return hit;
   for (let pass = 0; pass < 2; pass++) {
     if (pass) await new Promise((r) => setTimeout(r, 1500));
-    for (const url of SERVERS) {
+    for (const url of service('overpass')) {
       try {
         const res = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
         if (!res.ok) continue;

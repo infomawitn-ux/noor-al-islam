@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { CATEGORIES } from '../lib/places.js';
 import { radarTileUrl } from '../lib/weathermap.js';
 import { formatTemp, getSettings } from '../lib/settings.js';
+import { service } from '../lib/services.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -24,9 +25,9 @@ export function mountMap(root, deps) {
     <div class="status" id="map-status" role="status"></div>`;
 
   const map = L.map(root.querySelector('#map'), { center: [loc.lat, loc.lon], zoom: st.mapZoom, worldCopyJump: true });
-  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
-  const sat = L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/${yesterdayUtc()}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`, { maxNativeZoom: 9, maxZoom: 12, attribution: 'NASA GIBS' });
-  const sea = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenSeaMap' });
+  const osm = L.tileLayer(service('tiles'), { maxZoom: 19, attribution: '© OpenStreetMap' });
+  const sat = L.tileLayer(service('satellite').replace('{date}', yesterdayUtc()), { maxNativeZoom: 9, maxZoom: 12, attribution: 'NASA GIBS' });
+  const sea = L.tileLayer(service('seamarks'), { maxZoom: 18, attribution: '© OpenSeaMap' });
   (st.mapBase === 'sat' ? sat : osm).addTo(map);
   if (st.mapSea) sea.addTo(map);
   const radar = L.layerGroup();

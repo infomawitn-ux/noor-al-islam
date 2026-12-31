@@ -9,6 +9,7 @@ import { t, applyLang, isRtl } from './lib/i18n.js';
 import { mountDashboard } from './ui/dashboard.js';
 import { appNow } from './lib/clock.js';
 import { checkUpdate, checkUpdateNow } from './lib/update.js';
+import { service, refreshServices } from './lib/services.js';
 
 applyLang();
 
@@ -197,7 +198,7 @@ async function diagnose() {
       const day = await fetchDay(loc.lat, loc.lon, d);
       lines.push(`app Fajr=${day.times.Fajr} Isha=${day.times.Isha} tz=${day.tz} method=${day.method}`);
       const m = s.method !== 'auto' && !s.customAngles ? `&method=${s.method}` : '';
-      const r = await fetch(`https://api.aladhan.com/v1/timings/${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}?latitude=${loc.lat}&longitude=${loc.lon}${m}`);
+      const r = await fetch(`${service('aladhan')}/timings/${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}?latitude=${loc.lat}&longitude=${loc.lon}${m}`);
       const j = (await r.json()).data;
       lines.push(`direct Fajr=${j.timings.Fajr} Isha=${j.timings.Isha} method=${j.meta.method.id} ${j.meta.method.name} tz=${j.meta.timezone}`);
     } catch (e) { lines.push('error ' + (e?.message || e)); }
@@ -479,3 +480,5 @@ start().then(() => {
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
+
+refreshServices(); // a server that was swapped takes effect from the next request
