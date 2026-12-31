@@ -45,7 +45,7 @@ main { padding-bottom: 24px; }
 .card label { display:block; margin:4px 0; } .card select { width:100%; padding:8px; }
 .cam { width:100%; border-radius:12px; margin-top:8px; }
 .prod-img { width:72px; height:72px; object-fit:contain; float:inline-start; margin-inline-end:10px; background:#fff; border-radius:8px; }
-.halal-haram { border:2px solid #e5574b; } .halal-doubtful { border:2px solid #6cc1ff; } .halal-ok { border:2px solid #5fbf7a; } .halal-unknown { border:2px solid #888; }
+.halal-haram { border:2px solid #e5574b; } .halal-doubtful, .halal-meat { border:2px solid #6cc1ff; } .halal-insect { border:2px solid #e0a030; } .halal-ok { border:2px solid #5fbf7a; } .halal-unknown { border:2px solid #888; }
 .card ul { margin:4px 0; padding-inline-start:20px; }
 .tabs button { font-size:.8rem; padding:12px 2px; }
 .brand { display:flex; align-items:center; justify-content:space-between; font-size:1.3rem; font-weight:700; color:var(--accent); padding:8px 0 4px; }

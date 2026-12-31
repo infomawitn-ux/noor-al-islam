@@ -46,11 +46,14 @@ export function mountScanner(root, deps) {
       ${warn}
       <div class="card">${img}<b>${esc(p.name)}</b> <small>${esc(p.brand)} ${esc(p.quantity)}</small></div>
       ${st.scanHalal ? `<div class="card halal-${h.level}">
-        <b>${t('الحلال')}: ${t(HALAL_TEXT[h.level])}</b>
+        <small>${t('الحلال')}</small><div><b>${t(HALAL_TEXT[h.level])}</b></div>
         ${h.halalLabel ? `<div>${t('على العبوة علامة «حلال» (حسب المسجَّل في القاعدة)')}</div>` : ''}
         ${h.reasons.length ? `<ul>${li(h.reasons)}</ul>` : ''}
         <small>${t('تقدير آلي من قائمة المكونات المسجَّلة فقط وقد يكون ناقصاً أو خاطئاً. للتأكد ابحث عن ختم جهة حلال موثوقة أو اسأل أهل العلم.')}</small>
-      </div>` : ''}
+      </div>
+      ${h.insects.length
+        ? `<div class="card halal-insect"><b>🪲 ${t('تنبيه: يحتوي على مكوّن من الحشرات')}</b><ul>${li(h.insects)}</ul></div>`
+        : h.readable ? `<div class="card"><small>${t('لم يُذكر أي مكوّن من الحشرات في قائمة المكونات.')}</small></div>` : ''}` : ''}
       ${st.scanHealth ? `<div class="card">
         ${hl.pros.length ? `<b>${t('الإيجابيات')}</b><ul>${li(hl.pros)}</ul>` : ''}
         ${hl.cons.length ? `<b>${t('السلبيات')}</b><ul>${li(hl.cons)}</ul>` : ''}

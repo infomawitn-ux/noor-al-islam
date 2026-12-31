@@ -2,7 +2,7 @@ import { t } from './i18n.js';
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
 import { service } from './services.js';
 
-const FIELDS = 'product_name,brands,ingredients_text,ingredients_tags,additives_tags,labels_tags,nutriscore_grade,nova_group,nutrient_levels,nutriments,allergens_tags,image_front_small_url,quantity';
+const FIELDS = 'product_name,brands,lang,ingredients_lc,categories_tags,ingredients_text,ingredients_tags,additives_tags,labels_tags,nutriscore_grade,nova_group,nutrient_levels,nutriments,allergens_tags,image_front_small_url,quantity';
 
 export function cleanBarcode(s) {
   const d = String(s || '').replace(/[\s-]/g, '');
@@ -10,7 +10,7 @@ export function cleanBarcode(s) {
 }
 
 export async function fetchProduct(barcode) {
-  const key = `product:${barcode}`;
+  const key = `product2:${barcode}`; // entries saved before lack the language and categories
   const hit = cacheGet(key);
   if (hit !== null) return hit === 'none' ? null : hit;
   try {
@@ -29,6 +29,8 @@ export async function fetchProduct(barcode) {
       ingredientsTags: p.ingredients_tags || [],
       additivesTags: p.additives_tags || [],
       labelsTags: p.labels_tags || [],
+      categoriesTags: p.categories_tags || [],
+      lang: p.ingredients_lc || p.lang || '',
       nutriscore: p.nutriscore_grade && /^[a-e]$/.test(p.nutriscore_grade) ? p.nutriscore_grade : null,
       nova: p.nova_group || null,
       nutrientLevels: p.nutrient_levels || {},
