@@ -16,7 +16,7 @@ const PORK = words("pork", "pig", "pigs", "swine", "lard", "lards", "lardons?", 
   "maiale", "suin[oaie]", "strutto", "lardo", "prosciutto", "pancetta", "guanciale", "cotenn[ae]", "speck", "cerdo", "porcino", "tocino", "jamon", "panceta",
   "porco", "suina", "toucinho", "banha", "presunto", `schwein${ANY}`, "schinken", `varken${ANY}`, "reuzel", "spek", `domuz${ANY}`, `خنزير${ANY}`);
 const ALCOHOL = words("alcohol", "ethanol", "alcool", "alcol", "alkohol", "wine", "vin", "vino", "vinho", "wein", "wijn", "beer", "biere", "birra", "cerveza", "cerveja", "bier",
-  "rum", "rhum", "whisky", "whiskey", "brandy", "liqueur", "liquore", "licor", "vodka", "cognac", "marsala", "sarap", "خمر", "كحول", "نبيذ");
+  "rum", "rhum", "whisky", "whiskey", "brandy", "liqueur", "liquore", "licor", "vodka", "cognac", "grappa", "sherry", "champagne", "prosecco", "gin", "tequila", "mirin", "kirsch", "kirschwasser", "calvados", "armagnac", "absinthe", "eau[- ]de[- ]vie", "weinbrand", "branntwein", "rotwein", "wei(?:ß|ss)wein", "e ?1510", "marsala", "sarap", "خمر", "كحول", "نبيذ");
 const BLOOD = words("blood", "sang", "sangue", "sangre", `blut${ANY}`, "دم");
 const MEAT = words("meat", "meats", "chicken", "poultry", "beef", "veal", "lamb", "mutton", "turkey", "duck", "sausages?", "viandes?", "poulet", "volaille", "boeuf", "veau", "agneau", "dinde", "canard",
   "carne", "carni", "pollo", "manzo", "bovino", "vitello", "agnello", "tacchino", "anatra", "salsiccia", "ternera", "vacuno", "cordero", "pavo", "pato",
@@ -44,9 +44,19 @@ const MEAT_CATEGORY = /^en:(meats|poultries|chickens|turkeys|beef|sausages|hams|
 
 const DOUBT_E = new Set(['e441', 'e470', 'e470a', 'e470b', 'e471', 'e472a', 'e472b', 'e472c', 'e472e', 'e473', 'e474', 'e475', 'e476', 'e477', 'e478', 'e479b', 'e481', 'e482', 'e483', 'e491', 'e492', 'e493', 'e494', 'e495', 'e542', 'e631', 'e627', 'e920', 'e422', 'e913']);
 
+// A drink's name used for a flavouring, or a drink sold as alcohol-free: the list does not settle it.
+const UNSETTLED = /(?:aromes?|aroma|flavou?r(?:ing)?)(?: de| di)? (?:rhum|rum|ron|whisky|amaretto)(?![\p{L}])|(?:rhum|rum|whisky) (?:flavou?r(?:ing)?|aroma)|(?:biere|beer|birra|cerveza|cerveja|vin|wine|vino) (?:sans alcool|analcolic[ao]|sin alcohol|sem alcool)|(?:non[- ]?alcoholic|alcohol[- ]free) (?:beer|wine)|alkoholfreie[sn]? (?:bier|wein)/gu;
+
 // phrases that only look like something forbidden
 function clean(text) {
   return text
+    .replace(UNSETTLED, ' ')
+    .replace(/(?:sherry|champagne|prosecco|marsala) vinegar|(?:vinaigre de|aceto di|vinagre de) (?:champagne|sherry|prosecco|marsala)/g, ' vinegar ')
+    // yeast grown for beer, vinegar made from alcohol, cocoa mass and chemical "alcohols" are not drink
+    .replace(/lievito di birra|levure de biere|levadura de cerveza|levedura de cerveja|beer yeast|brewer.?s yeast/g, ' yeast ')
+    .replace(/(?:vinaigre d.|aceto di |vinagre de )(?:alcool|alcol|alcohol)|(?:alcohol|spirit) vinegar|خل (?:ال)?كحول/g, ' vinegar ')
+    .replace(/(?:cocoa|cacao) (?:liquor|liqueur)|(?:licor|liqueur|liquore) (?:de|di) (?:cacao|cacau)/g, ' cocoa ')
+    .replace(/(?:polyvinyl|sugar|cetyl|stearyl|cetostearyl) alcohol|alcool (?:polyvinylique|cetylique|stearylique)|(?:alcol|alcohol) polivinilico|(?:ginger|root) beer/g, ' ')
     .replace(/(?:aceto di|vinaigre de|vinagre de) (?:vino|vinho|vin)(?: (?:bianco|rosso|blanc|rouge|blanco|tinto))?/g, ' vinegar ')
     .replace(/(?:white |red )?wine vinegar|weinessig|wijnazijn|خل (?:ال)?(?:نبيذ|خمر)/g, ' vinegar ')
     .replace(/locust bean(?: gum)?/g, ' carob ')
@@ -69,7 +79,7 @@ export function assessHalal(p) {
   const add = (why) => { if (!reasons.includes(why)) reasons.push(why); };
 
   if (tags.some((x) => PORK_TAG.test(x)) || has(PORK)) add(t('لحم الخنزير أو شحمه أو مشتقاته'));
-  if (tags.some((x) => ALCOHOL_TAG.test(x)) || has(ALCOHOL)) add(t('كحول'));
+  if (tags.some((x) => ALCOHOL_TAG.test(x)) || has(ALCOHOL) || adds.includes('e1510')) add(t('كحول'));
   if (tags.some((x) => BLOOD_TAG.test(x)) || has(BLOOD)) add(t('دم'));
   const forbidden = reasons.length > 0;
 
@@ -92,6 +102,10 @@ export function assessHalal(p) {
 
   if (namedMeat) add(t('اسم المنتج يذكر لحماً لا يظهر في قائمة المكونات'));
 
+  UNSETTLED.lastIndex = 0;
+  const unsettled = !forbidden && UNSETTLED.test(raw);
+  if (unsettled) add(t('نكهة باسم مشروب كحولي، أو مشروب يُذكر أنه بلا كحول'));
+
   const listed = raw.trim().length > 0 || tags.length > 0;
   // another language or alphabet may hide what we look for
   const readable = listed && READABLE.has(p.lang) && !/(?![\p{Script=Latin}\p{Script=Arabic}])\p{L}/u.test(raw);
@@ -99,7 +113,7 @@ export function assessHalal(p) {
   let level;
   if (forbidden) level = 'haram';
   else if (meat && !saysHalal) level = 'meat';
-  else if (unproven || namedMeat) level = 'doubtful';
+  else if (unproven || namedMeat || unsettled) level = 'doubtful';
   else if (named.length) level = 'insect';
   else if (!readable) level = 'unknown';
   else level = 'ok';

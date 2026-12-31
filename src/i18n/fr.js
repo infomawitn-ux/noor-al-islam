@@ -300,4 +300,5 @@ export default {
   'تنبيه: يحتوي على مكوّن من الحشرات': "Attention : contient un ingrédient issu d'insectes",
   'لم يُذكر أي مكوّن من الحشرات في قائمة المكونات.': "Aucun ingrédient issu d'insectes n'est indiqué dans la liste.",
   'اسم المنتج يذكر لحماً لا يظهر في قائمة المكونات': "Le nom du produit mentionne une viande absente de la liste d'ingr\u00e9dients",
+  'نكهة باسم مشروب كحولي، أو مشروب يُذكر أنه بلا كحول': "Un ar\u00f4me au nom d'une boisson alcoolis\u00e9e, ou une boisson dite sans alcool",
 };

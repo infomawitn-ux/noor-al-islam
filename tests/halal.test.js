@@ -100,3 +100,23 @@ describe('the name on the packet is read too', () => {
     expect(level('soy protein, salt', 'en', { name: 'Vegan chicken', labelsTags: ['en:vegan'] })).toBe('ok');
   });
 });
+
+describe('alcohol', () => {
+  it.each([
+    ['it', 'farina, lievito di birra, sale'], ['fr', 'biscuit, levure de bière'], ['es', 'levadura de cerveza, sal'], ['en', 'beer yeast, salt'],
+    ['fr', "moutarde: eau, vinaigre d’alcool, sel"], ['it', 'aceto di alcol, sale'], ['es', 'vinagre de alcohol'], ['en', 'spirit vinegar'],
+    ['es', 'azúcar, licor de cacao'], ['en', 'cocoa liquor, sugar'], ['en', 'polyvinyl alcohol, sugar'], ['en', 'ginger beer flavour'],
+  ])('is not seen where there is none, %s: %s', (lang, text) => expect(level(text, lang)).toBe('ok'));
+  it.each([
+    ['de', 'Zucker, Weinbrand'], ['de', 'Sahne, Rotwein'], ['de', 'Weißwein'], ['de', 'Kirschwasser, Zucker'], ['it', 'zucchero, grappa'], ['en', 'cream, sherry'],
+    ['en', 'sugar, champagne'], ['en', 'flour, gin'], ['fr', 'sucre, eau-de-vie'], ['en', 'e1510'], ['fr', 'vin blanc, sel'],
+  ])('is found under its other names, %s: %s', (lang, text) => expect(level(text, lang)).toBe('haram'));
+  it('reads the additive number for ethanol', () => expect(level('sugar', 'en', { additivesTags: ['en:e1510'] })).toBe('haram'));
+  it.each([
+    ['fr', 'arôme rhum, sucre'], ['en', 'rum flavouring'], ['it', 'aroma rum'], ['de', 'alkoholfreies Bier'], ['it', 'birra analcolica'], ['fr', 'bière sans alcool'],
+  ])('gives no verdict for a flavour or an "alcohol-free" drink, %s: %s', (lang, text) => expect(level(text, lang)).toBe('doubtful'));
+});
+
+describe('vinegar named after a drink', () => {
+  it.each([['en', 'sherry vinegar, salt'], ['en', 'champagne vinegar'], ['fr', 'vinaigre de champagne'], ['it', 'aceto di marsala'], ['en', 'cider vinegar'], ['es', 'vinagre de jerez']])('is vinegar, %s: %s', (lang, text) => expect(level(text, lang)).toBe('ok'));
+});

@@ -317,4 +317,5 @@ export default {
   'تنبيه: يحتوي على مكوّن من الحشرات': "Notice: contains an insect ingredient",
   'لم يُذكر أي مكوّن من الحشرات في قائمة المكونات.': "No insect ingredient is stated in the list.",
   'اسم المنتج يذكر لحماً لا يظهر في قائمة المكونات': "The product name mentions meat that the ingredient list does not show",
+  'نكهة باسم مشروب كحولي، أو مشروب يُذكر أنه بلا كحول': "A flavouring named after an alcoholic drink, or a drink described as alcohol-free",
 };
