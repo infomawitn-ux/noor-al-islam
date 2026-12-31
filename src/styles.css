@@ -29,6 +29,9 @@ main { padding-bottom: 24px; }
 .ayah .num { color:var(--accent); font-size:1rem; }
 .ayah-actions button { margin-inline-end:8px; }
 .tafsir { background:#0a2a52; border-radius:8px; padding:10px; margin-top:6px; line-height:1.9; }
+.schools { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.schools button[aria-pressed="true"] { outline:2px solid #5fbf7a; font-weight:700; }
+.tafsir-text { white-space:pre-line; }
 .bism { text-align:center; font-size:1.5rem; padding:8px 0; color:var(--accent); }
 .settings label { display:block; margin:4px 0; } .settings select { width:100%; }
 .search { display:flex; gap:6px; } .search input { flex:1; }

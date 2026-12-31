@@ -6,6 +6,8 @@ export const DEFAULTS = {
   aladhan: 'https://api.aladhan.com/v1',
   alquran: 'https://api.alquran.cloud/v1',
   audio: 'https://cdn.islamic.network/quran/audio',
+  // a fixed version of the source, so a text never changes under the reader
+  tafsir: 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@3dc9adbd08e899343a55ae1883fb32dc6fa2e480/tafsir',
   nominatim: 'https://nominatim.openstreetmap.org',
   overpass: [
     'https://overpass.openstreetmap.fr/api/interpreter',

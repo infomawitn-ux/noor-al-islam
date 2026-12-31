@@ -5,7 +5,7 @@
   His spoken permission: [muezzin-permission.ogg](docs/muezzin-permission.ogg).
 - Prayer times and Hijri dates: Aladhan API. Weather: Open-Meteo. City search: OpenStreetMap Nominatim.
 - Font: Cairo (SIL Open Font License) via @fontsource/cairo.
-- Quran text: Tanzil (CC BY 3.0) via AlQuran.cloud; audio: islamic.network CDN; tafsir: AlQuran.cloud editions.
+- Quran text: Tanzil (CC BY 3.0) via AlQuran.cloud; audio: islamic.network CDN; tafsir: AlQuran.cloud editions (Muyassar, Jalalayn); Nasafi, Qurtubi and Ibn al-Jawzi (classical works) from spa5k/tafsir_api via jsDelivr.
 - Maps: OpenStreetMap contributors (ODbL), NASA GIBS imagery, OpenSeaMap, RainViewer radar, Leaflet (BSD-2).
 - Places: OpenStreetMap data via Overpass API. Weather and marine: Open-Meteo.
 - Emergency numbers: `emergency-numbers` package (MIT), data from Wikipedia (CC BY-SA); verify before relying on them.

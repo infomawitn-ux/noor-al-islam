@@ -30,8 +30,8 @@ describe('quran settings screen', () => {
   it('saves reciter and tafsir where the quran screen reads them', () => {
     const { root, onChange } = setup();
     change(root.querySelector('[data-pref=reciter]'), 'ar.husary');
-    change(root.querySelector('[data-pref=tafsir]'), 'ar.jalalayn');
-    expect(JSON.parse(localStorage.getItem('rf:prefs'))).toMatchObject({ reciter: 'ar.husary', tafsir: 'ar.jalalayn' });
+    change(root.querySelector('[data-pref=tafsir]'), 'shafii');
+    expect(JSON.parse(localStorage.getItem('rf:prefs'))).toMatchObject({ reciter: 'ar.husary', tafsir: 'shafii' });
     expect(onChange).toHaveBeenCalledWith('quran');
   });
   it('repeat, speed, font size are numeric; auto-next and resume are switches', () => {

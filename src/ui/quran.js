@@ -1,5 +1,6 @@
 import { surahAyahs, pageAyahs, ayahByGlobal } from '../lib/quran.js';
-import { loadPrefs } from '../lib/qprefs.js';
+import { loadPrefs, savePrefs } from '../lib/qprefs.js';
+import { TAFSIRS, tafsirById } from '../lib/tafsir.js';
 import { getSettings } from '../lib/settings.js';
 import { getBookmarks, isBookmarked, toggleBookmark, getLastRead, setLastRead } from '../lib/bookmarks.js';
 import { searchAyahs } from '../lib/search.js';
@@ -93,6 +94,16 @@ export function mountQuran(root, deps) {
     }, { repeat: st.ayahRepeat, rate: st.playSpeed });
   }
 
+  // the four schools as buttons, and under them the one chosen tafsir only
+  async function showTafsir(box, g) {
+    const x = tafsirById(loadPrefs().tafsir);
+    box.innerHTML = `<div class="schools">${TAFSIRS.map((s) => `<button data-act="school" data-g="${g}" data-school="${s.id}" aria-pressed="${s.id === x.id}">${tr(s.school)}</button>`).join('')}</div>
+      <b>${tr(x.name)}</b><div class="tafsir-text" dir="rtl" lang="ar">${tr('جارٍ التحميل…')}</div>`;
+    const out = box.querySelector('.tafsir-text');
+    try { out.textContent = await fetchTafsir(ayahByGlobal(quran, g), x.id); }
+    catch (err) { out.textContent = err.message; }
+  }
+
   root.addEventListener('submit', (e) => {
     if (e.target.dataset.form !== 'search') return;
     e.preventDefault();
@@ -125,9 +136,11 @@ export function mountQuran(root, deps) {
       const g = Number(b.dataset.g);
       const box = root.querySelector(`#tafsir-${g}`);
       if (!box.hidden) { box.hidden = true; return; }
-      box.hidden = false; box.textContent = tr('جارٍ التحميل…');
-      try { box.textContent = await fetchTafsir(g, loadPrefs().tafsir); }
-      catch (err) { box.textContent = err.message; }
+      box.hidden = false;
+      await showTafsir(box, g);
+    } else if (act === 'school') {
+      savePrefs({ ...loadPrefs(), tafsir: b.dataset.school });
+      await showTafsir(b.closest('.tafsir'), Number(b.dataset.g));
     }
   });
 

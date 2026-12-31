@@ -15,6 +15,7 @@ export function checks(now = new Date()) {
   return [
     { name: 'Aladhan', url: `${s.aladhan}/timings/${today}?latitude=21.42&longitude=39.82` },
     { name: 'AlQuran.cloud', url: `${s.alquran}/ayah/1/ar.muyassar` },
+    { name: 'Tafsir files', url: `${s.tafsir}/tafsir-al-nasafi/1/1.json` },
     { name: 'islamic.network', url: `${s.audio}/128/ar.alafasy/1.mp3` },
     { name: 'Open-Meteo', url: `${s.weather}?latitude=21.4&longitude=39.8&current=temperature_2m` },
     { name: 'Open-Meteo marine', url: `${s.marine}?latitude=21.5&longitude=39.1&current=wave_height` },

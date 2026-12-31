@@ -52,10 +52,24 @@ describe('quran ui', () => {
     const { root, fetchTafsir } = setup();
     click(root, '.surah-row[data-n="1"]');
     click(root, 'button[data-act="tafsir"][data-g="1"]');
-    await vi.waitFor(() => expect(root.querySelector('#tafsir-1').textContent).toBe('شرح الآية'));
-    expect(fetchTafsir).toHaveBeenCalledWith(1, 'ar.muyassar');
+    await vi.waitFor(() => expect(root.querySelector('#tafsir-1 .tafsir-text').textContent).toBe('شرح الآية'));
+    expect(fetchTafsir).toHaveBeenCalledWith(expect.objectContaining({ global: 1 }), 'muyassar');
     fetchTafsir.mockRejectedValue(new Error('التفسير غير متاح بدون اتصال'));
     click(root, 'button[data-act="tafsir"][data-g="2"]');
     await vi.waitFor(() => expect(root.querySelector('#tafsir-2').textContent).toContain('غير متاح'));
+  });
+});
+
+describe('tafsir by school', () => {
+  it('shows one school at a time and remembers the choice', async () => {
+    const { root, fetchTafsir } = setup({});
+    click(root, '.surah-row[data-n="1"]');
+    click(root, 'button[data-act="tafsir"][data-g="1"]');
+    expect(root.querySelectorAll('#tafsir-1 button[data-act="school"]')).toHaveLength(5);
+    click(root, '#tafsir-1 button[data-school="hanafi"]');
+    await vi.waitFor(() => expect(fetchTafsir).toHaveBeenLastCalledWith(expect.objectContaining({ global: 1 }), 'hanafi'));
+    expect(root.querySelectorAll('#tafsir-1 .tafsir-text')).toHaveLength(1);
+    expect(root.querySelector('#tafsir-1').textContent).toContain('النسفي');
+    expect(JSON.parse(localStorage.getItem('rf:prefs')).tafsir).toBe('hanafi');
   });
 });
