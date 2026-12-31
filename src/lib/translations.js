@@ -25,6 +25,7 @@ async function cached(key, ttlMs, url, read) {
 const UNLISTED = [
   { key: 'italian_rwwad', lang: 'it', title: 'Traduzione italiana - Rowwad Translation Center', version: '1.0.2', dir: 'ltr' },
   { key: 'russian_rwwad', lang: 'ru', title: 'Русский перевод - Rowwad Translation Center', version: '1.0.1', dir: 'ltr' },
+  { key: 'malay_basumayyah', lang: 'ms', title: 'Terjemahan Bahasa Melayu - Abdullah Basumayyah', version: '1.0.2', dir: 'ltr' },
   { key: 'korean_rwwad', lang: 'ko', title: '한국어 번역 - Rowwad Translation Center', version: '1.0.11', dir: 'ltr' },
 ];
 const withUnlisted = (list) => [...list, ...UNLISTED.filter((u) => !list.some((x) => x.lang === u.lang))];

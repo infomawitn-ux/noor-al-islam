@@ -15,14 +15,14 @@ describe('translations of the meanings', () => {
       .mockResolvedValueOnce(ok({ result: [{ aya: '1', translation: 'Di\u2019', footnotes: '[1] nota' }] })));
     expect((await listTranslations())[0]).toEqual({ ...list[0] });
     expect((await fetchSura('italian_rwwad', 112))[1]).toEqual({ text: 'Di\u2019', notes: '[1] nota' });
-    expect((await listTranslations()).map((x) => x.lang)).toEqual(['it', 'ru', 'ko']);
+    expect((await listTranslations()).map((x) => x.lang)).toEqual(['it', 'ru', 'ms', 'ko']);
     await fetchSura('italian_rwwad', 112);
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(fetch.mock.calls[1][0]).toBe('https://quranenc.com/api/v1/translation/sura/italian_rwwad/112');
   });
   it('adds the published translations the list leaves out', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok({ translations: [] })));
-    expect((await listTranslations()).map((x) => x.key)).toEqual(['italian_rwwad', 'russian_rwwad', 'korean_rwwad']);
+    expect((await listTranslations()).map((x) => x.key)).toEqual(['italian_rwwad', 'russian_rwwad', 'malay_basumayyah', 'korean_rwwad']);
   });
   it('follows the phone language on automatic, and can be chosen or switched off', () => {
     vi.stubGlobal('navigator', { language: 'it-IT' });

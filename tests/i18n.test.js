@@ -85,11 +85,17 @@ describe('translation coverage', () => {
 });
 
 describe('every added language is complete', () => {
-  it.each(['it', 'es', 'de', 'tr', 'id', 'ur'])('%s has every string with its placeholders', async (lang) => {
+  it.each(['it', 'es', 'de', 'tr', 'id', 'ur', 'ru', 'pt', 'bn', 'fa', 'ms', 'zh', 'sw', 'ha'])('%s has every string with its placeholders', async (lang) => {
     const dict = (await import(`../src/i18n/${lang}.js`)).default;
     expect(arabicKeys().filter((k) => !dict[k])).toEqual([]);
     for (const k of arabicKeys()) expect((dict[k].match(/\{\w+\}/g) || []).sort().join(), k).toBe((k.match(/\{\w+\}/g) || []).sort().join());
     expect(Object.values(dict).join()).not.toContain('حرام');
+  });
+});
+
+describe('Persian keeps the Gregorian month names of its calendar grid', () => {
+  it('does not switch to the solar months', () => {
+    expect(new Intl.DateTimeFormat('fa-u-nu-latn-ca-gregory', { month: 'long' }).format(new Date(2026, 0, 15))).toBe('ژانویه');
   });
 });
 
@@ -120,7 +126,7 @@ describe('language switch effects', () => {
     const root = document.createElement('div');
     mountSettings(root, { getSettings, setSetting, setAdhan, onChange: async () => {}, notif: null, searchCity: async () => [], saveLocation() {}, useGps: async () => ({}), getLabel: () => '', version: appVersion() });
     const sel = root.querySelector('select[data-set=lang]');
-    expect([...sel.options].map((o) => o.value)).toEqual(['auto', 'ar', 'en', 'fr', 'it', 'es', 'de', 'tr', 'id', 'ur']);
+    expect([...sel.options].map((o) => o.value)).toEqual(['auto', 'ar', 'en', 'fr', 'it', 'es', 'de', 'tr', 'id', 'ur', 'ru', 'pt', 'bn', 'fa', 'ms', 'zh', 'sw', 'ha']);
     sel.value = 'en';
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 0));

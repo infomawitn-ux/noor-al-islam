@@ -1,9 +1,9 @@
-import { currentLang } from './i18n.js';
+import { currentLang, dateLocale } from './i18n.js';
 
 const DAY = 86400000;
 const noon = (d, plus = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + plus, 12);
 const HIJRI_CAL = '-u-ca-islamic-umalqura-nu-latn';
-const loc = () => currentLang();
+const loc = () => dateLocale().split('-')[0];
 
 // Hijri date of a Gregorian day (offline, Umm al-Qura), with the user's day correction.
 export function hijriOf(date, adj = 0) {
@@ -19,7 +19,7 @@ export function hijriMonthName(date, adj = 0) {
   return new Intl.DateTimeFormat(loc() + HIJRI_CAL, { month: 'long' }).format(noon(date, adj));
 }
 export function gregMonthName(y, m) {
-  return new Intl.DateTimeFormat(loc() === 'ar' ? 'ar-u-nu-latn' : loc(), { month: 'long' }).format(new Date(y, m, 1, 12));
+  return new Intl.DateTimeFormat(dateLocale(), { month: 'long' }).format(new Date(y, m, 1, 12));
 }
 
 // First day (as a local Date) of the Hijri month that contains `date`.
@@ -66,7 +66,7 @@ export function monthModel(kind, ref, weekStart = 6) {
 }
 
 export function weekdayNames(weekStart = 6) {
-  const f = new Intl.DateTimeFormat(loc() === 'ar' ? 'ar-u-nu-latn' : loc(), { weekday: 'short' });
+  const f = new Intl.DateTimeFormat(dateLocale(), { weekday: 'short' });
   return Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 0, 4 + ((weekStart + i) % 7), 12))); // 2026-01-04 is a Sunday
 }
-export const defaultWeekStart = () => (currentLang() === 'ar' ? 6 : ['fr', 'it', 'es', 'de', 'tr'].includes(currentLang()) ? 1 : 0);
+export const defaultWeekStart = () => (currentLang() === 'ar' ? 6 : ['fr', 'it', 'es', 'de', 'tr', 'ru', 'zh', 'ms'].includes(currentLang()) ? 1 : currentLang() === 'fa' ? 6 : 0);
