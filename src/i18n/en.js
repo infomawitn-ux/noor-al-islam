@@ -330,4 +330,10 @@ export default {
   'لا يوجد نص مستقل لهذه الآية. هذا ما ورد عند الآية {n}:': "There is no separate text for this ayah. This is what is given at ayah {n}:",
   'لا يوجد في هذا الكتاب نص لهذه الآية.': "This book has no text for this ayah.",
   'تفاسير المذاهب': "Tafsirs of the four schools",
+  'الحواشي': "Footnotes",
+  'ترجمة المعاني': "Translation of the meanings",
+  'تعذر تحميل ترجمة المعاني. تحقق من الإنترنت.': "Could not load the translation. Check your internet.",
+  'تلقائي (حسب اللغة)': "Automatic (by language)",
+  'بدون ترجمة': "No translation",
+  'ترجمات معاني القرآن': "Translations of the meanings of the Quran",
 };

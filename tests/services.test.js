@@ -37,7 +37,7 @@ describe('service addresses can be changed without an app update', () => {
     expect(service('marine')).toBe(DEFAULTS.marine);
   });
   it('is the only place where those servers are written', () => {
-    const hosts = /api\.aladhan|api\.alquran|cdn\.islamic|jsdelivr|nominatim\.openstreetmap|overpass[.-]|api\.open-meteo|marine-api|api\.rainviewer|tile\.openstreetmap|tiles\.openseamap|gibs\.earthdata|world\.openfoodfacts/;
+    const hosts = /api\.aladhan|api\.alquran|cdn\.islamic|jsdelivr|quranenc\.com|nominatim\.openstreetmap|overpass[.-]|api\.open-meteo|marine-api|api\.rainviewer|tile\.openstreetmap|tiles\.openseamap|gibs\.earthdata|world\.openfoodfacts/;
     for (const f of readdirSync('src', { recursive: true }).map((x) => String(x).replace(/\\/g, '/'))) {
       if (!f.endsWith('.js') || f === 'lib/services.js' || f === 'lib/credits.js' || f.startsWith('i18n/')) continue;
       expect(`${f}: ${hosts.test(readFileSync('src/' + f, 'utf8'))}`).toBe(`${f}: false`);

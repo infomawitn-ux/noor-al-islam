@@ -80,10 +80,11 @@ const mounters = {
   },
   async ai(el) { (await import('./ui/ai.js')).mountAi(el); },
   async quran(el) {
-    const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }] = await Promise.all([
-      import('./lib/quran.js'), import('./ui/quran.js'), import('./lib/audio.js'), import('./lib/tafsir.js'),
+    const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }, qe, { loadPrefs }] = await Promise.all([
+      import('./lib/quran.js'), import('./ui/quran.js'), import('./lib/audio.js'), import('./lib/tafsir.js'), import('./lib/translations.js'), import('./lib/qprefs.js'),
     ]);
-    mountQuran(el, { quran: await loadQuran(), player: createPlayer(), fetchTafsir });
+    const translations = { current: async () => qe.chooseTranslation(await qe.listTranslations(), loadPrefs().translation), sura: qe.fetchSura };
+    mountQuran(el, { quran: await loadQuran(), player: createPlayer(), fetchTafsir, translations });
   },
   async 'map-tab'(el) {
     const [{ mountMap }, { fetchPlaces }, { fetchRadar, fetchPointWeather }] = await Promise.all([
@@ -230,8 +231,9 @@ mounters['adhan-check'] = async (el) => {
 
 mounters['quran-settings'] = async (el) => {
   const { mountQuranSettings } = await import('./ui/quran-settings.js');
+  const { listTranslations } = await import('./lib/translations.js');
   mountQuranSettings(el, {
-    getSettings, setSetting, onChange: onSettingChange,
+    getSettings, setSetting, onChange: onSettingChange, listTranslations,
     onBack: () => showTab('quran', app.querySelector('.tabs button[data-tab="quran"]')),
   });
 };

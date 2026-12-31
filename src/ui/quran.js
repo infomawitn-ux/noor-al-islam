@@ -8,7 +8,7 @@ import { t as tr, isRtl } from '../lib/i18n.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// deps: { quran, player, fetchTafsir }
+// deps: { quran, player, fetchTafsir, translations?: { current(), sura(key, n) } }
 export function mountQuran(root, deps) {
   const { quran, player, fetchTafsir } = deps;
   const prefs = loadPrefs();
@@ -19,6 +19,7 @@ export function mountQuran(root, deps) {
     <div class="ayah${playing === a.global ? ' playing' : ''}" data-g="${a.global}">
       <div class="ayah-text">${esc(a.text)} <span class="num">﴿${a.numberInSurah}﴾</span></div>
       ${showSurah ? `<small>${esc(quran.surahs[a.surah - 1].name)}</small>` : ''}
+      <div class="meaning" hidden></div>
       <div class="ayah-actions">
         <button data-act="play" data-g="${a.global}">▶ ${tr('استماع')}</button>
         <button data-act="tafsir" data-g="${a.global}">${tr('تفسير')}</button>
@@ -61,7 +62,32 @@ export function mountQuran(root, deps) {
     }
     root.innerHTML = `
       <form class="card search" data-form="search"><input name="q" placeholder="${tr('ابحث في الآيات…')}" value="${view.type === 'search' ? esc(view.q) : ''}" /><button>${tr('بحث')}</button></form>
+      <div class="meaning-source" hidden></div>
       ${body}<div class="status" role="status"></div>`;
+    showMeanings();
+  }
+
+  // the chosen translation under each ayah on screen, fetched surah by surah
+  async function showMeanings() {
+    const boxes = [...root.querySelectorAll('.ayah')];
+    if (!boxes.length || !deps.translations) return;
+    const source = root.querySelector('.meaning-source');
+    try {
+      const x = await deps.translations.current();
+      if (!x) return;
+      const suras = new Map();
+      for (const el of boxes) {
+        const a = ayahByGlobal(quran, Number(el.dataset.g));
+        if (!suras.has(a.surah)) suras.set(a.surah, await deps.translations.sura(x.key, a.surah));
+        const m = suras.get(a.surah)[a.numberInSurah];
+        if (!m || !root.contains(el)) continue;
+        const box = el.querySelector('.meaning');
+        box.innerHTML = `<div class="meaning-text" dir="${x.dir}">${esc(m.text)}</div>${m.notes ? `<details dir="${x.dir}"><summary>${tr('الحواشي')}</summary>${esc(m.notes)}</details>` : ''}`;
+        box.hidden = false;
+      }
+      source.textContent = `${tr('ترجمة المعاني')}: ${x.title} — QuranEnc.com (v${x.version})`;
+    } catch { source.textContent = tr('تعذر تحميل ترجمة المعاني. تحقق من الإنترنت.'); }
+    source.hidden = false;
   }
 
   const status = (msg) => { const el = root.querySelector('.status'); if (el) el.textContent = msg || ''; };

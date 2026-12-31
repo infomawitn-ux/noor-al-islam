@@ -8,9 +8,14 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const opts = (list, cur) => list.map(([v, label]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`).join('');
 const SIZES = () => [['1.2', tr('صغير')], ['1.4', tr('متوسط')], ['1.7', tr('كبير')], ['2', tr('كبير جداً')]];
 
-// deps: { getSettings, setSetting, onChange, onBack }
+// deps: { getSettings, setSetting, onChange, onBack, listTranslations? }
 export function mountQuranSettings(root, deps) {
   const { getSettings, setSetting, onChange, onBack } = deps;
+
+  let list = [];
+  const translationOptions = (cur) => [['auto', tr('تلقائي (حسب اللغة)')], ['off', tr('بدون ترجمة')],
+    ...list.map((x) => [x.key, x.title]),
+    ...(['auto', 'off'].includes(cur) || list.some((x) => x.key === cur) ? [] : [[cur, cur]])];
 
   function render() {
     const s = getSettings();
@@ -20,6 +25,7 @@ export function mountQuranSettings(root, deps) {
       <div class="card"><h2>${tr('القراءة')}</h2>
         <label>${tr('القارئ')} <select data-pref="reciter">${opts(RECITERS.map((r) => [r.id, tr(r.name)]), prefs.reciter)}</select></label>
         <label>${tr('التفسير')} <select data-pref="tafsir">${opts(TAFSIRS.map((x) => [x.id, tr(x.name)]), prefs.tafsir)}</select></label>
+        <label>${tr('ترجمة المعاني')} <select data-pref="translation">${opts(translationOptions(prefs.translation), prefs.translation)}</select></label>
         <label>${tr('حجم خط الآيات')} <select data-set="ayahSize">${opts(SIZES(), String(s.ayahSize))}</select></label>
         <label class="chk"><input type="checkbox" data-bool="resumeLast"${s.resumeLast ? ' checked' : ''} /> ${tr('إظهار زر متابعة القراءة')}</label>
       </div>
@@ -62,5 +68,6 @@ export function mountQuranSettings(root, deps) {
   });
 
   render();
+  deps.listTranslations?.().then((found) => { list = [...found].sort((a, b) => a.lang.localeCompare(b.lang)); render(); }).catch(() => {});
   return { render };
 }

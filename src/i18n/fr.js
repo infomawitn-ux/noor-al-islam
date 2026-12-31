@@ -313,4 +313,10 @@ export default {
   'لا يوجد نص مستقل لهذه الآية. هذا ما ورد عند الآية {n}:': "Il n'y a pas de texte distinct pour ce verset. Voici ce qui figure au verset {n} :",
   'لا يوجد في هذا الكتاب نص لهذه الآية.': "Ce livre n'a pas de texte pour ce verset.",
   'تفاسير المذاهب': "Tafsirs des quatre écoles",
+  'الحواشي': "Notes",
+  'ترجمة المعاني': "Traduction des sens",
+  'تعذر تحميل ترجمة المعاني. تحقق من الإنترنت.': "Impossible de charger la traduction. Vérifiez Internet.",
+  'تلقائي (حسب اللغة)': "Automatique (selon la langue)",
+  'بدون ترجمة': "Sans traduction",
+  'ترجمات معاني القرآن': "Traductions des sens du Coran",
 };

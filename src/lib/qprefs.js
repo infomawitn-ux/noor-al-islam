@@ -3,7 +3,7 @@ import { tafsirById } from './tafsir.js';
 
 // Reciter and tafsir choice (shared by the Quran screen and its settings).
 const PREF = 'rf:prefs';
-const defaults = () => ({ reciter: RECITERS[0].id, tafsir: 'muyassar' });
+const defaults = () => ({ reciter: RECITERS[0].id, tafsir: 'muyassar', translation: 'auto' });
 // choices saved by earlier versions
 const OLD = { 'ar.jalalayn': 'shafii', 'ar.qurtubi': 'maliki' };
 

@@ -4,6 +4,7 @@ export const CREDITS = [
   { label: 'نص القرآن', name: 'Tanzil.net (via AlQuran.cloud)', licence: 'CC BY 3.0', url: 'https://tanzil.net' },
   { label: 'صوت التلاوة', name: 'islamic.network', licence: '', url: 'https://islamic.network' },
   { label: 'التفسير', name: 'AlQuran.cloud', licence: '', url: 'https://alquran.cloud' },
+  { label: 'ترجمات معاني القرآن', name: 'QuranEnc.com', licence: '', url: 'https://quranenc.com' },
   { label: 'تفاسير المذاهب', name: 'spa5k/tafsir_api', licence: 'MIT', url: 'https://github.com/spa5k/tafsir_api' },
   { label: 'مواقيت الصلاة والتاريخ الهجري', name: 'Aladhan', licence: '', url: 'https://aladhan.com' },
   { label: 'حساب المواقيت بدون إنترنت', name: 'adhan-js (Batoul Apps)', licence: 'MIT', url: 'https://github.com/batoulapps/adhan-js' },

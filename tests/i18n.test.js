@@ -12,8 +12,12 @@ describe('i18n core', () => {
     expect(currentLang()).toBe('ar');
   });
   it('falls back to English for unsupported phone languages', () => {
-    vi.stubGlobal('navigator', { language: 'it-IT' });
+    vi.stubGlobal('navigator', { language: 'sv-SE' });
     expect(currentLang()).toBe('en');
+    vi.stubGlobal('navigator', { language: 'it-IT' });
+    expect(currentLang()).toBe('it');
+    vi.stubGlobal('navigator', { language: 'ur-PK' });
+    expect(isRtl()).toBe(true);
   });
   it('an explicit choice wins over the phone language', () => {
     vi.stubGlobal('navigator', { language: 'fr-FR' });
@@ -80,6 +84,15 @@ describe('translation coverage', () => {
   });
 });
 
+describe('every added language is complete', () => {
+  it.each(['it', 'es', 'de', 'tr', 'id', 'ur'])('%s has every string with its placeholders', async (lang) => {
+    const dict = (await import(`../src/i18n/${lang}.js`)).default;
+    expect(arabicKeys().filter((k) => !dict[k])).toEqual([]);
+    for (const k of arabicKeys()) expect((dict[k].match(/\{\w+\}/g) || []).sort().join(), k).toBe((k.match(/\{\w+\}/g) || []).sort().join());
+    expect(Object.values(dict).join()).not.toContain('حرام');
+  });
+});
+
 describe('language switch effects', () => {
   beforeEach(() => localStorage.clear());
   it('formats units, time and weather per language', async () => {
@@ -107,7 +120,7 @@ describe('language switch effects', () => {
     const root = document.createElement('div');
     mountSettings(root, { getSettings, setSetting, setAdhan, onChange: async () => {}, notif: null, searchCity: async () => [], saveLocation() {}, useGps: async () => ({}), getLabel: () => '', version: appVersion() });
     const sel = root.querySelector('select[data-set=lang]');
-    expect([...sel.options].map((o) => o.value)).toEqual(['auto', 'ar', 'en', 'fr']);
+    expect([...sel.options].map((o) => o.value)).toEqual(['auto', 'ar', 'en', 'fr', 'it', 'es', 'de', 'tr', 'id', 'ur']);
     sel.value = 'en';
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 0));

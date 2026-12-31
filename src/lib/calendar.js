@@ -69,4 +69,4 @@ export function weekdayNames(weekStart = 6) {
   const f = new Intl.DateTimeFormat(loc() === 'ar' ? 'ar-u-nu-latn' : loc(), { weekday: 'short' });
   return Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 0, 4 + ((weekStart + i) % 7), 12))); // 2026-01-04 is a Sunday
 }
-export const defaultWeekStart = () => (currentLang() === 'ar' ? 6 : currentLang() === 'fr' ? 1 : 0);
+export const defaultWeekStart = () => (currentLang() === 'ar' ? 6 : ['fr', 'it', 'es', 'de', 'tr'].includes(currentLang()) ? 1 : 0);
