@@ -7,6 +7,7 @@ const ok = (body) => ({ ok: true, status: 200, json: async () => body });
 const no = { ok: false, status: 404 };
 
 describe('tafsir', () => {
+  beforeEach(async () => { await (await import('../src/lib/store.js')).storeClear(); });
   beforeEach(() => localStorage.clear());
   it('offers one tafsir for each of the four schools, and a short one', () => {
     expect(TAFSIRS.map((x) => x.id)).toEqual(['hanafi', 'maliki', 'shafii', 'hanbali', 'muyassar']);

@@ -1,3 +1,4 @@
+import { offlineNow } from '../lib/online.js';
 import { t as tr } from '../lib/i18n.js';
 import { prayerName } from '../config.js';
 import { liveVideoId, embedUrl, LIVE_PAGE } from '../lib/live.js';
@@ -134,6 +135,11 @@ export function mountDashboard(root, deps) {
     }
     if (e.target.closest('[data-act=live]')) {
       const box = root.querySelector('#live-box');
+      if (offlineNow()) {
+        box.querySelector('small')?.remove();
+        box.insertAdjacentHTML('beforeend', `<small role="status">${esc(tr('لا يوجد اتصال بالإنترنت. هذه النافذة تحتاج إليه.'))}</small>`);
+        return;
+      }
       box.textContent = tr('جارٍ التحميل…');
       liveVideoId().then((id) => {
         box.innerHTML = `<iframe class="stream" src="${esc(embedUrl(id))}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;

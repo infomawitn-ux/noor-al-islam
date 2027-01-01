@@ -5,6 +5,7 @@ import { getSettings } from '../lib/settings.js';
 import { getBookmarks, isBookmarked, toggleBookmark, getLastRead, setLastRead } from '../lib/bookmarks.js';
 import { searchAyahs } from '../lib/search.js';
 import { t as tr, isRtl } from '../lib/i18n.js';
+import { offlinePanel, surahSound } from './offline-panel.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -14,6 +15,9 @@ export function mountQuran(root, deps) {
   const prefs = loadPrefs();
   let view = { type: 'list' };
   let playing = null;
+  const panel = deps.offline && offlinePanel(root, deps.offline, (m) => status(m));
+  const sound = deps.offline && surahSound(root, deps.offline, (m) => status(m));
+  const ayahsOf = (n) => surahAyahs(quran, n).map((a) => a.global);
 
   const ayahHtml = (a, showSurah) => `
     <div class="ayah${playing === a.global ? ' playing' : ''}" data-g="${a.global}">
@@ -35,15 +39,19 @@ export function mountQuran(root, deps) {
       const bm = getBookmarks().length;
       body = `<div class="card"><button data-act="quran-settings">⚙ ${tr('إعدادات القرآن')}</button>
         ${last ? `<button data-act="resume">${tr('متابعة القراءة')}</button>` : ''}
-        ${bm ? `<button data-act="bookmarks">★ ${tr('الإشارات المرجعية')} (${bm})</button>` : ''}</div>
+        ${bm ? `<button data-act="bookmarks">★ ${tr('الإشارات المرجعية')} (${bm})</button>` : ''}
+        ${panel ? `<button data-act="offline">⬇ ${tr('العمل بدون إنترنت')}</button>` : ''}</div>
         <div class="card"><button data-act="mushaf">${tr('فتح المصحف الشريف (صفحات)')}</button></div>
         <div class="card">${quran.surahs.map((s) => `<button class="surah-row" data-act="surah" data-n="${s.n}"><span>${s.n}. ${esc(s.name)}</span><small>${tr('{n} آية', { n: s.count })}</small></button>`).join('')}</div>`;
     } else if (view.type === 'surah') {
       const s = quran.surahs[view.n - 1];
       const list = surahAyahs(quran, view.n);
       body = `<div class="card"><button data-act="back">‹ ${tr('السور')}</button> <b>${esc(s.name)}</b>
-        <div><button data-act="play-range" data-from="${list[0].global}" data-to="${list.at(-1).global}">▶ ${tr('تشغيل السورة آية بآية')}</button></div></div>
+        <div><button data-act="play-range" data-from="${list[0].global}" data-to="${list.at(-1).global}">▶ ${tr('تشغيل السورة آية بآية')}</button></div><div id="surah-sound"></div></div>
         <div class="card">${view.n !== 1 && view.n !== 9 ? '<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''}${list.map((a) => ayahHtml(a)).join('')}</div>`;
+    } else if (view.type === 'offline') {
+      body = `<div class="card"><button data-act="back">‹ ${tr('السور')}</button> <b>${tr('العمل بدون إنترنت')}</b>
+        <p>${tr('نزّل ما تريده مرة واحدة، ثم يعمل بدون إنترنت.')}</p></div><div class="card" id="offline-box">${tr('جارٍ التحميل…')}</div>`;
     } else if (view.type === 'page') {
       const list = pageAyahs(quran, view.page);
       body = `<div class="card"><button data-act="back">‹ ${tr('السور')}</button>
@@ -65,6 +73,8 @@ export function mountQuran(root, deps) {
       <div class="meaning-source" hidden></div>
       ${body}<div class="status" role="status"></div>`;
     showMeanings();
+    if (view.type === 'offline') panel.paint();
+    if (view.type === 'surah') sound?.paint(loadPrefs().reciter, view.n, ayahsOf(view.n));
   }
 
   // the chosen translation under each ayah on screen, fetched surah by surah
@@ -144,6 +154,10 @@ export function mountQuran(root, deps) {
     }
   });
   root.addEventListener('click', async (e) => {
+    const off = e.target.closest('button[data-off]');
+    if (off) { await panel.act(off); return; }
+    const save = e.target.closest('button[data-sound]');
+    if (save) { const n = Number(save.dataset.sound); await sound.get(loadPrefs().reciter, n, ayahsOf(n)); return; }
     const b = e.target.closest('button[data-act]');
     if (!b) return;
     const act = b.dataset.act;
@@ -151,6 +165,7 @@ export function mountQuran(root, deps) {
     else if (act === 'mushaf') { view = { type: 'page', page: 1 }; setLastRead(view); render(); }
     else if (act === 'page') { view = { type: 'page', page: Number(b.dataset.p) }; setLastRead(view); render(); }
     else if (act === 'resume') { const l = getLastRead(); if (l) { view = l; render(); } }
+    else if (act === 'offline') { view = { type: 'offline' }; render(); }
     else if (act === 'bookmarks') { view = { type: 'bookmarks' }; render(); }
     else if (act === 'bookmark') { b.textContent = toggleBookmark(Number(b.dataset.g)) ? '★' : '☆'; }
     else if (act === 'back') { player.stop(); view = { type: 'list' }; render(); }

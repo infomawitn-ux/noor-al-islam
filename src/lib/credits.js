@@ -16,6 +16,7 @@ export const CREDITS = [
   { label: 'بيانات المنتجات', name: 'Open Food Facts', licence: 'ODbL / CC BY-SA', url: 'https://world.openfoodfacts.org' },
   { label: 'صوت الأذان', name: 'إيهاب بن رضا بن عامر عمامو', licence: 'بإذن المؤذن', url: '', audio: './muezzin-permission.ogg' },
   { label: 'أرقام الطوارئ', name: 'Wikipedia (emergency-numbers)', licence: 'CC BY-SA', url: 'https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers' },
+  { label: 'قائمة المدن', name: 'GeoNames', licence: 'CC BY 4.0', url: 'https://www.geonames.org' },
   { label: 'الخط', name: 'Cairo', licence: 'SIL OFL', url: 'https://fonts.google.com/specimen/Cairo' },
   { label: 'المكتبات', name: 'Leaflet, ZXing, Capacitor', licence: 'BSD-2 / Apache-2.0 / MIT', url: 'https://github.com/infomawitn-ux/noor-al-islam/blob/main/CREDITS.md' },
 ];

@@ -2,6 +2,7 @@ import { t, currentLang } from './i18n.js';
 import { cacheGetStale, cacheSet } from './cache.js';
 import { getSettings } from './settings.js';
 import { service } from './services.js';
+import { loadCities, nearestCity, searchCities, cityLabel } from './cities.js';
 
 export class LocationUnavailable extends Error {}
 
@@ -36,13 +37,18 @@ const near = (a, b) => a && b && Math.abs(a.lat - b.lat) < 0.05 && Math.abs(a.lo
 
 // City and country for a position, asked from OpenStreetMap only when the user taps their location. Returns '' on failure.
 export async function placeName(lat, lon, fetchImpl = fetch, lang = currentLang()) {
+  // without internet: the nearest town of the built-in list
+  const offline = async () => {
+    const row = nearestCity(await loadCities(), lat, lon);
+    return row ? cityLabel(row, lang) : '';
+  };
   try {
     const res = await fetchImpl(`${service('nominatim')}/reverse?format=json&zoom=10&accept-language=${lang}&lat=${lat}&lon=${lon}`);
-    if (!res.ok) return '';
+    if (!res.ok) return offline();
     const a = (await res.json()).address || {};
     const city = a.city || a.town || a.village || a.municipality || a.county || a.state || '';
     return [city, a.country].filter(Boolean).join('\u060C ');
-  } catch { return ''; }
+  } catch { return offline(); }
 }
 
 export function rememberPlace(loc, name) {
@@ -67,9 +73,14 @@ export async function getLocation(strict = false) {
   throw new LocationUnavailable(t('تعذر تحديد الموقع'));
 }
 
+// the online search knows every village; the built-in list answers when it cannot
 export async function searchCity(q) {
-  const res = await fetch(`${service('nominatim')}/search?format=json&limit=5&accept-language=${currentLang()}&q=${encodeURIComponent(q)}`);
-  if (!res.ok) return [];
-  const rows = await res.json();
-  return rows.map((r) => ({ lat: +r.lat, lon: +r.lon, label: r.display_name }));
+  try {
+    const res = await fetch(`${service('nominatim')}/search?format=json&limit=5&accept-language=${currentLang()}&q=${encodeURIComponent(q)}`);
+    if (res.ok) {
+      const rows = await res.json();
+      if (rows.length) return rows.map((r) => ({ lat: +r.lat, lon: +r.lon, label: r.display_name }));
+    }
+  } catch { /* no internet */ }
+  return searchCities(await loadCities(), q);
 }

@@ -24,10 +24,11 @@ export function ayahAudioUrl(edition, global, bitrate = bitrateFor(edition)) {
 }
 
 // createPlayer(factory): factory returns an Audio-like object. Plays ayah files one by one.
-export function createPlayer(factory = () => new Audio()) {
+export function createPlayer(factory = () => new Audio(), local = null) {
   let audio = null;
   let token = 0;
   let slowTimer = null;
+  let kept = null;
   function stop() {
     token++;
     clearTimeout(slowTimer);
@@ -48,9 +49,21 @@ export function createPlayer(factory = () => new Audio()) {
       onEvent({ type: 'ayah', global: cur });
       clearTimeout(slowTimer);
       slowTimer = setTimeout(() => { if (my === token) onEvent({ type: 'slow', global: cur }); }, 10000);
-      audio.src = ayahAudioUrl(edition, cur);
-      try { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; } catch { /* unsupported */ }
-      Promise.resolve(audio.play()).catch((e) => { if (my === token) onEvent({ type: 'error', reason: e?.name || 'play' }); });
+      const start = (src) => {
+        if (my !== token) return;
+        audio.src = src;
+        try { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; } catch { /* unsupported */ }
+        Promise.resolve(audio.play()).catch((e) => { if (my === token) onEvent({ type: 'error', reason: e?.name || 'play' }); });
+      };
+      const url = ayahAudioUrl(edition, cur);
+      if (!local) { start(url); return; }
+      // a downloaded ayah plays from the phone; anything else from the internet
+      local(edition, cur).then((blob) => {
+        if (my !== token) return;
+        if (kept) { URL.revokeObjectURL(kept); kept = null; }
+        if (blob) kept = URL.createObjectURL(blob);
+        start(kept || url);
+      }, () => start(url));
     };
     audio.addEventListener('playing', () => { if (my === token) { clearTimeout(slowTimer); onEvent({ type: 'playing', global: cur }); } });
     audio.addEventListener('ended', () => {

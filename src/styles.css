@@ -143,3 +143,9 @@ button.cal-d { cursor:pointer; }
 .check.bad span { color:#ffd27a; }
 
 .adhan-log { text-align:left; white-space:pre-wrap; word-break:break-word; font-size:12px; user-select:text; }
+
+.off-row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .6rem 0; }
+.off-row small { display: block; opacity: .75; }
+.saved { font-weight: 700; }
+.net-note { border: 1px solid #ffcc66; }
+.off-row button { white-space: nowrap; }

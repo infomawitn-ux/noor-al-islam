@@ -9,6 +9,8 @@ export const DEFAULTS = {
   audio: 'https://cdn.islamic.network/quran/audio',
   // a fixed version of the source, so a text never changes under the reader
   tafsir: 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@3dc9adbd08e899343a55ae1883fb32dc6fa2e480/tafsir',
+  // the same files of the same version, for the ones the first server refuses
+  tafsirBackup: 'https://raw.githubusercontent.com/spa5k/tafsir_api/3dc9adbd08e899343a55ae1883fb32dc6fa2e480/tafsir',
   nominatim: 'https://nominatim.openstreetmap.org',
   overpass: [
     'https://overpass.openstreetmap.fr/api/interpreter',

@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { storeGet, storeSet } from './store.js';
 import { service } from './services.js';
 
 // One classical tafsir by a scholar of each of the four schools, shown one at a time, and a short one.
@@ -22,28 +22,43 @@ async function ask(url) {
   return res.json();
 }
 
+// a file of a school's book; the backup is asked when the first server fails or refuses
+export async function askBook(path) {
+  try { return await ask(`${service('tafsir')}/${path}`); } catch { return ask(`${service('tafsirBackup')}/${path}`); }
+}
+
 // printed page numbers are left in some of the digital copies
-const clean = (s) => String(s || "").replace(/\(p-[\d\u0660-\u0669]+\)/g, "").trim();
+export const cleanTafsir = (s) => String(s || "").replace(/\(p-[\d\u0660-\u0669]+\)/g, "").trim();
+
+const under = (ayah, n, text) => (n === ayah.numberInSurah ? text : `${t('لا يوجد نص مستقل لهذه الآية. هذا ما ورد عند الآية {n}:', { n })}\n\n${text}`);
+
+// from the downloaded book, when it is on the phone
+async function saved(ayah, x) {
+  if (!(await storeGet(`pack:tafsir:${x.id}`))) return null;
+  const sura = (await storeGet(`tafsir:${x.id}:${ayah.surah}`)) || {};
+  for (let n = ayah.numberInSurah; n >= Math.max(1, ayah.numberInSurah - BACK); n--) if (sura[n]) return under(ayah, n, sura[n]);
+  return t('لا يوجد في هذا الكتاب نص لهذه الآية.');
+}
 
 async function load(ayah, x) {
   if (x.edition) return (await ask(`${service('alquran')}/ayah/${ayah.global}/${x.edition}`))?.data.text;
   for (let n = ayah.numberInSurah; n >= Math.max(1, ayah.numberInSurah - BACK); n--) {
-    const text = clean((await ask(`${service('tafsir')}/${x.slug}/${ayah.surah}/${n}.json`))?.text);
+    const text = cleanTafsir((await askBook(`${x.slug}/${ayah.surah}/${n}.json`))?.text);
     if (!text) continue;
-    return n === ayah.numberInSurah ? text : `${t('لا يوجد نص مستقل لهذه الآية. هذا ما ورد عند الآية {n}:', { n })}\n\n${text}`;
+    return under(ayah, n, text);
   }
   return t('لا يوجد في هذا الكتاب نص لهذه الآية.');
 }
 
 export async function fetchTafsir(ayah, id) {
   const x = tafsirById(id);
-  const key = `tafsir2:${x.id}:${ayah.global}`;
-  const hit = cacheGet(key) ?? cacheGetStale(key);
+  const key = `tafsir1:${x.id}:${ayah.global}`;
+  const hit = (await saved(ayah, x)) ?? (await storeGet(key));
   if (hit) return hit;
   try {
     const text = await load(ayah, x);
     if (!text) throw new Error('no text');
-    cacheSet(key, text, 3650 * 86400000);
+    await storeSet(key, text);
     return text;
   } catch {
     throw new Error(t('التفسير غير متاح بدون اتصال'));

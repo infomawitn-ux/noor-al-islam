@@ -1,4 +1,5 @@
 import { cacheGet, cacheSet, cacheGetStale } from './cache.js';
+import { storeGet, storeSet } from './store.js';
 import { currentLang } from './i18n.js';
 import { getSettings } from './settings.js';
 import { service } from './services.js';
@@ -34,7 +35,24 @@ const listed = () => cached('qe:list', 7 * 86400000, `${service('quranenc')}/tra
   (j) => j.translations.map((x) => ({ key: x.key, lang: x.language_iso_code, title: x.title, version: x.version, dir: x.direction === 'rtl' ? 'rtl' : 'ltr' })));
 export const listTranslations = async () => withUnlisted(await listed());
 
-export const fetchSura = (key, sura) => cached(`qe:${key}:${sura}`, 30 * 86400000, `${service('quranenc')}/translation/sura/${key}/${sura}`,
+// a surah lives in the large store; after a month it is asked again, and the saved one is kept if that fails
+async function stored(key, ttlMs, url, read) {
+  const old = await storeGet(key);
+  if (old && Date.now() - old.at < ttlMs) return old.v;
+  if (old && globalThis.navigator?.onLine === false) return old.v;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('http ' + res.status);
+    const v = read(await res.json());
+    await storeSet(key, { at: Date.now(), v });
+    return v;
+  } catch (e) {
+    if (old) return old.v;
+    throw e;
+  }
+}
+
+export const fetchSura = (key, sura) => stored(`qe:${key}:${sura}`, 30 * 86400000, `${service('quranenc')}/translation/sura/${key}/${sura}`,
   (j) => Object.fromEntries(j.result.map((a) => [Number(a.aya), { text: a.translation, notes: a.footnotes || '' }])));
 
 // automatic: the language chosen for the app, else the phone's, even one the screens are not translated into

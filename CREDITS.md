@@ -4,6 +4,7 @@
   Ammamou, used with his permission. The recordings may not be reused without it.
   His spoken permission: [muezzin-permission.ogg](docs/muezzin-permission.ogg).
 - Prayer times and Hijri dates: Aladhan API. Weather: Open-Meteo. City search: OpenStreetMap Nominatim.
+- Offline city list (`public/data/cities.json`): GeoNames cities15000, trimmed to name, Arabic name, position and country. CC BY 4.0, https://www.geonames.org.
 - Font: Cairo (SIL Open Font License) via @fontsource/cairo.
 - Quran text: Tanzil (CC BY 3.0) via AlQuran.cloud; audio: islamic.network CDN; tafsir: AlQuran.cloud editions (Muyassar, Jalalayn); Nasafi, Qurtubi and Ibn al-Jawzi (classical works) from spa5k/tafsir_api via jsDelivr. Translations of the meanings: QuranEnc.com, shown unchanged with title and version.
 - Maps: OpenStreetMap contributors (ODbL), NASA GIBS imagery, OpenSeaMap, RainViewer radar, Leaflet (BSD-2).

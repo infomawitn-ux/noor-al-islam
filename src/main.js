@@ -10,6 +10,8 @@ import { mountDashboard } from './ui/dashboard.js';
 import { appNow } from './lib/clock.js';
 import { checkUpdate, checkUpdateNow } from './lib/update.js';
 import { service, refreshServices } from './lib/services.js';
+import { netNote } from './lib/online.js';
+import { moveLargeCache } from './lib/store.js';
 
 applyLang();
 
@@ -80,11 +82,12 @@ const mounters = {
   },
   async ai(el) { (await import('./ui/ai.js')).mountAi(el); },
   async quran(el) {
-    const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }, qe, { loadPrefs }] = await Promise.all([
-      import('./lib/quran.js'), import('./ui/quran.js'), import('./lib/audio.js'), import('./lib/tafsir.js'), import('./lib/translations.js'), import('./lib/qprefs.js'),
+    const [{ loadQuran }, { mountQuran }, { createPlayer }, { fetchTafsir }, qe, { loadPrefs }, saved] = await Promise.all([
+      import('./lib/quran.js'), import('./ui/quran.js'), import('./lib/audio.js'), import('./lib/tafsir.js'), import('./lib/translations.js'), import('./lib/qprefs.js'), import('./lib/offline.js'),
     ]);
     const translations = { current: async () => qe.chooseTranslation(await qe.listTranslations(), loadPrefs().translation), sura: qe.fetchSura };
-    mountQuran(el, { quran: await loadQuran(), player: createPlayer(), fetchTafsir, translations });
+    const offline = { ...saved, translation: translations.current, sura: qe.fetchSura };
+    mountQuran(el, { quran: await loadQuran(), player: createPlayer(undefined, saved.savedSound), fetchTafsir, translations, offline });
   },
   async 'map-tab'(el) {
     const [{ mountMap }, { fetchPlaces }, { fetchRadar, fetchPointWeather }] = await Promise.all([
@@ -303,6 +306,7 @@ async function showTab(tab, b, opts = {}) {
   } else if (mounted[tab]?.invalidate) {
     mounted[tab].invalidate();
   }
+  netNote(el);
 }
 
 function currentTab() { return app.querySelector('main > section:not([hidden])')?.id || 'dashboard'; }
@@ -483,4 +487,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
+for (const event of ['online', 'offline']) window.addEventListener(event, () => netNote(app.querySelector('main > section:not([hidden])')));
+moveLargeCache();
 refreshServices(); // a server that was swapped takes effect from the next request
