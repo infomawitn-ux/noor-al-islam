@@ -28,6 +28,7 @@ app.innerHTML = `
     <section id="guide" hidden></section>
     <section id="scan" hidden></section>
     <section id="ai" hidden></section>
+    <section id="offline-pack" hidden></section>
     <section id="adhkar" hidden></section>
     <section id="adhan-check" hidden></section>
     <section id="settings" hidden></section>
@@ -50,7 +51,7 @@ function labelShell() {
 
 // Where the back arrow leads from each screen.
 const PARENT = {
-  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', ai: 'dashboard', adhkar: 'dashboard', settings: 'dashboard',
+  home: 'dashboard', quran: 'dashboard', 'map-tab': 'dashboard', guide: 'dashboard', scan: 'dashboard', ai: 'dashboard', adhkar: 'dashboard', settings: 'dashboard', 'offline-pack': 'dashboard',
   'cal-greg': 'dashboard', 'cal-hijri': 'dashboard', 'prayer-settings': 'home', 'adhan-check': 'dashboard', qibla: 'home', 'quran-settings': 'quran', 'map-settings': 'map-tab', 'guide-settings': 'guide', 'scan-settings': 'scan',
 };
 let toastTimer;
@@ -186,6 +187,7 @@ mounters.settings = async (el) => {
     useGps: async () => { currentLoc = await getLocation(true); return currentLoc; },
     getLabel: () => currentLoc?.label || cacheGetStale('lastLocation')?.label || '',
     version: appVersion(), checkNow, store: STORE,
+    openOffline: () => showTab('offline-pack', null),
   });
 };
 
@@ -230,6 +232,14 @@ mounters['adhan-check'] = async (el) => {
     test: async () => Boolean(notif && await notif.test(60)),
     done: () => showTab('dashboard', null),
   });
+};
+
+mounters['offline-pack'] = async (el) => {
+  const [{ mountOfflinePack }, saved, qe, { loadPrefs }] = await Promise.all([
+    import('./ui/offline-pack.js'), import('./lib/offline.js'), import('./lib/translations.js'), import('./lib/qprefs.js'),
+  ]);
+  const translation = async () => qe.chooseTranslation(await qe.listTranslations(), loadPrefs().translation);
+  return mountOfflinePack(el, { ...saved, translation, sura: qe.fetchSura }, () => { setSetting('offlineAsk', 'done'); dash.render(); });
 };
 
 mounters['quran-settings'] = async (el) => {

@@ -1,7 +1,7 @@
 // The screens that cannot do their work without internet say so, and stop saying it when it returns.
 import { t } from './i18n.js';
 
-export const NEEDS_NET = new Set(['map-tab', 'guide', 'scan', 'ai']);
+export const NEEDS_NET = new Set(['map-tab', 'guide', 'scan', 'ai', 'offline-pack']);
 export const offlineNow = () => globalThis.navigator?.onLine === false;
 
 export function netNote(section) {

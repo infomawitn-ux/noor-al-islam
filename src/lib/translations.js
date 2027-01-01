@@ -44,7 +44,7 @@ async function stored(key, ttlMs, url, read) {
     const res = await fetch(url);
     if (!res.ok) throw new Error('http ' + res.status);
     const v = read(await res.json());
-    await storeSet(key, { at: Date.now(), v });
+    await storeSet(key, { at: Date.now(), v }).catch(() => {}); // a full phone still shows it
     return v;
   } catch (e) {
     if (old) return old.v;

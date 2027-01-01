@@ -4,7 +4,7 @@ import { prayerName } from '../config.js';
 import { liveVideoId, embedUrl, LIVE_PAGE } from '../lib/live.js';
 import { nextPrayer } from '../lib/prayer.js';
 import { formatGregorian, formatHijri } from '../lib/dates.js';
-import { formatTime, getSettings, alertFor } from '../lib/settings.js';
+import { formatTime, getSettings, setSetting, alertFor } from '../lib/settings.js';
 import { appNow } from '../lib/clock.js';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -64,6 +64,8 @@ export function mountDashboard(root, deps) {
       </div>
       <nav class="cals" aria-label="${esc(tr('التقويم'))}">${CALENDARS.map(([id, ar]) => `<button class="cal-tile" data-open="${id}"><span class="tile-ic">${ICONS[id]}</span><span class="tile-name">${esc(tr(ar))}</span></button>`).join('')}</nav>
       <nav class="tiles" aria-label="${esc(tr('الميزات'))}">${renderTiles()}</nav>
+      ${getSettings().offlineAsk ? '' : `<div class="card offline-ask"><div><b>${esc(tr('هل تريد استعمال التطبيق بدون إنترنت؟'))}</b></div>
+        <button data-open="offline-pack">${esc(tr('نعم، أرني الخيارات'))}</button><button data-act="offline-later">${esc(tr('ليس الآن'))}</button></div>`}
       ${live ? `<div class="card live"><div class="live-title">${esc(tr('بث مباشر من مكة'))}</div>
         <div class="live-box" id="live-box"><button class="live-play" data-act="live">▶ ${esc(tr('تشغيل البث المباشر'))}</button></div>
         <a class="live-yt" href="${esc(LIVE_PAGE)}" target="_blank" rel="noopener">${esc(tr('فتح البث في يوتيوب'))}</a></div>` : ''}`;
@@ -115,6 +117,7 @@ export function mountDashboard(root, deps) {
     const tile = e.target.closest('[data-open]');
     if (tile) { deps.open(tile.dataset.open); return; }
     if (e.target.closest('[data-act=screen-allow]')) { deps.openScreenSettings?.(); return; }
+    if (e.target.closest('[data-act=offline-later]')) { setSetting('offlineAsk', 'no'); root.querySelector('.offline-ask')?.remove(); return; }
     const go = e.target.closest('.update-go');
     if (go && deps.downloadUpdate) {
       e.preventDefault();

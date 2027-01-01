@@ -92,6 +92,7 @@ export const DEFAULTS = {
   weekStart: 'auto',
   updateCheck: true,
   dismissedUpdate: '',
+  offlineAsk: '', // '' asks on the home screen; 'no' or 'done' stops asking
 };
 
 export const ALERT_MODES = ['adhan', 'soft', 'vibrate', 'off'];

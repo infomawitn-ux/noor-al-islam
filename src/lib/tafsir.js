@@ -58,7 +58,7 @@ export async function fetchTafsir(ayah, id) {
   try {
     const text = await load(ayah, x);
     if (!text) throw new Error('no text');
-    await storeSet(key, text);
+    await storeSet(key, text).catch(() => {}); // a full phone still shows it
     return text;
   } catch {
     throw new Error(t('التفسير غير متاح بدون اتصال'));

@@ -53,7 +53,11 @@ export async function downloadTafsir(id, onProgress) {
 
 export async function downloadTranslation(key, fetchSura, onProgress) {
   keepSpace();
-  await each(SURAHS, (n) => fetchSura(key, n), onProgress);
+  // reading goes on when saving fails, so a download checks that each surah really was saved
+  await each(SURAHS, async (n) => {
+    await fetchSura(key, n);
+    if (!(await storeGet(`qe:${key}:${n}`))) throw new Error('not saved');
+  }, onProgress);
   await storeSet(`pack:qe:${key}`, true);
 }
 

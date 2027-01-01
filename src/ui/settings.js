@@ -40,6 +40,7 @@ export function mountSettings(root, deps) {
       </div>
       <div class="card"><h2>${tr('الشاشة الرئيسية')}</h2>
         <label class="chk"><input type="checkbox" data-bool="showLive"${s.showLive ? ' checked' : ''} /> ${tr('إظهار البث المباشر من مكة أسفل الشاشة الرئيسية')}</label>
+        <button data-act="offline-pack">⬇ ${tr('العمل بدون إنترنت')}</button>
         ${deps.store ? '' : `<label class="chk"><input type="checkbox" data-bool="updateCheck"${s.updateCheck ? ' checked' : ''} /> ${tr('تنبيهي عند صدور إصدار جديد')}</label>
         <button data-act="check-update">${tr('تحقق من التحديثات الآن')}</button>
         <div id="update-status" class="status"></div>`}
@@ -99,6 +100,7 @@ export function mountSettings(root, deps) {
     const b = e.target.closest('button[data-act]');
     if (!b) return;
     const act = b.dataset.act;
+    if (act === 'offline-pack') { deps.openOffline?.(); return; }
     if (act === 'clock-apply') {
       const d = fromInputValue(root.querySelector('#clock-input').value);
       if (d) { setAppTime(d); onChange('clockOffsetSec'); render(); }
