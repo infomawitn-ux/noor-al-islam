@@ -12,7 +12,6 @@ export const CREDITS = [
   { label: 'الخرائط والأماكن', name: '© OpenStreetMap contributors', licence: 'ODbL', url: 'https://www.openstreetmap.org/copyright' },
   { label: 'صور الأقمار الصناعية', name: 'NASA GIBS', licence: '', url: 'https://earthdata.nasa.gov/gibs' },
   { label: 'الخرائط البحرية', name: 'OpenSeaMap', licence: '', url: 'https://www.openseamap.org' },
-  { label: 'رادار المطر', name: 'RainViewer', licence: '', url: 'https://www.rainviewer.com' },
   { label: 'بيانات المنتجات', name: 'Open Food Facts', licence: 'ODbL / CC BY-SA', url: 'https://world.openfoodfacts.org' },
   { label: 'صوت الأذان', name: 'إيهاب بن رضا بن عامر عمامو', licence: 'بإذن المؤذن', url: '', audio: './muezzin-permission.ogg' },
   { label: 'أرقام الطوارئ', name: 'Wikipedia (emergency-numbers)', licence: 'CC BY-SA', url: 'https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers' },

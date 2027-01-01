@@ -16,7 +16,6 @@ export function mountMapSettings(root, deps) {
       <div class="card"><h2>${tr('العرض الافتراضي')}</h2>
         <label>${tr('نوع الخريطة')} <select data-set="mapBase">${opts([['osm', tr('خريطة')], ['sat', tr('أقمار صناعية (NASA)')]], s.mapBase)}</select></label>
         <label>${tr('مستوى التقريب عند الفتح')} <select data-set="mapZoom">${opts([[9, tr('واسع')], [11, tr('متوسط')], [13, tr('قريب')]], s.mapZoom)}</select></label>
-        <label class="chk"><input type="checkbox" data-bool="mapRadar"${s.mapRadar ? ' checked' : ''} /> ${tr('إظهار رادار الأمطار تلقائياً')}</label>
         <label class="chk"><input type="checkbox" data-bool="mapSea"${s.mapSea ? ' checked' : ''} /> ${tr('إظهار الخريطة البحرية تلقائياً')}</label>
       </div>
       <div class="card"><h2>${tr('الأماكن')}</h2>

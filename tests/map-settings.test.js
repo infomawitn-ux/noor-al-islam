@@ -13,7 +13,7 @@ describe('map settings screen', () => {
     return { root, onChange, onBack };
   }
   it('has sensible defaults', () => {
-    expect(getSettings()).toMatchObject({ mapBase: 'osm', mapZoom: 11, mapRadar: false, mapSea: false, mapCat: '', mapRadius: 4000, mapMaxPlaces: 60, mapClickWeather: true });
+    expect(getSettings()).toMatchObject({ mapBase: 'osm', mapZoom: 11, mapSea: false, mapCat: '', mapRadius: 4000, mapMaxPlaces: 60, mapClickWeather: true });
   });
   it('saves numeric and text choices', () => {
     const { root, onChange } = setup();
@@ -29,11 +29,11 @@ describe('map settings screen', () => {
   });
   it('switches overlays and click-weather', () => {
     const { root } = setup();
-    for (const k of ['mapRadar', 'mapSea', 'mapClickWeather']) {
+    for (const k of ['mapSea', 'mapClickWeather']) {
       const b = root.querySelector(`[data-bool=${k}]`);
       b.checked = !b.checked; change(b);
     }
-    expect(getSettings()).toMatchObject({ mapRadar: true, mapSea: true, mapClickWeather: false });
+    expect(getSettings()).toMatchObject({ mapSea: true, mapClickWeather: false });
   });
   it('back button calls onBack', () => {
     const { root, onBack } = setup();

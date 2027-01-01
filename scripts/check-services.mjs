@@ -20,11 +20,6 @@ export function checks(now = new Date()) {
     { name: 'islamic.network', url: `${s.audio}/128/ar.alafasy/1.mp3` },
     { name: 'Open-Meteo', url: `${s.weather}?latitude=21.4&longitude=39.8&current=temperature_2m` },
     { name: 'Open-Meteo marine', url: `${s.marine}?latitude=21.5&longitude=39.1&current=wave_height` },
-    {
-      name: 'RainViewer', url: s.rain,
-      // the list alone is not enough: the pictures of the rain must load too
-      then: async (res) => { const j = await res.json(); return `${j.host}${j.radar.past.at(-1).path}/256/3/4/2/2/1_1.png`; },
-    },
     { name: 'Nominatim', url: `${s.nominatim}/search?format=json&limit=1&q=Mecca` },
     ...s.overpass.map((o) => ({ name: `Overpass ${new URL(o).host}`, group: 'Overpass', url: `${o}?data=${encodeURIComponent('[out:json];node(1);out;')}` })),
     { name: 'Open Food Facts', url: `${s.products}/3017620422003.json?fields=code` },

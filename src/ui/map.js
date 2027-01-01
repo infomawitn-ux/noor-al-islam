@@ -2,7 +2,6 @@ import { t } from '../lib/i18n.js';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { CATEGORIES } from '../lib/places.js';
-import { radarTileUrl } from '../lib/weathermap.js';
 import { formatTemp, getSettings } from '../lib/settings.js';
 import { service } from '../lib/services.js';
 
@@ -10,7 +9,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 const yesterdayUtc = () => new Date(Date.now() - 86400000).toISOString().slice(0, 10);
 
-// deps: { location:{lat,lon}, fetchPlaces, fetchRadar, fetchPointWeather }
+// deps: { location:{lat,lon}, fetchPlaces, fetchPointWeather }
 export function mountMap(root, deps) {
   const { location: loc } = deps;
   const st = getSettings();
@@ -30,23 +29,14 @@ export function mountMap(root, deps) {
   const sea = L.tileLayer(service('seamarks'), { maxZoom: 18, attribution: '© OpenSeaMap' });
   (st.mapBase === 'sat' ? sat : osm).addTo(map);
   if (st.mapSea) sea.addTo(map);
-  const radar = L.layerGroup();
-  const control = L.control.layers({ [t('خريطة')]: osm, [t('أقمار صناعية (NASA)')]: sat }, { [t('رادار الأمطار')]: radar, [t('خريطة بحرية')]: sea }, { collapsed: true }).addTo(map);
+  const control = L.control.layers({ [t('خريطة')]: osm, [t('أقمار صناعية (NASA)')]: sat }, { [t('خريطة بحرية')]: sea }, { collapsed: true }).addTo(map);
 
   const setStatus = (m) => { root.querySelector('#map-status').textContent = m || ''; };
 
-  radar.on('add', async () => {
-    if (radar.getLayers().length) return;
-    try {
-      const f = await deps.fetchRadar();
-      radar.addLayer(L.tileLayer(radarTileUrl(f.host, f.path), { opacity: 0.6, maxNativeZoom: 7, maxZoom: 12, attribution: 'RainViewer' }));
-    } catch { setStatus(t('الرادار غير متاح الآن.')); }
-  });
 
   L.circleMarker([loc.lat, loc.lon], { radius: 8, color: '#6cc1ff', fillOpacity: 0.9 }).addTo(map).bindPopup(t('موقعك'));
 
   const markers = L.layerGroup().addTo(map);
-  if (st.mapRadar) radar.addTo(map);
   root.querySelector('#map-cat').addEventListener('change', async (e) => {
     markers.clearLayers(); setStatus('');
     if (!e.target.value) return;

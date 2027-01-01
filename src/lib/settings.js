@@ -63,7 +63,6 @@ export const DEFAULTS = {
   resumeLast: true,
   mapBase: 'osm',
   mapZoom: 11,
-  mapRadar: false,
   mapSea: false,
   mapCat: '',
   mapRadius: 4000,

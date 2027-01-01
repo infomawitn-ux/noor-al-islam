@@ -22,14 +22,14 @@ describe('service addresses can be changed without an app update', () => {
     expect(resolveServices(null)).toEqual(DEFAULTS);
   });
   it('keeps the last good file when the page cannot be read, and asks at most every 6 hours', async () => {
-    await refreshServices(give({ rain: 'https://r.example/maps.json' }), 1e12);
+    await refreshServices(give({ weather: 'https://r.example/maps.json' }), 1e12);
     let asked = 0;
     const broken = async (url) => { asked++; expect(url).toBe(SERVICES_URL); throw new Error('offline'); };
     await refreshServices(broken, 1e12 + 3600e3);
     expect(asked).toBe(0);
     await refreshServices(broken, 1e12 + 7 * 3600e3);
     expect(asked).toBe(1);
-    expect(service('rain')).toBe('https://r.example/maps.json');
+    expect(service('weather')).toBe('https://r.example/maps.json');
   });
   it('goes back to the built-in address when the file is emptied', async () => {
     await refreshServices(give({ marine: 'https://m.example' }), 1e12);

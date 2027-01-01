@@ -6,7 +6,6 @@ import { DEFAULTS } from '../src/lib/services.js';
 
 const reply = (status, body = 'x') => ({ ok: status < 400, status, text: async () => body, json: async () => JSON.parse(body) });
 const bodies = (url) => {
-  if (url.includes('weather-maps')) return '{"host":"https://h","radar":{"past":[{"path":"/p"}]}}';
   if (url.endsWith('live.json')) return '{"videoId":"abc"}';
   return '{}';
 };
@@ -15,7 +14,7 @@ const healthy = async (url) => reply(200, bodies(url));
 describe('daily service check', () => {
   it('covers every outside server the app asks for data', () => {
     const names = checks().map((c) => c.name).join(' ');
-    for (const n of ['Aladhan', 'AlQuran', 'islamic.network', 'Open-Meteo', 'RainViewer', 'Nominatim', 'Overpass', 'Open Food Facts', 'OpenStreetMap', 'OpenSeaMap', 'NASA', 'APK', 'YouTube']) expect(names).toContain(n);
+    for (const n of ['Aladhan', 'AlQuran', 'islamic.network', 'Open-Meteo', 'Nominatim', 'Overpass', 'Open Food Facts', 'OpenStreetMap', 'OpenSeaMap', 'NASA', 'APK', 'YouTube']) expect(names).toContain(n);
   });
   it('passes when everything answers', async () => {
     expect((await runChecks({ fetchImpl: healthy, pause: 0 })).failed).toEqual([]);

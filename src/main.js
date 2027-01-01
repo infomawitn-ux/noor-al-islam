@@ -91,11 +91,11 @@ const mounters = {
     mountQuran(el, { quran: await loadQuran(), player: createPlayer(undefined, saved.savedSound), fetchTafsir, translations, offline });
   },
   async 'map-tab'(el) {
-    const [{ mountMap }, { fetchPlaces }, { fetchRadar, fetchPointWeather }] = await Promise.all([
+    const [{ mountMap }, { fetchPlaces }, { fetchPointWeather }] = await Promise.all([
       import('./ui/map.js'), import('./lib/places.js'), import('./lib/weathermap.js'),
     ]);
     const location = await locationForTabs();
-    return mountMap(el, { location, fetchPlaces, fetchRadar, fetchPointWeather });
+    return mountMap(el, { location, fetchPlaces, fetchPointWeather });
   },
   async guide(el) {
     const [{ mountGuide }, { fetchPlaces }, { countryFromLocation, emergencyFor }] = await Promise.all([

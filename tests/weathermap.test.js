@@ -1,14 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { radarTileUrl, fetchRadar, fetchPointWeather } from '../src/lib/weathermap.js';
+import { fetchPointWeather } from '../src/lib/weathermap.js';
 
 describe('weathermap', () => {
-  it('radar tile url template', () => {
-    expect(radarTileUrl('https://tilecache.rainviewer.com', '/v2/radar/abc')).toBe('https://tilecache.rainviewer.com/v2/radar/abc/256/{z}/{x}/{y}/2/1_1.png');
-  });
-  it('fetchRadar returns latest past frame', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ host: 'https://h', radar: { past: [{ path: '/a', time: 1 }, { path: '/b', time: 2 }] } }) }));
-    expect(await fetchRadar()).toEqual({ host: 'https://h', path: '/b', time: 2 });
-  });
   it('fetchPointWeather merges forecast and marine, marine optional', async () => {
     const f = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: async () => ({ current: { temperature_2m: 20.4, wind_speed_10m: 12, weather_code: 0 } }) })

@@ -56,7 +56,7 @@ export default {
   'التفسير غير متاح بدون اتصال': 'Tafsir is not available offline',
   // Weather
   'صافٍ': 'Clear', 'غالباً صافٍ': 'Mostly clear', 'غائم جزئياً': 'Partly cloudy', 'غائم': 'Cloudy', 'ضباب': 'Fog', 'رذاذ': 'Drizzle', 'مطر': 'Rain', 'ثلج': 'Snow',
-  'زخات مطر': 'Rain showers', 'عاصفة رعدية': 'Thunderstorm', 'غير معروف': 'Unknown', 'الطقس غير متاح': 'Weather unavailable', 'الرادار غير متاح': 'Radar unavailable',
+  'زخات مطر': 'Rain showers', 'عاصفة رعدية': 'Thunderstorm', 'غير معروف': 'Unknown', 'الطقس غير متاح': 'Weather unavailable', 
   // Shell
   'الصلاة': 'Prayer', 'القرآن': 'Quran', 'الخريطة': 'Map', 'الدليل': 'Guide', 'المنتجات': 'Products', 'مِشكاة': 'Mishkat', 'الإعدادات': 'Settings',
   'الإشعارات': 'Notifications', 'ممنوحة': 'granted', 'غير ممنوحة': 'not granted', 'المنبّه الدقيق': 'Exact alarm', 'ممنوح': 'granted', 'غير ممنوح': 'not granted',
@@ -77,7 +77,7 @@ export default {
   'الصلاة القادمة': 'Next prayer', 'أوقات الصلاة غير متاحة لهذا الموقع اليوم.': 'Prayer times are not available for this location today.', 'بث مباشر من مكة': 'Live from Makkah',
   // Map
   'عرض الأماكن على الخريطة': 'Show places on the map', '— بدون —': '— None —', 'اضغط على أي نقطة في الخريطة لمعرفة الحرارة والرياح والموج هناك.': 'Tap anywhere on the map to see the temperature, wind and waves there.',
-  'خريطة': 'Map', 'أقمار صناعية (NASA)': 'Satellite (NASA)', 'رادار الأمطار': 'Rain radar', 'خريطة بحرية': 'Sea chart', 'الرادار غير متاح الآن.': 'Radar is unavailable right now.',
+  'خريطة': 'Map', 'أقمار صناعية (NASA)': 'Satellite (NASA)', 'خريطة بحرية': 'Sea chart', 
   'موقعك': 'Your location', '{n} نتيجة': '{n} results', 'لا نتائج في هذه المنطقة.': 'No results in this area.', 'الرياح': 'Wind', 'ارتفاع الموج': 'Wave height', 'الطقس غير متاح هنا.': 'Weather unavailable here.',
   // Quran
   'استماع': 'Listen', 'تفسير': 'Tafsir', 'القارئ': 'Reciter', 'التفسير': 'Tafsir', 'فتح المصحف الشريف (صفحات)': 'Open the Mushaf (pages)', '{n} آية': '{n} ayahs', 'السور': 'Surahs',
@@ -120,7 +120,7 @@ export default {
   'حذف كل الإشارات': 'Delete all bookmarks', 'إشارة مرجعية': 'Bookmark', 'متابعة القراءة': 'Continue reading', 'لا إشارات مرجعية بعد': 'No bookmarks yet',
   // Map settings
   'إعدادات الخريطة': 'Map settings', 'العرض الافتراضي': 'Default view', 'نوع الخريطة': 'Map type', 'مستوى التقريب عند الفتح': 'Zoom level on open',
-  'واسع': 'Wide', 'متوسط': 'Medium', 'قريب': 'Close', 'إظهار رادار الأمطار تلقائياً': 'Show rain radar automatically', 'إظهار الخريطة البحرية تلقائياً': 'Show sea chart automatically',
+  'واسع': 'Wide', 'متوسط': 'Medium', 'قريب': 'Close', 'إظهار الخريطة البحرية تلقائياً': 'Show sea chart automatically',
   'الأماكن': 'Places', 'الفئة الافتراضية': 'Default category', 'نطاق البحث': 'Search radius', 'أقصى عدد للنتائج': 'Maximum results',
   'الطقس على الخريطة': 'Weather on the map', 'عرض الطقس عند الضغط على نقطة': 'Show weather when tapping a point',
   // Guide settings
@@ -205,7 +205,6 @@ export default {
   'الخرائط والأماكن': 'Maps and places',
   'صور الأقمار الصناعية': 'Satellite imagery',
   'الخرائط البحرية': 'Sea charts',
-  'رادار المطر': 'Rain radar',
   'بيانات المنتجات': 'Product data',
   'صوت الأذان': 'Adhan sound',
   'الخط': 'Font',

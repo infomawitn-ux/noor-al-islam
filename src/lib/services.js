@@ -20,7 +20,6 @@ export const DEFAULTS = {
   ],
   weather: 'https://api.open-meteo.com/v1/forecast',
   marine: 'https://marine-api.open-meteo.com/v1/marine',
-  rain: 'https://api.rainviewer.com/public/weather-maps.json',
   tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   seamarks: 'https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',
   satellite: 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/{date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
